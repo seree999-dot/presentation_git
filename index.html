@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploy Web ฟรี — ภาพรวมเนื้อหาทั้งหมด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --surface: #ffffff;
+      --surface-alt: #efece6;
+      --ink: #212329;
+      --muted: #5c5f66;
+      --border: #e2ddd5;
+      --accent: #f36820;
+      --accent-soft: #fff2eb;
+      --github: #6d28d9;
+      --github-soft: #f3efff;
+      --cloudflare: #ea580c;
+      --cloudflare-soft: #fff1e8;
+      --vercel: #212329;
+      --vercel-soft: #eeeeef;
+      --netlify: #008b8b;
+      --netlify-soft: #e6f6f6;
+      --wordpress: #1d4ed8;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(33, 35, 41, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 0.15em 0.45em;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      gap: 44px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 48px);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: var(--accent);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hero-summary-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-summary-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #ffab73;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .toc-grid a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3f4f6;
+      transition: background 0.15s;
+    }
+
+    .toc-grid a:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .toc-num {
+      color: #ffab73;
+      font-weight: 700;
+      font-size: 0.78rem;
+      min-width: 20px;
+    }
+
+    /* Section Headers */
+    .section {
+      display: grid;
+      gap: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .slide-ref {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Cards & Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Flow steps (Slide 3) */
+    .flow-card {
+      position: relative;
+      display: grid;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .flow-card h3 {
+      margin: 4px 0 0;
+      font-size: 1.08rem;
+    }
+
+    .flow-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .callout-dark {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .callout-dark strong { display: block; font-size: 1.04rem; }
+    .callout-dark span { color: #d1d5db; font-size: 0.94rem; }
+
+    .callout-orange {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-weight: 600;
+    }
+
+    /* Prep / Folder Mockup (Slide 4) */
+    .window-mock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .window-bar {
+      background: var(--ink);
+      color: #e5e7eb;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 6px;
+      margin-right: 6px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+
+    .folder-body {
+      padding: 20px 22px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .folder-title {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .file-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .file-list li {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .file-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .file-list .fname { font-weight: 700; font-family: ui-monospace, monospace; }
+    .file-list .fdesc { color: var(--muted); font-size: 0.94rem; }
+
+    .check-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .check-points li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .check-circle {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* 4 Platform Deep-Dive Cards (Slides 2, 5, 6, 7, 8) */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .platform-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .platform-header {
+      padding: 18px 22px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .platform-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .platform-tag {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .p-github .platform-header { background: var(--github); }
+    .p-cloudflare .platform-header { background: var(--cloudflare); }
+    .p-vercel .platform-header { background: var(--vercel); }
+    .p-netlify .platform-header { background: var(--netlify); }
+
+    .platform-body {
+      padding: 20px 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .platform-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .p-github .step-num { background: var(--github); }
+    .p-cloudflare .step-num { background: var(--cloudflare); }
+    .p-vercel .step-num { background: var(--vercel); }
+    .p-netlify .step-num { background: var(--netlify); }
+
+    .step-list strong { display: block; font-size: 0.98rem; }
+    .step-list small { display: block; color: var(--muted); font-size: 0.88rem; }
+
+    .config-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .config-box span.cfg-label {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .platform-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .p-github .platform-footer { background: var(--github-soft); color: var(--github); }
+    .p-cloudflare .platform-footer { background: var(--cloudflare-soft); color: var(--cloudflare); }
+    .p-vercel .platform-footer { background: var(--vercel-soft); color: var(--vercel); }
+    .p-netlify .platform-footer { background: var(--netlify-soft); color: var(--netlify); }
+
+    /* Update Strategies (Slide 9) */
+    .update-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .update-box {
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-weight: 600;
+    }
+
+    .update-box.light {
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .update-box.dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .update-fit {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    /* Comparison Table (Slide 10) */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    tbody td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    tbody tr:nth-child(even) { background: #faf8f5; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* Troubleshooting (Slide 11) */
+    .trouble-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .trouble-item {
+      display: grid;
+      grid-template-columns: 44px 1.1fr 1.6fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trouble-item:last-child { border-bottom: 0; }
+
+    .trouble-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    .trouble-item:first-child .trouble-num { background: var(--accent); }
+    .trouble-symptom { font-weight: 700; }
+    .trouble-fix { color: var(--muted); }
+
+    /* Workshop Activity (Slide 12) */
+    .phase-card {
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .phase-card.light { background: var(--surface); }
+    .phase-card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .phase-time {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .phase-card.light .phase-time { color: var(--accent); }
+    .phase-card.dark .phase-time { color: #fff; }
+
+    .phase-unit {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .phase-card.dark .phase-unit,
+    .phase-card.dark p { color: #d1d5db; }
+
+    .phase-card h3 { margin: 6px 0 0; font-size: 1.1rem; }
+    .phase-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Interactive Checklist (Slide 13) */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--netlify);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--netlify);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked {
+      background: var(--netlify-soft);
+      border-color: var(--netlify);
+    }
+
+    /* Docs & Extended Platforms (Slides 14, 15, 16) */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--ink);
+      display: grid;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .doc-card.github { border-left-color: var(--github); }
+    .doc-card.cloudflare { border-left-color: var(--cloudflare); }
+    .doc-card.vercel { border-left-color: var(--vercel); }
+    .doc-card.netlify { border-left-color: var(--netlify); }
+    .doc-card.wordpress { border-left-color: var(--wordpress); }
+
+    .doc-card h3 { margin: 0; font-size: 1.08rem; }
+    .doc-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--netlify);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    .stack-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stack-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      border-left: 5px solid var(--ink);
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stack-row.cloudflare { border-left-color: var(--cloudflare); }
+    .stack-row.netlify { border-left-color: var(--netlify); }
+    .stack-row.wordpress { border-left-color: var(--wordpress); }
+
+    .stack-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .stack-row.cloudflare .stack-name { color: var(--cloudflare); }
+    .stack-row.netlify .stack-name { color: var(--netlify); }
+    .stack-row.wordpress .stack-name { color: var(--wordpress); }
+
+    .stack-detail h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .stack-detail p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .stack-note { margin-top: 6px; font-size: 0.85rem; font-weight: 600; }
+
+    .note-muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .btn-top {
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .platform-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .grid-4, .grid-2, .grid-3, .checklist-grid, .toc-grid {
+        grid-template-columns: 1fr;
+      }
+      .file-list li, .stack-row, .trouble-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media print {
+      .topbar, .btn-top { display: none; }
+      body { background: #fff; }
+      .card, .platform-card, .hero, .window-mock, .table-wrap, .trouble-list, .checklist-card, .doc-card, .stack-row {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">↑</span>
+        <span>Deploy Web ฟรี — สรุปภาพรวม</span>
+      </a>
+      <nav class="nav-links" aria-label="หมวดหมู่เนื้อหา">
+        <a href="#concept">แนวคิด</a>
+        <a href="#prep">เตรียมเว็บ</a>
+        <a href="#platforms">4 แพลตฟอร์ม</a>
+        <a href="#compare">เปรียบเทียบ</a>
+        <a href="#troubleshoot">แก้ปัญหา</a>
+        <a href="#activity">กิจกรรม & เช็กลิสต์</a>
+        <a href="#beyond">Backend & AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Slide 1: Hero & Overview TOC -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Workshop • สไลด์ 01–16</span>
+        <h1 id="hero-title">Deploy Web ฟรี</h1>
+        <p class="hero-lead">เผยแพร่เว็บไซต์ด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify</p>
+        <p class="hero-sub">จากไฟล์บนเครื่อง สู่ลิงก์ที่เปิดได้จริง — สรุปเนื้อหาทั้งหมดจากสไลด์นำเสนอ 16 หน้าไว้ในหน้าเดียว</p>
+        <div class="hero-meta">
+          <span class="pill">📅 9 ธันวาคม 2569</span>
+          <span class="pill">🌐 Static Web / React / Next.js</span>
+          <span class="pill">⚡ ฟรีตามโควตาและเงื่อนไขแต่ละบริการ</span>
+        </div>
+      </div>
+
+      <aside class="hero-summary-card" aria-label="สารบัญภาพรวม">
+        <h2>สารบัญเนื้อหาทั้งหมด (16 สไลด์)</h2>
+        <div class="toc-grid">
+          <a href="#concept"><span class="toc-num">03</span>Deploy คืออะไร</a>
+          <a href="#prep"><span class="toc-num">04</span>เตรียมเว็บก่อนอัปโหลด</a>
+          <a href="#github-pages"><span class="toc-num">05</span>GitHub Pages</a>
+          <a href="#cloudflare-pages"><span class="toc-num">06</span>Cloudflare Pages</a>
+          <a href="#vercel"><span class="toc-num">07</span>Vercel</a>
+          <a href="#netlify"><span class="toc-num">08</span>Netlify</a>
+          <a href="#updating"><span class="toc-num">09</span>วิธีอัปเดตเว็บ</a>
+          <a href="#compare"><span class="toc-num">10</span>เปรียบเทียบแพลตฟอร์ม</a>
+          <a href="#troubleshoot"><span class="toc-num">11</span>แก้ปัญหาที่พบบ่อย</a>
+          <a href="#activity"><span class="toc-num">12</span>กิจกรรม 30 นาที</a>
+          <a href="#checklist"><span class="toc-num">13</span>เช็กลิสต์ก่อนส่งลิงก์</a>
+          <a href="#docs"><span class="toc-num">14</span>คู่มืออ้างอิง</a>
+          <a href="#beyond"><span class="toc-num">15</span>Backend & CMS</a>
+          <a href="#ai-api"><span class="toc-num">16</span>API และ AI</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Slide 3: Concept -->
+    <section id="concept" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Deploy คือการเผยแพร่เว็บให้คนอื่นเปิดได้</h2>
+          <p>GitHub เก็บประวัติโค้ด และ GitHub Pages หรือบริการโฮสต์อื่น ๆ ทำหน้าที่เผยแพร่เว็บไซต์</p>
+        </div>
+        <span class="slide-ref">สไลด์ 03</span>
+      </div>
+
+      <div class="grid-4">
+        <article class="card flow-card">
+          <span class="step-badge">01</span>
+          <h3>ไฟล์เว็บไซต์</h3>
+          <p>HTML / CSS / JavaScript ที่สร้างและทดสอบบนเครื่อง</p>
+        </article>
+        <article class="card flow-card">
+          <span class="step-badge">02</span>
+          <h3>Repository</h3>
+          <p>เก็บโค้ดและประวัติการแก้ไขบน GitHub</p>
+        </article>
+        <article class="card flow-card">
+          <span class="step-badge">03</span>
+          <h3>Deploy</h3>
+          <p>บริการนำไฟล์เว็บขึ้นออนไลน์</p>
+        </article>
+        <article class="card flow-card">
+          <span class="step-badge">04</span>
+          <h3>Live URL</h3>
+          <p>ลิงก์จริงที่ผู้ชมเปิดผ่านเบราว์เซอร์ได้ทันที</p>
+        </article>
+      </div>
+
+      <div class="callout-dark">
+        <div>
+          <strong>ตัวอย่างในชุดนี้: เว็บ Portfolio แบบ Static</strong>
+          <span>เผยแพร่ HTML ได้โดยไม่ต้องตั้งฐานข้อมูลหรือเช่าเครื่องเซิร์ฟเวอร์</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Preparation -->
+    <section id="prep" class="section">
+      <div class="section-head">
+        <div>
+          <h2>เตรียมเว็บตัวอย่างก่อน Deploy</h2>
+          <p>เริ่มด้วยโฟลเดอร์ <code>portfolio</code> และเปิด <code>index.html</code> ทดสอบบนเครื่องให้เรียบร้อย</p>
+        </div>
+        <span class="slide-ref">สไลด์ 04</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="window-mock">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>LOCAL FILES — โครงสร้างโฟลเดอร์</span>
+          </div>
+          <div class="folder-body">
+            <h3 class="folder-title">portfolio/</h3>
+            <ul class="file-list">
+              <li><span class="fname">index.html</span><span class="fdesc">หน้าแรกของเว็บไซต์</span></li>
+              <li><span class="fname">style.css</span><span class="fdesc">รูปแบบและสี</span></li>
+              <li><span class="fname">script.js</span><span class="fdesc">การโต้ตอบ (ถ้ามี)</span></li>
+              <li><span class="fname">images/</span><span class="fdesc">รูปภาพที่เว็บไซต์ใช้</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; margin-bottom:16px;">ตรวจ 4 จุดก่อนอัปโหลด</h3>
+          <ul class="check-points">
+            <li><span class="check-circle">✓</span><span>ชื่อไฟล์ <code>index.html</code> เป็นตัวพิมพ์เล็กทั้งหมด</span></li>
+            <li><span class="check-circle">✓</span><span>ใช้ path สัมพัทธ์ เช่น <code>./images/photo.jpg</code></span></li>
+            <li><span class="check-circle">✓</span><span>ลิงก์และปุ่มทำงานได้บนมือถือ</span></li>
+            <li><span class="check-circle">✓</span><span>ไม่มีรหัสผ่านหรือ API key อยู่ในไฟล์เว็บ</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-orange">
+        เว็บจาก React / Vite ต้อง Build ก่อนอัปโหลดไฟล์ผลลัพธ์ เช่น โฟลเดอร์ <code>dist</code>
+      </div>
+    </section>
+
+    <!-- Slides 2, 5, 6, 7, 8: 4 Platforms -->
+    <section id="platforms" class="section">
+      <div class="section-head">
+        <div>
+          <h2>4 แพลตฟอร์มหลักสำหรับ Deploy Web ฟรี</h2>
+          <p>เลือกทางเผยแพร่เว็บไซต์ที่เหมาะกับไฟล์และขั้นตอนการทำงานของคุณ (ใช้ฟรีตามโควตาและเงื่อนไขของแต่ละบริการ)</p>
+        </div>
+        <span class="slide-ref">สไลด์ 02, 05–08</span>
+      </div>
+
+      <div class="platform-grid">
+        <!-- GitHub Pages -->
+        <article id="github-pages" class="platform-card p-github">
+          <div class="platform-header">
+            <h3>GitHub Pages</h3>
+            <span class="platform-tag">สไลด์ 05</span>
+          </div>
+          <div class="platform-body">
+            <p class="platform-desc">เหมาะกับ Portfolio เว็บเอกสาร และสื่อการสอนแบบ Static โดยเผยแพร่ตรงจาก Repository</p>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>สร้าง Public Repository</strong>
+                  <small>ตั้งชื่อ <code>portfolio</code> แล้วอัปโหลดไฟล์เว็บไว้ที่ราก (root)</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>เปิด Settings แล้วเลือก Pages</strong>
+                  <small>ตั้งค่า Source เป็น <code>Deploy from a branch</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>เลือก <code>main</code> และ <code>/(root)</code></strong>
+                  <small>กด <code>Save</code> แล้วรอให้ขั้นตอน Deploy สำเร็จ</small>
+                </div>
+              </li>
+            </ol>
+            <div class="config-box">
+              <span class="cfg-label">การตั้งค่าสำคัญ (github.com / Settings / Pages)</span>
+              <span>Build and deployment → Source: <code>Deploy from a branch</code> → Branch: <code>main</code> / <code>/(root)</code></span>
+            </div>
+          </div>
+          <div class="platform-footer">
+            <span>🔗 URL ตัวอย่าง: <code>https://username.github.io/portfolio/</code></span>
+          </div>
+        </article>
+
+        <!-- Cloudflare Pages -->
+        <article id="cloudflare-pages" class="platform-card p-cloudflare">
+          <div class="platform-header">
+            <h3>Cloudflare Pages</h3>
+            <span class="platform-tag">สไลด์ 06</span>
+          </div>
+          <div class="platform-body">
+            <p class="platform-desc">เผยแพร่ไฟล์ผ่านเครือข่าย Cloudflare ตัวอย่างใช้ Pages Direct Upload กับไฟล์ Static ที่พร้อมเผยแพร่</p>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>เปิด Workers &amp; Pages</strong>
+                  <small>เลือก <code>Create application</code> แล้วเลือก <code>Continue to Pages</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>เลือกอัปโหลดไฟล์โดยตรง (Direct Upload)</strong>
+                  <small>กำหนดชื่อโปรเจกต์ แล้วลากโฟลเดอร์หรือไฟล์ ZIP เข้าไป</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>กด Save and Deploy</strong>
+                  <small>รอสถานะสำเร็จ แล้วเปิดโดเมน <code>pages.dev</code></small>
+                </div>
+              </li>
+            </ol>
+            <div class="config-box">
+              <span class="cfg-label">หมายเหตุโปรเจกต์ใหม่</span>
+              <span>Cloudflare แนะนำ Workers Static Assets / Workers Builds; ชุดบทเรียนนี้สอนเส้นทาง Pages</span>
+            </div>
+          </div>
+          <div class="platform-footer">
+            <span>🔗 URL ตัวอย่าง: <code>https://student-portfolio.pages.dev</code></span>
+          </div>
+        </article>
+
+        <!-- Vercel -->
+        <article id="vercel" class="platform-card p-vercel">
+          <div class="platform-header">
+            <h3>Vercel</h3>
+            <span class="platform-tag">สไลด์ 07</span>
+          </div>
+          <div class="platform-body">
+            <p class="platform-desc">เชื่อม GitHub แล้ว Deploy อัตโนมัติ รองรับทั้งเว็บ Static และ Framework เช่น React หรือ Next.js</p>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>เข้าสู่ระบบและเชื่อม GitHub</strong>
+                  <small>กด <code>Add New Project</code> แล้วเลือก Repository ที่จะ Import</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>ตรวจ Framework และค่าการ Build</strong>
+                  <small>HTML ธรรมดาใช้ <code>Other</code> และโฟลเดอร์ที่มี <code>index.html</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>กด Deploy แล้วเปิดเว็บไซต์</strong>
+                  <small>โปรเจกต์ Vite มักใช้ <code>npm run build</code> และ Output เป็น <code>dist</code></small>
+                </div>
+              </li>
+            </ol>
+            <div class="config-box">
+              <span class="cfg-label">เงื่อนไขแพ็กเกจฟรี</span>
+              <span>แผน Hobby ฟรีสำหรับงานส่วนบุคคลที่ไม่ใช่เชิงพาณิชย์</span>
+            </div>
+          </div>
+          <div class="platform-footer">
+            <span>🔗 URL ตัวอย่าง: <code>https://project.vercel.app</code></span>
+          </div>
+        </article>
+
+        <!-- Netlify -->
+        <article id="netlify" class="platform-card p-netlify">
+          <div class="platform-header">
+            <h3>Netlify</h3>
+            <span class="platform-tag">สไลด์ 08</span>
+          </div>
+          <div class="platform-body">
+            <p class="platform-desc">ลากโฟลเดอร์เว็บแล้วรับลิงก์ทันที เหมาะกับการทดลองเผยแพร่เว็บ Static ครั้งแรกผ่าน Netlify Drop</p>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>เปิด <code>app.netlify.com/drop</code></strong>
+                  <small>เข้าสู่ระบบเพื่อเก็บโปรเจกต์ไว้จัดการภายหลัง</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>ลากโฟลเดอร์เว็บลง Drop zone</strong>
+                  <small>ใช้โฟลเดอร์ที่มี <code>index.html</code> หรือไฟล์ที่ Build แล้ว</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>เปิดลิงก์และทดสอบหน้าเว็บ</strong>
+                  <small>ตรวจโควตาเครดิตการใช้งานในเมนู <code>Usage &amp; billing</code></small>
+                </div>
+              </li>
+            </ol>
+            <div class="config-box">
+              <span class="cfg-label">Drop Zone (app.netlify.com/drop)</span>
+              <span>Drop your site folder (<code>portfolio / index.html</code>) → เปิด URL หลังอัปโหลดสำเร็จ</span>
+            </div>
+          </div>
+          <div class="platform-footer">
+            <span>🔗 URL ตัวอย่าง: <code>https://student-portfolio.netlify.app</code></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Slide 9: Updating Strategy -->
+    <section id="updating" class="section">
+      <div class="section-head">
+        <div>
+          <h2>เลือกวิธีอัปเดตเว็บให้ตรงกับงาน</h2>
+          <p>การเชื่อม Git ช่วยเผยแพร่เวอร์ชันใหม่ให้อัตโนมัติเมื่อมี Commit หรือ Push</p>
+        </div>
+        <span class="slide-ref">สไลด์ 09</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card update-card">
+          <div>
+            <h3 style="margin:0 0 4px;">อัปโหลดไฟล์ด้วยตนเอง</h3>
+            <p style="margin:0; color:var(--muted);">แก้ไฟล์บนเครื่อง แล้วอัปโหลดชุดล่าสุด</p>
+          </div>
+          <div class="update-box light">
+            Cloudflare Pages Direct Upload<br>
+            Netlify Drop
+          </div>
+          <div class="update-fit">เหมาะกับเว็บเล็กและกิจกรรมครั้งแรก</div>
+        </article>
+
+        <article class="card update-card">
+          <div>
+            <h3 style="margin:0 0 4px;">เชื่อม Repository</h3>
+            <p style="margin:0; color:var(--muted);">แก้โค้ดและ Push แล้วระบบ Build / Deploy</p>
+          </div>
+          <div class="update-box dark">
+            GitHub Pages, Cloudflare Git integration<br>
+            Vercel และ Netlify Git deploy
+          </div>
+          <div class="update-fit">เหมาะกับงานที่ปรับปรุงต่อเนื่อง</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Slide 10: Comparison Table -->
+    <section id="compare" class="section">
+      <div class="section-head">
+        <div>
+          <h2>เลือกแพลตฟอร์มจากชนิดเว็บและวิธีทำงาน</h2>
+          <p>ทุกบริการมีแพ็กเกจฟรีภายใต้โควตาและเงื่อนไขของตนเอง</p>
+        </div>
+        <span class="slide-ref">สไลด์ 10</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>บริการ</th>
+              <th>เหมาะกับ</th>
+              <th>เริ่มอย่างไร</th>
+              <th>เงื่อนไขสำคัญ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub Pages</strong></td>
+              <td>Portfolio / เอกสาร Static</td>
+              <td>Public repo + Pages</td>
+              <td>GitHub Free ใช้ Public repo</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudflare Pages</strong></td>
+              <td>เว็บ Static บน Cloudflare</td>
+              <td>อัปโหลดไฟล์ / เชื่อม Git</td>
+              <td>เลือกชนิดโปรเจกต์ตั้งแต่เริ่ม</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong></td>
+              <td>React / Next.js / Static</td>
+              <td>Import จาก GitHub</td>
+              <td>Hobby: ส่วนบุคคล ไม่เชิงพาณิชย์</td>
+            </tr>
+            <tr>
+              <td><strong>Netlify</strong></td>
+              <td>เว็บ Static / เว็บที่ใช้ Git</td>
+              <td>Drop / Import จาก Git</td>
+              <td>Free มีโควตาเครดิต</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-orange">
+        งานแรกในห้องเรียน: เว็บ HTML ธรรมดาเลือกใช้ได้ทั้ง 4 บริการ
+      </div>
+    </section>
+
+    <!-- Slide 11: Troubleshooting -->
+    <section id="troubleshoot" class="section">
+      <div class="section-head">
+        <div>
+          <h2>เว็บไม่ขึ้น ให้ตรวจตามอาการ</h2>
+          <p>เริ่มตรวจจากสถานะ Deploy และไฟล์ที่ระบบเผยแพร่จริง</p>
+        </div>
+        <span class="slide-ref">สไลด์ 11</span>
+      </div>
+
+      <div class="trouble-list">
+        <div class="trouble-item">
+          <span class="trouble-num">1</span>
+          <span class="trouble-symptom">404 / Page not found</span>
+          <span class="trouble-fix">ตรวจ <code>index.html</code>, Branch และ Output directory</span>
+        </div>
+        <div class="trouble-item">
+          <span class="trouble-num">2</span>
+          <span class="trouble-symptom">รูปภาพหรือ CSS ไม่ขึ้น</span>
+          <span class="trouble-fix">ตรวจตัวพิมพ์เล็ก–ใหญ่ และ path ของไฟล์</span>
+        </div>
+        <div class="trouble-item">
+          <span class="trouble-num">3</span>
+          <span class="trouble-symptom">Build failed</span>
+          <span class="trouble-fix">อ่าน Log แรกที่ล้มเหลว และตรวจ Build command</span>
+        </div>
+        <div class="trouble-item">
+          <span class="trouble-num">4</span>
+          <span class="trouble-symptom">แก้แล้วแต่หน้าเว็บยังเก่า</span>
+          <span class="trouble-fix">ตรวจ Deployment ล่าสุด และรีเฟรชแคช (Hard Refresh)</span>
+        </div>
+        <div class="trouble-item">
+          <span class="trouble-num">5</span>
+          <span class="trouble-symptom">หน้าแรกขึ้น แต่ URL ย่อย 404</span>
+          <span class="trouble-fix">ถ้าใช้ SPA ให้ตั้งค่า routing / fallback ตามแพลตฟอร์ม</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Activity -->
+    <section id="activity" class="section">
+      <div class="section-head">
+        <div>
+          <h2>กิจกรรม: เผยแพร่เว็บแนะนำตัวของตนเอง</h2>
+          <p>เวลาเสนอแนะ 30 นาที ทำงานเป็นคู่และช่วยกันทดสอบลิงก์</p>
+        </div>
+        <span class="slide-ref">สไลด์ 12</span>
+      </div>
+
+      <div class="grid-4">
+        <article class="phase-card light">
+          <div class="phase-time">05</div>
+          <div class="phase-unit">นาที</div>
+          <h3>เตรียมเว็บ</h3>
+          <p>ชื่อ / ผลงาน / รูปภาพที่มีสิทธิ์ใช้</p>
+        </article>
+        <article class="phase-card dark">
+          <div class="phase-time">10</div>
+          <div class="phase-unit">นาที</div>
+          <h3>Deploy เว็บ</h3>
+          <p>เลือก 1 บริการจาก 4 แพลตฟอร์ม</p>
+        </article>
+        <article class="phase-card light">
+          <div class="phase-time">10</div>
+          <div class="phase-unit">นาที</div>
+          <h3>ทดสอบและแก้ไข</h3>
+          <p>เปิดบนมือถือ แล้วแก้เนื้อหาอีก 1 ครั้ง</p>
+        </article>
+        <article class="phase-card dark">
+          <div class="phase-time">05</div>
+          <div class="phase-unit">นาที</div>
+          <h3>ส่งผลงาน</h3>
+          <p>URL + ภาพหน้าเว็บ + ชื่อแพลตฟอร์ม</p>
+        </article>
+      </div>
+
+      <div class="callout-orange">
+        เกณฑ์ผ่าน: ลิงก์เปิดได้ รูปครบ ใช้มือถือได้ และอัปเดตเนื้อหาสำเร็จ
+      </div>
+    </section>
+
+    <!-- Slide 13: Interactive Checklist -->
+    <section id="checklist" class="section">
+      <div class="section-head">
+        <div>
+          <h2>ตรวจให้ครบก่อนส่งลิงก์เว็บไซต์</h2>
+          <p>เปิด Production URL จากอุปกรณ์อีกเครื่องเพื่อยืนยันผล (คลิกติ๊กตรวจสอบรายการด้านล่างได้)</p>
+        </div>
+        <span class="slide-ref">สไลด์ 13</span>
+      </div>
+
+      <div class="checklist-card">
+        <div class="progress-row">
+          <strong id="progress-label">ตรวจแล้ว 0 / 6 รายการ</strong>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="checklist-grid">
+          <label class="check-item"><input type="checkbox" data-id="c1"><span>หน้าแรกเปิดได้ และใช้ HTTPS</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c2"><span>แก้เนื้อหาแล้วเห็นเวอร์ชันล่าสุด</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c3"><span>ภาพ ฟอนต์ ลิงก์ และปุ่มแสดงผลครบ</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c4"><span>ไม่มีรหัสผ่าน API key หรือข้อมูลอ่อนไหว</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c5"><span>จัดหน้าได้ทั้งมือถือและคอมพิวเตอร์</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c6"><span>ตรวจโควตาและสิทธิ์ใช้งานแพ็กเกจฟรี</span></label>
+        </div>
+      </div>
+
+      <div class="callout-orange">
+        ใช้โดเมนย่อยของบริการได้ฟรี ส่วนโดเมนที่จดเองอาจมีค่าใช้จ่าย
+      </div>
+    </section>
+
+    <!-- Slide 14: Reference Docs -->
+    <section id="docs" class="section">
+      <div class="section-head">
+        <div>
+          <h2>คู่มืออ้างอิงสำหรับทำตามและตรวจเงื่อนไข</h2>
+          <p>ตรวจเอกสารทางการเมื่อ 9 ธันวาคม 2569 ชื่อเมนูและแพ็กเกจอาจเปลี่ยนได้</p>
+        </div>
+        <span class="slide-ref">สไลด์ 14</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="doc-card github">
+          <h3>GitHub Pages</h3>
+          <p>ตั้งค่า Branch และ Publishing source</p>
+          <a class="doc-link" href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        </article>
+        <article class="doc-card cloudflare">
+          <h3>Cloudflare Pages</h3>
+          <p>Direct Upload, Git integration และข้อจำกัด</p>
+          <a class="doc-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        </article>
+        <article class="doc-card vercel">
+          <h3>Vercel</h3>
+          <p>Deploy จาก GitHub และเงื่อนไข Hobby</p>
+          <a class="doc-link" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        </article>
+        <article class="doc-card netlify">
+          <h3>Netlify</h3>
+          <p>Netlify Drop และแพ็กเกจ Free</p>
+          <a class="doc-link" href="https://docs.netlify.com/" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        </article>
+      </div>
+
+      <p class="note-muted">หมายเหตุ: ภาพประกอบและแผงตั้งค่าในชุดสไลด์จัดทำเพื่อการสอน ไม่ใช่ภาพหน้าจอบัญชีผู้ใช้งาน</p>
+    </section>
+
+    <!-- Slide 15: Beyond Static (Backend & CMS) -->
+    <section id="beyond" class="section">
+      <div class="section-head">
+        <div>
+          <h2>ทางเลือกเพิ่มสำหรับ Backend และเว็บจัดการเนื้อหา</h2>
+          <p>เลือกจากสิ่งที่เว็บต้องทำ หลังจากผู้ชมเปิดหน้าเว็บ</p>
+        </div>
+        <span class="slide-ref">สไลด์ 15</span>
+      </div>
+
+      <div class="stack-list">
+        <article class="stack-row">
+          <div class="stack-name">Railway</div>
+          <div class="stack-detail">
+            <h3>Deploy API และฐานข้อมูล</h3>
+            <p>เชื่อม GitHub แล้วเพิ่ม PostgreSQL ตามต้องการ ดู Logs และ Metrics เมื่อแอปมีปัญหา</p>
+            <div class="stack-note">Free มีโควตาทรัพยากร และบริการพักเมื่อไม่มีงาน</div>
+          </div>
+        </article>
+
+        <article class="stack-row wordpress">
+          <div class="stack-name">WordPress.com</div>
+          <div class="stack-detail">
+            <h3>เผยแพร่บทความและข่าว</h3>
+            <p>เลือกธีม สร้างหน้าและบทความด้วย Block Editor แล้วกด Publish</p>
+            <div class="stack-note" style="color:var(--wordpress);">Free ใช้โดเมนย่อย wordpress.com</div>
+          </div>
+        </article>
+
+        <article class="stack-row netlify">
+          <div class="stack-name">Wix</div>
+          <div class="stack-detail">
+            <h3>สร้างเว็บด้วย Visual Editor</h3>
+            <p>เลือกเทมเพลต แก้หน้าเว็บแล้ว Publish หรือใช้ Wix Headless เพื่อเชื่อมหน้าเว็บที่เขียนเองกับ Wix CMS</p>
+            <div class="stack-note" style="color:var(--netlify);">เว็บฟรีใช้ wixsite.com การเชื่อมโดเมนเองต้องอัปเกรด</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Slide 16: API & AI -->
+    <section id="ai-api" class="section">
+      <div class="section-head">
+        <div>
+          <h2>เพิ่ม API และงานประมวลผลให้เว็บไซต์</h2>
+          <p>ความสามารถสำหรับงานที่ต้องประมวลผลคำขอหรือเรียกใช้โมเดล AI</p>
+        </div>
+        <span class="slide-ref">สไลด์ 16</span>
+      </div>
+
+      <div class="stack-list">
+        <article class="stack-row">
+          <div class="stack-name">Vercel</div>
+          <div class="stack-detail">
+            <h3>AI SDK + Vercel Functions</h3>
+            <p>ทำแชตหรือ AI Agent โดยให้ Function เรียกโมเดลและส่งคำตอบกลับหน้าเว็บ</p>
+          </div>
+        </article>
+
+        <article class="stack-row cloudflare">
+          <div class="stack-name">Cloudflare</div>
+          <div class="stack-detail">
+            <h3>Cloudflare Workers</h3>
+            <p>สร้าง API หรือประมวลผลคำขอที่ Edge แล้วให้หน้าเว็บเรียกใช้งาน</p>
+          </div>
+        </article>
+
+        <article class="stack-row netlify">
+          <div class="stack-name">Netlify</div>
+          <div class="stack-detail">
+            <h3>Functions และ Edge Functions</h3>
+            <p>ใช้ Functions ทำ API และใช้ Edge Functions ปรับเส้นทางคำขอตามภาษาและภูมิภาค</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="note-muted">ตรวจโควตา Functions และค่าเรียกใช้โมเดล AI แยกจากค่าโฮสต์เว็บไซต์</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>สรุปภาพรวมจากชุดสไลด์ “Deploy Web ฟรี” (16 สไลด์ • 9 ธันวาคม 2569)</span>
+      <a class="btn-top" href="#top">กลับขึ้นด้านบน ↑</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const storageKey = 'deploy-web-free-checklist-v1';
+      const boxes = Array.from(document.querySelectorAll('#checklist-grid input[type="checkbox"]'));
+      const label = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (_) {
+        saved = {};
+      }
+
+      function render() {
+        let done = 0;
+        boxes.forEach((box) => {
+          const item = box.closest('.check-item');
+          item.classList.toggle('checked', box.checked);
+          if (box.checked) done += 1;
+        });
+        label.textContent = `ตรวจแล้ว ${done} / ${boxes.length} รายการ`;
+        fill.style.width = `${Math.round((done / boxes.length) * 100)}%`;
+      }
+
+      boxes.forEach((box) => {
+        if (saved[box.dataset.id]) box.checked = true;
+        box.addEventListener('change', () => {
+          saved[box.dataset.id] = box.checked;
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch (_) {}
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
