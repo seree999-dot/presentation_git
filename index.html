@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deploy Web ฟรี — ภาพรวมเนื้อหาทั้งหมด</title>
+  <meta name="description" content="สรุปภาพรวมการเผยแพร่เว็บไซต์ฟรีด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify พร้อมโค้ดตัวอย่าง คำสั่ง Git วิธีแก้ปัญหา และเช็กลิสต์ก่อนส่งงาน">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deploy Web ฟรี — ภาพรวมเนื้อหาทั้งหมด (16 สไลด์ + คู่มือปฏิบัติ)">
+  <meta property="og:description" content="จากไฟล์บนเครื่อง สู่ลิงก์ที่เปิดได้จริง ด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify">
+  <meta property="og:url" content="https://seree999-dot.github.io/presentation_git/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f36820'/%3E%3Cpath d='M32 14L18 30h9v18h10V30h9L32 14z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -889,6 +895,226 @@
       font-size: 0.86rem;
     }
 
+    /* Interactive Additions: Toolbar, Copy, Tabs, Finder, QR */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      font: inherit;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover { background: #dc5714; border-color: #dc5714; }
+
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .btn-dark:hover { background: #34373f; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .code-wrap {
+      background: #1b1d22;
+      color: #f3f4f6;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2e3139;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #262930;
+      font-size: 0.82rem;
+      color: #d1d5db;
+      font-family: ui-monospace, monospace;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #e5e7eb;
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #4b5563;
+      background: #34373f;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #4b5563; }
+
+    .finder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .finder-q {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .finder-q label {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .finder-q select {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .finder-result {
+      margin-top: 6px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: var(--accent-soft);
+      border: 1px solid #f7c5a8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .url-tester {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .url-tester input {
+      flex: 1;
+      min-width: 240px;
+      font: inherit;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .qr-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-panel.open { display: flex; }
+
+    .qr-panel img {
+      width: 140px;
+      height: 140px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .is-hidden-by-filter { display: none !important; }
+
+    @media (max-width: 960px) {
+      .finder-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -925,8 +1151,9 @@
       <nav class="nav-links" aria-label="หมวดหมู่เนื้อหา">
         <a href="#concept">แนวคิด</a>
         <a href="#prep">เตรียมเว็บ</a>
+        <a href="#starter">โค้ดตัวอย่าง</a>
         <a href="#platforms">4 แพลตฟอร์ม</a>
-        <a href="#compare">เปรียบเทียบ</a>
+        <a href="#finder">ช่วยเลือก</a>
         <a href="#troubleshoot">แก้ปัญหา</a>
         <a href="#activity">กิจกรรม & เช็กลิสต์</a>
         <a href="#beyond">Backend & AI</a>
@@ -945,29 +1172,50 @@
         <div class="hero-meta">
           <span class="pill">📅 9 ธันวาคม 2569</span>
           <span class="pill">🌐 Static Web / React / Next.js</span>
-          <span class="pill">⚡ ฟรีตามโควตาและเงื่อนไขแต่ละบริการ</span>
+          <span class="pill">⚡ Deploy อัตโนมัติผ่าน GitHub Actions</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <button type="button" class="btn btn-accent" id="copy-page-url">คัดลอกลิงก์หน้าเว็บ</button>
+          <button type="button" class="btn" id="toggle-qr">แสดง QR Code เปิดบนมือถือ</button>
+        </div>
+        <div class="qr-panel" id="qr-panel" aria-live="polite">
+          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fseree999-dot.github.io%2Fpresentation_git%2F" alt="QR Code สำหรับเปิดหน้าเว็บ Deploy Web ฟรี บนมือถือ" loading="lazy">
+          <div>
+            <strong>สแกนเพื่อเปิดหน้าเว็บบนมือถือ</strong>
+            <p class="note-muted" style="margin:4px 0 8px;">ลิงก์จริง: <code>https://seree999-dot.github.io/presentation_git/</code></p>
+            <span id="qr-fallback" class="note-muted" style="display:none;">ไม่สามารถโหลดภาพ QR ได้ขณะออฟไลน์ — ใช้ปุ่มคัดลอกลิงก์ด้านบนแทนได้ครับ</span>
+          </div>
         </div>
       </div>
 
       <aside class="hero-summary-card" aria-label="สารบัญภาพรวม">
-        <h2>สารบัญเนื้อหาทั้งหมด (16 สไลด์)</h2>
+        <h2>สารบัญเนื้อหาทั้งหมด (16 สไลด์ + คู่มือปฏิบัติ)</h2>
         <div class="toc-grid">
           <a href="#concept"><span class="toc-num">03</span>Deploy คืออะไร</a>
           <a href="#prep"><span class="toc-num">04</span>เตรียมเว็บก่อนอัปโหลด</a>
+          <a href="#starter"><span class="toc-num">+</span>โค้ดตัวอย่าง Starter</a>
           <a href="#github-pages"><span class="toc-num">05</span>GitHub Pages</a>
           <a href="#cloudflare-pages"><span class="toc-num">06</span>Cloudflare Pages</a>
           <a href="#vercel"><span class="toc-num">07</span>Vercel</a>
           <a href="#netlify"><span class="toc-num">08</span>Netlify</a>
-          <a href="#updating"><span class="toc-num">09</span>วิธีอัปเดตเว็บ</a>
-          <a href="#compare"><span class="toc-num">10</span>เปรียบเทียบแพลตฟอร์ม</a>
+          <a href="#updating"><span class="toc-num">09</span>วิธีอัปเดต &amp; Git</a>
+          <a href="#finder"><span class="toc-num">10</span>ช่วยเลือก &amp; เปรียบเทียบ</a>
           <a href="#troubleshoot"><span class="toc-num">11</span>แก้ปัญหาที่พบบ่อย</a>
           <a href="#activity"><span class="toc-num">12</span>กิจกรรม 30 นาที</a>
           <a href="#checklist"><span class="toc-num">13</span>เช็กลิสต์ก่อนส่งลิงก์</a>
-          <a href="#docs"><span class="toc-num">14</span>คู่มืออ้างอิง</a>
-          <a href="#beyond"><span class="toc-num">15</span>Backend & CMS</a>
+          <a href="#docs"><span class="toc-num">14</span>คู่มือ &amp; Custom Domain</a>
+          <a href="#beyond"><span class="toc-num">15</span>Backend &amp; CMS</a>
           <a href="#ai-api"><span class="toc-num">16</span>API และ AI</a>
         </div>
       </aside>
+    </section>
+
+    <!-- Quick Search / Filter Bar -->
+    <section class="search-bar" aria-label="ค้นหาเนื้อหาอย่างรวดเร็ว">
+      <label for="quick-search" style="font-weight:700; font-size:0.94rem;">🔎 ค้นหาในหน้านี้:</label>
+      <input id="quick-search" class="search-input" type="search" placeholder="พิมพ์คำค้น เช่น 404, dist, vite, git push, custom domain, workers...">
+      <button type="button" class="btn" id="clear-search">ล้างคำค้น</button>
+      <span id="search-status" class="note-muted">แสดงครบทุกหัวข้อ</span>
     </section>
 
     <!-- Slide 3: Concept -->
@@ -1051,6 +1299,76 @@
 
       <div class="callout-orange">
         เว็บจาก React / Vite ต้อง Build ก่อนอัปโหลดไฟล์ผลลัพธ์ เช่น โฟลเดอร์ <code>dist</code>
+      </div>
+    </section>
+
+    <!-- Starter Template Section -->
+    <section id="starter" class="section">
+      <div class="section-head">
+        <div>
+          <h2>โค้ดตัวอย่างเริ่มต้นสำหรับโฟลเดอร์ <code>portfolio/</code></h2>
+          <p>คัดลอกไปวางเป็นไฟล์เริ่มต้น หรือกดดาวน์โหลด <code>index.html</code> ตัวอย่างเพื่อลอง Deploy ทันที</p>
+        </div>
+        <span class="slide-ref">ส่วนเสริมลงมือทำ</span>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="เลือกไฟล์ตัวอย่าง">
+          <button type="button" class="tab-btn active" data-tab="tab-html" role="tab" aria-selected="true">index.html</button>
+          <button type="button" class="tab-btn" data-tab="tab-css" role="tab" aria-selected="false">style.css</button>
+          <button type="button" class="btn btn-accent" id="download-starter" style="margin-left:auto;">⬇ ดาวน์โหลด index.html ตัวอย่าง</button>
+        </div>
+
+        <div id="tab-html" class="code-wrap">
+          <div class="code-head">
+            <span>portfolio/index.html</span>
+            <button type="button" class="copy-btn" data-copy-target="code-starter-html">คัดลอกโค้ด</button>
+          </div>
+          <pre id="code-starter-html">&lt;!doctype html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My Portfolio&lt;/title&gt;
+  &lt;link rel="stylesheet" href="./style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="wrap"&gt;
+    &lt;h1&gt;สวัสดีครับ/ค่ะ — ชื่อของคุณ&lt;/h1&gt;
+    &lt;p&gt;นี่คือเว็บแนะนำตัวที่ Deploy ออนไลน์ได้จริง&lt;/p&gt;
+    &lt;img src="./images/profile.jpg" alt="รูปโปรไฟล์" width="240"&gt;
+    &lt;h2&gt;ผลงานเด่น&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;โปรเจกต์ที่ 1 — เว็บแนะนำตัว&lt;/li&gt;
+      &lt;li&gt;โปรเจกต์ที่ 2 — สรุปบทเรียน&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+
+        <div id="tab-css" class="code-wrap" hidden>
+          <div class="code-head">
+            <span>portfolio/style.css</span>
+            <button type="button" class="copy-btn" data-copy-target="code-starter-css">คัดลอกโค้ด</button>
+          </div>
+          <pre id="code-starter-css">* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f7f5f1;
+  color: #212329;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+}
+img { max-width: 100%; height: auto; border-radius: 12px; }</pre>
+        </div>
       </div>
     </section>
 
@@ -1266,6 +1584,103 @@
           <div class="update-fit">เหมาะกับงานที่ปรับปรุงต่อเนื่อง</div>
         </article>
       </div>
+
+      <!-- Git Cheat Sheet + Auto-Deploy Workflow -->
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>คำสั่ง Git พื้นฐานสำหรับอัปเดตเว็บ (Terminal)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-git-cmds">คัดลอกคำสั่ง</button>
+          </div>
+          <pre id="code-git-cmds"># 1) เริ่มต้น Git ครั้งแรก (ทำครั้งเดียวในโฟลเดอร์โปรเจกต์)
+git init -b main
+git remote add origin https://github.com/USERNAME/REPO.git
+
+# 2) ทุกครั้งที่แก้ไฟล์และต้องการอัปเดตเว็บ
+git add .
+git commit -m "Update website content"
+git push -u origin main</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>.github/workflows/deploy.yml — Auto Deploy บน GitHub Pages</span>
+            <button type="button" class="copy-btn" data-copy-target="code-gh-workflow">คัดลอก YAML</button>
+          </div>
+          <pre id="code-gh-workflow">name: Deploy static content to Pages
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - id: deployment
+        uses: actions/deploy-pages@v4</pre>
+        </div>
+      </div>
+      <p class="note-muted">หมายเหตุ: หากไม่ถนัดใช้ Terminal สามารถกดปุ่ม <strong>Add file &gt; Upload files</strong> บนหน้าเว็บ GitHub Repository แล้วกด <strong>Commit changes</strong> ได้เช่นกัน</p>
+    </section>
+
+    <!-- Interactive Platform Finder -->
+    <section id="finder" class="section">
+      <div class="section-head">
+        <div>
+          <h2>ตัวช่วยเลือกแพลตฟอร์มให้เหมาะกับงานของคุณ</h2>
+          <p>เลือกโจทย์ 3 ข้อด้านล่าง ระบบจะแนะนำบริการที่เหมาะที่สุดจากทั้ง 4 แพลตฟอร์ม</p>
+        </div>
+        <span class="slide-ref">ส่วนเสริมช่วยตัดสินใจ</span>
+      </div>
+
+      <div class="card" style="display:grid; gap:16px;">
+        <div class="finder-grid">
+          <div class="finder-q">
+            <label for="q-type">1. ชนิดของเว็บไซต์</label>
+            <select id="q-type">
+              <option value="static">HTML / CSS / JS ล้วน</option>
+              <option value="vite">React / Vite (ต้อง Build เป็น dist)</option>
+              <option value="next">Next.js / Full-stack JS</option>
+              <option value="backend">มี API / ฐานข้อมูล / CMS</option>
+            </select>
+          </div>
+          <div class="finder-q">
+            <label for="q-method">2. วิธีส่งไฟล์ที่ถนัด</label>
+            <select id="q-method">
+              <option value="drag">ลากโฟลเดอร์ขึ้นเว็บทันที (ไม่อยากใช้ Git)</option>
+              <option value="git">เชื่อม GitHub แล้วอัปเดตอัตโนมัติเมื่อ Push</option>
+            </select>
+          </div>
+          <div class="finder-q">
+            <label for="q-goal">3. เป้าหมายหลัก</label>
+            <select id="q-goal">
+              <option value="class">ส่งงานในห้องเรียน / ทดลองครั้งแรก</option>
+              <option value="portfolio">Portfolio / เว็บเอกสารระยะยาว</option>
+              <option value="edge">เน้นความเร็วระดับ Edge / เรียก API</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="finder-result" id="finder-result" aria-live="polite">
+          <div>
+            <strong id="finder-title" style="font-size:1.08rem;">แนะนำ: Netlify Drop หรือ Cloudflare Pages</strong>
+            <p id="finder-reason" style="margin:4px 0 0; color:var(--muted);">เหมาะกับการลากโฟลเดอร์ที่มี index.html ขึ้นออนไลน์ทันทีโดยไม่ต้องตั้งค่า Git</p>
+          </div>
+          <a id="finder-link" class="btn btn-dark" href="#netlify">ดูขั้นตอนแพลตฟอร์มนี้ ↓</a>
+        </div>
+      </div>
     </section>
 
     <!-- Slide 10: Comparison Table -->
@@ -1356,7 +1771,27 @@
         <div class="trouble-item">
           <span class="trouble-num">5</span>
           <span class="trouble-symptom">หน้าแรกขึ้น แต่ URL ย่อย 404</span>
-          <span class="trouble-fix">ถ้าใช้ SPA ให้ตั้งค่า routing / fallback ตามแพลตฟอร์ม</span>
+          <span class="trouble-fix">ถ้าใช้ SPA ให้ตั้งค่า routing / fallback ตามแพลตฟอร์ม (ดูตัวอย่างไฟล์ตั้งค่าด้านล่าง)</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>_redirects (สำหรับ Netlify / Cloudflare Pages)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-redirects">คัดลอก</button>
+          </div>
+          <pre id="code-redirects">/*  /index.html  200</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>vercel.json (สำหรับ Vercel SPA Fallback)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-vercel-json">คัดลอก</button>
+          </div>
+          <pre id="code-vercel-json">{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}</pre>
         </div>
       </div>
     </section>
@@ -1401,6 +1836,15 @@
       <div class="callout-orange">
         เกณฑ์ผ่าน: ลิงก์เปิดได้ รูปครบ ใช้มือถือได้ และอัปเดตเนื้อหาสำเร็จ
       </div>
+
+      <div class="card" style="display:grid; gap:10px;">
+        <h3 style="margin:0; font-size:1.05rem;">ทดสอบเปิด Production URL ของคุณ</h3>
+        <div class="url-tester">
+          <input id="student-url" type="url" placeholder="วางลิงก์เว็บของคุณ เช่น https://username.github.io/portfolio/">
+          <button type="button" class="btn btn-dark" id="test-url-btn">ตรวจสอบและเปิดลิงก์ ↗</button>
+        </div>
+        <span id="url-test-msg" class="note-muted">ตรวจสอบว่าขึ้นต้นด้วย <code>https://</code> และไม่ใช่ไฟล์ในเครื่อง (<code>file://</code>)</span>
+      </div>
     </section>
 
     <!-- Slide 13: Interactive Checklist -->
@@ -1419,6 +1863,7 @@
           <div class="progress-bar" aria-hidden="true">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
+          <button type="button" class="btn" id="reset-checklist">ล้างรายการ</button>
         </div>
 
         <div class="checklist-grid" id="checklist-grid">
@@ -1470,6 +1915,24 @@
       </div>
 
       <p class="note-muted">หมายเหตุ: ภาพประกอบและแผงตั้งค่าในชุดสไลด์จัดทำเพื่อการสอน ไม่ใช่ภาพหน้าจอบัญชีผู้ใช้งาน</p>
+
+      <div class="card" style="display:grid; gap:10px;">
+        <h3 style="margin:0; font-size:1.08rem;">แนวทางผูกโดเมนส่วนตัว (Custom Domain) เบื้องต้น</h3>
+        <div class="grid-3">
+          <div>
+            <strong>1. เพิ่มโดเมนในหน้าตั้งค่า</strong>
+            <p class="note-muted">ใส่ชื่อโดเมน (เช่น <code>portfolio.example.com</code>) ในเมนู Custom domains ของแพลตฟอร์ม</p>
+          </div>
+          <div>
+            <strong>2. ตั้งค่า DNS Record</strong>
+            <p class="note-muted">ชี้ <code>CNAME</code> (สำหรับซับโดเมน) หรือ <code>A</code> record (สำหรับโดเมนหลัก) ที่ผู้ให้บริการโดเมน</p>
+          </div>
+          <div>
+            <strong>3. รอ DNS &amp; HTTPS ทำงาน</strong>
+            <p class="note-muted">รอระบบตรวจสอบ DNS และออกใบรับรอง SSL/HTTPS อัตโนมัติ (มักใช้เวลาไม่กี่นาทีถึงไม่กี่ชั่วโมง)</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Slide 15: Beyond Static (Backend & CMS) -->
@@ -1594,6 +2057,217 @@
       });
 
       render();
+
+      const resetBtn = document.getElementById('reset-checklist');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          boxes.forEach((box) => {
+            box.checked = false;
+            saved[box.dataset.id] = false;
+          });
+          try {
+            localStorage.removeItem(storageKey);
+          } catch (_) {}
+          render();
+        });
+      }
+
+      // Copy Page URL & QR Code Toggle
+      const copyPageBtn = document.getElementById('copy-page-url');
+      if (copyPageBtn) {
+        copyPageBtn.addEventListener('click', async () => {
+          const targetUrl = location.href.startsWith('http')
+            ? location.href.split('#')[0]
+            : 'https://seree999-dot.github.io/presentation_git/';
+          try {
+            await navigator.clipboard.writeText(targetUrl);
+            copyPageBtn.textContent = 'คัดลอกลิงก์แล้ว ✓';
+            setTimeout(() => { copyPageBtn.textContent = 'คัดลอกลิงก์หน้าเว็บ'; }, 1800);
+          } catch (_) {
+            prompt('คัดลอกลิงก์ด้านล่าง:', targetUrl);
+          }
+        });
+      }
+
+      const toggleQrBtn = document.getElementById('toggle-qr');
+      const qrPanel = document.getElementById('qr-panel');
+      const qrImg = document.getElementById('qr-img');
+      const qrFallback = document.getElementById('qr-fallback');
+      if (toggleQrBtn && qrPanel) {
+        toggleQrBtn.addEventListener('click', () => {
+          const open = qrPanel.classList.toggle('open');
+          toggleQrBtn.textContent = open ? 'ซ่อน QR Code' : 'แสดง QR Code เปิดบนมือถือ';
+        });
+      }
+      if (qrImg && qrFallback) {
+        qrImg.addEventListener('error', () => {
+          qrImg.style.display = 'none';
+          qrFallback.style.display = 'block';
+        });
+      }
+
+      // Quick Filter / Search
+      const searchInput = document.getElementById('quick-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const searchStatus = document.getElementById('search-status');
+      const sections = Array.from(document.querySelectorAll('main > section.section'));
+
+      function applySearch() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) {
+          sections.forEach((sec) => sec.classList.remove('is-hidden-by-filter'));
+          searchStatus.textContent = 'แสดงครบทุกหัวข้อ';
+          return;
+        }
+        let matched = 0;
+        sections.forEach((sec) => {
+          const hit = sec.textContent.toLowerCase().includes(q);
+          sec.classList.toggle('is-hidden-by-filter', !hit);
+          if (hit) matched += 1;
+        });
+        searchStatus.textContent = matched > 0
+          ? `พบ ${matched} หมวดหมู่ที่ตรงกับ "${searchInput.value.trim()}"`
+          : `ไม่พบหัวข้อที่ตรงกับ "${searchInput.value.trim()}"`;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applySearch);
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          applySearch();
+          searchInput.focus();
+        });
+      }
+
+      // Starter Code Tabs & Download
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            const panel = document.getElementById(b.dataset.tab);
+            if (panel) panel.hidden = !active;
+          });
+        });
+      });
+
+      const downloadStarterBtn = document.getElementById('download-starter');
+      if (downloadStarterBtn) {
+        downloadStarterBtn.addEventListener('click', () => {
+          const src = document.getElementById('code-starter-html').textContent;
+          const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'index.html';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        });
+      }
+
+      // Copy Code Buttons
+      document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (!target) return;
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            btn.textContent = 'คัดลอกแล้ว ✓';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch (_) {}
+        });
+      });
+
+      // Interactive Platform Finder
+      const qType = document.getElementById('q-type');
+      const qMethod = document.getElementById('q-method');
+      const qGoal = document.getElementById('q-goal');
+      const fTitle = document.getElementById('finder-title');
+      const fReason = document.getElementById('finder-reason');
+      const fLink = document.getElementById('finder-link');
+
+      function updateFinder() {
+        const t = qType.value;
+        const m = qMethod.value;
+        const g = qGoal.value;
+        let title = 'แนะนำ: GitHub Pages';
+        let reason = 'เหมาะกับเว็บ Static และ Portfolio ที่เก็บโค้ดบน GitHub';
+        let href = '#github-pages';
+
+        if (t === 'backend') {
+          title = 'แนะนำ: Railway / WordPress.com / Wix';
+          reason = 'งานที่มี API ฐานข้อมูล หรือระบบจัดการบทความ เหมาะกับทางเลือกกลุ่ม Backend & CMS';
+          href = '#beyond';
+        } else if (t === 'next') {
+          title = 'แนะนำ: Vercel';
+          reason = 'รองรับ Next.js และงานส่วนบุคคล (Hobby) พร้อมเชื่อมต่อ GitHub Deploy อัตโนมัติ';
+          href = '#vercel';
+        } else if (m === 'drag') {
+          if (g === 'edge') {
+            title = 'แนะนำ: Cloudflare Pages (Direct Upload)';
+            reason = 'อัปโหลดโฟลเดอร์ได้โดยตรงและเผยแพร่ผ่านเครือข่าย Cloudflare';
+            href = '#cloudflare-pages';
+          } else {
+            title = 'แนะนำ: Netlify Drop';
+            reason = 'ลากโฟลเดอร์ที่มี index.html หรือ dist วางแล้วรับลิงก์ทดสอบได้ทันที';
+            href = '#netlify';
+          }
+        } else {
+          if (t === 'vite') {
+            title = g === 'edge' ? 'แนะนำ: Cloudflare Pages (Git)' : 'แนะนำ: Vercel หรือ Netlify';
+            reason = 'เชื่อม GitHub เพื่อรันคำสั่ง Build (เช่น npm run build -> dist) ให้อัตโนมัติเมื่อ Push';
+            href = g === 'edge' ? '#cloudflare-pages' : '#vercel';
+          } else if (g === 'edge') {
+            title = 'แนะนำ: Cloudflare Pages + Workers';
+            reason = 'เหมาะกับเว็บ Static ที่ต้องการความเร็วระดับ Edge และต่อยอด API ด้วย Workers';
+            href = '#cloudflare-pages';
+          } else {
+            title = 'แนะนำ: GitHub Pages (พร้อม GitHub Actions)';
+            reason = 'ฟรีสำหรับ Public Repository และอัปเดตเว็บอัตโนมัติทุกครั้งที่ Push โค้ดใหม่';
+            href = '#github-pages';
+          }
+        }
+
+        fTitle.textContent = title;
+        fReason.textContent = reason;
+        fLink.setAttribute('href', href);
+      }
+
+      if (qType && qMethod && qGoal) {
+        [qType, qMethod, qGoal].forEach((el) => el.addEventListener('change', updateFinder));
+        updateFinder();
+      }
+
+      // Workshop URL Tester
+      const studentUrlInput = document.getElementById('student-url');
+      const testUrlBtn = document.getElementById('test-url-btn');
+      const urlTestMsg = document.getElementById('url-test-msg');
+      if (testUrlBtn && studentUrlInput && urlTestMsg) {
+        testUrlBtn.addEventListener('click', () => {
+          const raw = (studentUrlInput.value || '').trim();
+          if (!raw) {
+            urlTestMsg.textContent = 'กรุณาวาง URL เว็บไซต์ของคุณก่อนกดทดสอบ';
+            urlTestMsg.style.color = '#b91c1c';
+            return;
+          }
+          if (!/^https:\/\//i.test(raw)) {
+            urlTestMsg.textContent = 'URL ควรขึ้นต้นด้วย https:// (ไม่ใช่ http:// หรือ file://)';
+            urlTestMsg.style.color = '#b91c1c';
+            return;
+          }
+          try {
+            const parsed = new URL(raw);
+            urlTestMsg.textContent = `รูปแบบ URL ถูกต้อง (${parsed.hostname}) — กำลังเปิดในแท็บใหม่`;
+            urlTestMsg.style.color = '#008b8b';
+            window.open(parsed.href, '_blank', 'noopener,noreferrer');
+          } catch (_) {
+            urlTestMsg.textContent = 'รูปแบบ URL ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
+            urlTestMsg.style.color = '#b91c1c';
+          }
+        });
+      }
     })();
   </script>
 </body>
