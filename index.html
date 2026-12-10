@@ -836,6 +836,188 @@
       word-break: break-all;
     }
 
+    /* Floating ChatBot Widget */
+    .chatbot-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(33, 35, 41, 0.28);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .chatbot-fab:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .chatbot-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 78px;
+      z-index: 95;
+      width: min(410px, calc(100vw - 24px));
+      max-height: min(600px, calc(100dvh - 104px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 54px rgba(33, 35, 41, 0.24);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chatbot-drawer.open { display: flex; }
+
+    .chat-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-header-title {
+      display: grid;
+      gap: 2px;
+    }
+
+    .chat-header-title strong { font-size: 0.98rem; color: #ffab73; }
+    .chat-status { font-size: 0.76rem; color: #d1d5db; }
+
+    .chat-header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chat-icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chat-icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .chat-scope-note {
+      background: var(--accent-soft);
+      color: #9a3412;
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-bottom: 1px solid #fed7aa;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      min-height: 220px;
+    }
+
+    .chat-msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.warn {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .chat-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-chip {
+      font: inherit;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chat-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .chat-form input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -848,7 +1030,7 @@
     }
 
     @media print {
-      .topbar, .search-bar, .hero-actions, .btn { display: none; }
+      .topbar, .search-bar, .hero-actions, .btn, .chatbot-fab, .chatbot-drawer { display: none; }
       body { background: #fff; }
       .card, .hero, .table-wrap, .trouble-list, .checklist-card {
         box-shadow: none;
@@ -894,6 +1076,7 @@
           <a class="btn btn-accent" href="./vibecode-presentation.html">▶ เปิด Presentation (สไลด์ 16:9 AI Vibecode)</a>
           <a class="btn btn-dark" href="./presentation.html">📑 เปิด Presentation เดิม (Deploy Web ฟรี 16 สไลด์)</a>
           <a class="btn btn-outline-accent" href="https://seree999-dot.github.io/webdeploypresent/" target="_blank" rel="noopener noreferrer">🌐 Web Deploy Presentation (webdeploypresent) ↗</a>
+          <button type="button" class="btn" id="open-chatbot-hero">💬 ถาม-ตอบ ChatBot</button>
           <button type="button" class="btn" id="copy-page-url">คัดลอกลิงก์หน้านี้</button>
           <button type="button" class="btn" id="toggle-qr">QR มือถือ</button>
         </div>
@@ -2015,6 +2198,38 @@ npx wrangler deploy</pre>
     </footer>
   </main>
 
+  <!-- Floating ChatBot -->
+  <button type="button" class="chatbot-fab" id="chatbot-fab" aria-expanded="false" aria-controls="chatbot-drawer">
+    💬 ถาม-ตอบข้อมูลในเว็บ
+  </button>
+
+  <section class="chatbot-drawer" id="chatbot-drawer" aria-label="แชตบอทถาม-ตอบข้อมูลในระบบ">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <strong>AI Vibecode Assistant</strong>
+        <span class="chat-status" id="chat-status">กำลังตรวจสอบการเชื่อมต่อ Worker...</span>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="chat-icon-btn" id="chat-clear">ล้าง</button>
+        <button type="button" class="chat-icon-btn" id="chat-close" aria-label="ปิดหน้าต่างแชต">✕</button>
+      </div>
+    </div>
+    <div class="chat-scope-note">
+      ตอบเฉพาะข้อมูลในระบบนี้ (Antigravity, GitHub, Cloudflare, Case Study, Webdemo และ Deploy Web ฟรี)
+    </div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips">
+      <button type="button" class="chat-chip" data-q="Google Antigravity มี 3 รูปแบบการใช้งานอะไรบ้าง?">Google Antigravity ใช้ทำอะไร?</button>
+      <button type="button" class="chat-chip" data-q="cf CLI ต่างจาก wrangler อย่างไร?">cf CLI vs wrangler</button>
+      <button type="button" class="chat-chip" data-q="Case Study มีไฟล์และ Prompt อะไรบ้าง?">สรุป Case Study</button>
+      <button type="button" class="chat-chip" data-q="Webdemo ในหน้านี้มีระบบอะไรบ้าง?">Webdemo มีอะไรบ้าง?</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" maxlength="1000" placeholder="พิมพ์คำถามเกี่ยวกับข้อมูลในเว็บนี้..." autocomplete="off">
+      <button type="submit" class="btn btn-accent" id="chat-send">ส่ง</button>
+    </form>
+  </section>
+
   <script>
     (function () {
       // Checklist persistence
@@ -2211,6 +2426,130 @@ npx wrangler deploy</pre>
             : 'pushing code to GitHub and enabling page   link github [  add link ]';
         });
       }
+
+      // ChatBot Widget (Cloudflare Worker -> Gemini API)
+      const WORKER_BASE = 'https://presentation-git-chatbot.seree999.workers.dev';
+      const fab = document.getElementById('chatbot-fab');
+      const openHeroBtn = document.getElementById('open-chatbot-hero');
+      const drawer = document.getElementById('chatbot-drawer');
+      const closeBtn = document.getElementById('chat-close');
+      const clearBtn = document.getElementById('chat-clear');
+      const statusEl = document.getElementById('chat-status');
+      const msgsEl = document.getElementById('chat-messages');
+      const formEl = document.getElementById('chat-form');
+      const inputEl = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('chat-send');
+      const chipBtns = Array.from(document.querySelectorAll('.chat-chip[data-q]'));
+
+      let chatHistory = [];
+      let healthChecked = false;
+      let sending = false;
+
+      function appendMsg(role, text, isWarn = false) {
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot') + (isWarn ? ' warn' : '');
+        div.textContent = text;
+        msgsEl.appendChild(div);
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        return div;
+      }
+
+      function initWelcome() {
+        if (msgsEl.children.length === 0) {
+          appendMsg(
+            'bot',
+            'สวัสดีครับ! ถามข้อมูลเกี่ยวกับ Google Antigravity, GitHub, Cloudflare, Case Study, Webdemo หรือ Deploy Web ฟรี ในระบบนี้ได้เลยครับ'
+          );
+        }
+      }
+
+      async function checkHealth() {
+        if (healthChecked) return;
+        healthChecked = true;
+        try {
+          const res = await fetch(`${WORKER_BASE}/api/health`);
+          const data = await res.json();
+          if (data && data.configured) {
+            statusEl.textContent = '🟢 เชื่อมต่อ Worker + Gemini พร้อมใช้งาน';
+          } else {
+            statusEl.textContent = '🟠 รอตั้งค่า GEMINI_API_KEY ใน Worker Secret';
+            appendMsg(
+              'bot',
+              'ระบบ Worker พร้อมแล้ว แต่ยังไม่ได้ใส่ GEMINI_API_KEY ใน Worker Secret — ผู้ดูแลระบบสามารถใส่ Key ด้วยคำสั่ง:\nnpx wrangler secret put GEMINI_API_KEY',
+              true
+            );
+          }
+        } catch (_) {
+          statusEl.textContent = '🔴 ไม่สามารถตรวจสถานะ Worker ได้ในขณะนี้';
+        }
+      }
+
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          initWelcome();
+          checkHealth();
+          inputEl.focus();
+        }
+      }
+
+      if (fab) fab.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+      if (openHeroBtn) openHeroBtn.addEventListener('click', () => setOpen(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          chatHistory = [];
+          msgsEl.textContent = '';
+          initWelcome();
+        });
+      }
+
+      async function sendQuestion(text) {
+        const q = (text || '').trim();
+        if (!q || sending) return;
+        sending = true;
+        sendBtn.disabled = true;
+        inputEl.value = '';
+        appendMsg('user', q);
+        const thinkingNode = appendMsg('bot', 'กำลังค้นหาคำตอบจากข้อมูลในระบบ...');
+
+        try {
+          const res = await fetch(`${WORKER_BASE}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: q, history: chatHistory.slice(-6) })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.reply) {
+            thinkingNode.classList.add('warn');
+            thinkingNode.textContent = data.message || 'ไม่สามารถรับคำตอบได้ในขณะนี้';
+          } else {
+            thinkingNode.textContent = data.reply;
+            chatHistory.push({ role: 'user', text: q });
+            chatHistory.push({ role: 'model', text: data.reply });
+            statusEl.textContent = '🟢 เชื่อมต่อ Worker + Gemini พร้อมใช้งาน';
+          }
+        } catch (_) {
+          thinkingNode.classList.add('warn');
+          thinkingNode.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อ Cloudflare Worker กรุณาลองใหม่อีกครั้ง';
+        } finally {
+          sending = false;
+          sendBtn.disabled = false;
+          msgsEl.scrollTop = msgsEl.scrollHeight;
+        }
+      }
+
+      if (formEl) {
+        formEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendQuestion(inputEl.value);
+        });
+      }
+
+      chipBtns.forEach((chip) => {
+        chip.addEventListener('click', () => sendQuestion(chip.dataset.q));
+      });
     })();
   </script>
 </body>
