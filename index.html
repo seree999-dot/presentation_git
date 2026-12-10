@@ -799,6 +799,7 @@
         <a href="#cloudflare">3. Cloudflare</a>
         <a href="#ecosystem">DB &amp; AI</a>
         <a href="#playbook">Config &amp; Prompt</a>
+        <a href="#case-study">Case Study</a>
         <a href="#troubleshoot">แก้ปัญหา</a>
         <a class="nav-pres" href="./vibecode-presentation.html">▶ โหมด Presentation</a>
         <a href="./presentation.html">Presentation เดิม</a>
@@ -853,8 +854,9 @@
           <a href="#ecosystem"><span class="toc-num">08</span>Cloudflare Full-Stack &amp; AI</a>
           <a href="#compare"><span class="toc-num">09</span>ช่วยเลือก &amp; เปรียบเทียบ</a>
           <a href="#playbook"><span class="toc-num">10</span>Config &amp; Prompt สำเร็จรูป</a>
-          <a href="#troubleshoot"><span class="toc-num">11</span>แก้ปัญหาที่พบบ่อย</a>
-          <a href="#checklist"><span class="toc-num">12</span>เช็กลิสต์ก่อน Deploy จริง</a>
+          <a href="#case-study"><span class="toc-num">11</span>Case Study: เว็บรายวิชา</a>
+          <a href="#troubleshoot"><span class="toc-num">12</span>แก้ปัญหาที่พบบ่อย</a>
+          <a href="#checklist"><span class="toc-num">13</span>เช็กลิสต์ก่อน Deploy จริง</a>
         </div>
       </aside>
     </section>
@@ -1386,6 +1388,86 @@ cf deploy
 npx wrangler dev
 npx wrangler secret put API_KEY
 npx wrangler deploy</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Case Study -->
+    <section id="case-study" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Case Study: เว็บไซต์แนะนำรายวิชาและบทเรียน (2 ไฟล์พร้อมใช้)</h2>
+          <p>ตัวอย่างโจทย์จริงสำหรับนำไปใช้ทำ AI Vibecode ใน Google Antigravity เพื่อสร้างเว็บแนะนำรายวิชาของครูผู้สอน แล้วอัปโหลดขึ้น GitHub และ Cloudflare</p>
+        </div>
+        <span class="stage-tag agy">Case Study • Education</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card accent-top-agy">
+          <h3>ไฟล์ที่ 1: <code>Index.html</code></h3>
+          <p>หน้าหลักแนะนำรายวิชา ระดับชั้น ชื่อผู้สอน สถานศึกษา คำอธิบายรายวิชา ผลลัพธ์การเรียนรู้ 3 ข้อ หน่วยการเรียนรู้ 3–5 หน่วย และปุ่ม “เริ่มเรียน” ลิงก์ไป <code>./lesson.html</code></p>
+        </article>
+        <article class="card accent-top-gh">
+          <h3>ไฟล์ที่ 2: <code>lesson.html</code></h3>
+          <p>หน้าเนื้อหาบทเรียนหน่วยแรก ตัวอย่างใกล้ตัว ปุ่มเปิด/ปิด “ดูตัวอย่างเพิ่มเติม” แบบทดสอบ 5 ข้อ (4 ตัวเลือก) ตรวจคะแนนพร้อมเฉลย/เหตุผล ปุ่ม “ทำใหม่” และ “กลับหน้าหลัก”</p>
+        </article>
+        <article class="card accent-top-cf">
+          <h3>ต่อยอดสู่ GitHub &amp; Cloudflare</h3>
+          <p>นำ 2 ไฟล์ที่ได้มาวางในโฟลเดอร์โปรเจกต์ ทดสอบเปิดบนเบราว์เซอร์ แล้วสั่ง Google Antigravity Push ขึ้น GitHub และ Deploy ขึ้น Cloudflare Workers / Pages ได้ทันที</p>
+        </article>
+      </div>
+
+      <div class="card" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0;">Prompt ต้นแบบสำหรับ Case Study (คัดลอกไปใช้ได้ทันที)</h3>
+            <p class="note-muted">เปลี่ยนข้อความในวงเล็บ <code>[...]</code> ให้ตรงกับรายวิชาของคุณ แล้ววางใน Google Antigravity หรือ AI ที่ใช้งาน</p>
+          </div>
+          <button type="button" class="btn btn-accent copy-btn" data-copy-target="code-case-study-prompt" style="padding:9px 16px; font-size:0.9rem; border-color:var(--accent); background:var(--accent);">📋 คัดลอก Prompt ทั้งหมด</button>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>case-study-prompt.txt — เว็บไซต์แนะนำรายวิชา (Index.html + lesson.html)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-case-study-prompt">คัดลอก Prompt</button>
+          </div>
+          <pre id="code-case-study-prompt" style="white-space:pre-wrap;">คุณคือผู้พัฒนาเว็บไซต์เพื่อการศึกษา สร้างเว็บไซต์แนะนำรายวิชาของคุณครู 1 วิชา เป็นภาษาไทย โดยใช้ HTML5, CSS และ JavaScript
+
+ข้อมูลรายวิชา
+- ชื่อรายวิชา: [ชื่อวิชา]
+- ระดับชั้น: [ระดับชั้นหรือชั้นปี]
+- ผู้สอน: [ชื่อคุณครู]
+- โรงเรียนหรือมหาวิทยาลัย: [ชื่อสถานศึกษา]
+- หัวข้อหลักของรายวิชา: [ระบุ 3–5 หัวข้อ หรือให้ AI เสนอ]
+- โทนสีเว็บไซต์: [เช่น ขาว–น้ำเงิน หรือเทา–ส้ม]
+
+สร้างไฟล์ HTML จำนวน 2 ไฟล์ โดยฝัง CSS ใน &lt;style&gt; และ JavaScript ใน &lt;script&gt; ของแต่ละไฟล์
+
+1. Index.html — หน้าหลัก
+   - แสดงชื่อรายวิชา ระดับชั้น ชื่อผู้สอน และชื่อสถานศึกษา
+   - เขียนคำอธิบายรายวิชาแบบสั้น ๆ พร้อมผลลัพธ์การเรียนรู้ 3 ข้อ
+   - แสดงภาพรวมหน่วยการเรียนรู้ 3–5 หน่วย แต่ละหน่วยมีชื่อและคำอธิบายสั้น ๆ
+   - มีปุ่ม “เริ่มเรียน” ลิงก์ไปที่ ./lesson.html
+
+2. lesson.html — หน้าเนื้อหาบทเรียน
+   - แสดงเนื้อหาของหน่วยแรก พร้อมตัวอย่างใกล้ตัวที่เหมาะกับระดับชั้น
+   - มีปุ่ม “ดูตัวอย่างเพิ่มเติม” ที่กดเปิดและปิดเนื้อหาได้ด้วย JavaScript
+   - มีแบบทดสอบท้ายบท 5 ข้อ ข้อละ 4 ตัวเลือก ใช้ radio button ให้เลือกได้ข้อละหนึ่งคำตอบ
+   - มีปุ่ม “ตรวจคำตอบ” แสดงคะแนนเต็ม 5 พร้อมเฉลยและเหตุผลสั้น ๆ รายข้อ
+   - หากตอบไม่ครบ ให้แจ้งหมายเลขข้อที่ยังไม่ได้ตอบก่อนตรวจคะแนน
+   - มีปุ่ม “ทำใหม่” เพื่อล้างคำตอบ คะแนน และเฉลย
+   - มีปุ่ม “กลับหน้าหลัก” ลิงก์ไปที่ ./Index.html
+
+ข้อกำหนดร่วม
+- ใช้ UTF-8 และกำหนด lang="th" เพื่อรองรับภาษาไทย
+- ออกแบบให้แสดงผลได้ทั้งมือถือ แท็บเล็ต และคอมพิวเตอร์
+- ใช้ HTML, CSS และ JavaScript มาตรฐาน โดยไม่ใช้เฟรมเวิร์กหรือไฟล์จากภายนอก
+- เมื่อบันทึกทั้งสองไฟล์ไว้ในโฟลเดอร์เดียวกัน ต้องเปิด Index.html ในเบราว์เซอร์และใช้งานลิงก์กับแบบทดสอบได้ทันที
+- ใช้ชื่อไฟล์และตัวพิมพ์ใหญ่–เล็กตามที่กำหนดทุกจุด
+- ใช้ข้อมูลตามที่ให้ หากข้อมูลผู้สอนหรือสถานศึกษายังว่าง ให้คงช่องสำหรับกรอกไว้
+
+รูปแบบคำตอบ
+แสดงโค้ดฉบับสมบูรณ์แยกเป็น 2 บล็อก โดยระบุชื่อไฟล์ Index.html และ lesson.html ไว้เหนือแต่ละบล็อก เพื่อให้คัดลอกไปบันทึกและเปิดใช้งานได้ทันที</pre>
         </div>
       </div>
     </section>
