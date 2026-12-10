@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Vibecode: Google Antigravity → GitHub → Cloudflare | Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deck-bg: #212329;
+      --slide-bg: #f7f5f1;
+      --surface: #ffffff;
+      --ink: #212329;
+      --muted: #5c5f66;
+      --accent: #f36820;
+      --accent-light: #ffab73;
+      --agy: #2563eb;
+      --gh: #6d28d9;
+      --cf: #ea580c;
+      --teal: #008b8b;
+      --border: #e2ddd5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--deck-bg);
+      color: #fff;
+      font: 16px/1.55 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+
+    main {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+      padding: 14px clamp(10px, 3vw, 42px);
+    }
+
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-bar strong { color: var(--accent-light); font-size: 1.05rem; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    a.nav-btn, button, select {
+      font: inherit;
+      color: inherit;
+      background: #34373f;
+      border: 1px solid #727680;
+      border-radius: 8px;
+      min-height: 38px;
+      padding: 6px 12px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    a.nav-btn:hover, button:hover:not(:disabled) {
+      background: #434752;
+    }
+
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    select { max-width: 56vw; }
+    button:focus-visible, select:focus-visible, a.nav-btn:focus-visible {
+      outline: 3px solid #ffa05e;
+      outline-offset: 2px;
+    }
+
+    .stage-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+    }
+
+    .slide-frame {
+      width: 100%;
+      max-width: min(1160px, calc((100dvh - 150px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--slide-bg);
+      color: var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border-left: 8px solid var(--accent);
+    }
+
+    .slide-content {
+      padding: clamp(18px, 3vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(10px, 1.8vw, 22px);
+      overflow-y: auto;
+    }
+
+    .slide-footer {
+      padding: 10px clamp(18px, 3vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .slide-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #fff1e8;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 2rem);
+      line-height: 1.22;
+    }
+
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(12px, 1.5vw, 18px);
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+    .box.dark {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .box.dark p, .box.dark li { color: #d1d5db; }
+
+    .box h3 {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+    }
+
+    .box p, .box li {
+      margin: 0;
+      font-size: clamp(0.8rem, 1vw, 0.94rem);
+      color: var(--muted);
+    }
+
+    .box ul, .box ol {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .badge.agy { background: var(--agy); }
+    .badge.gh { background: var(--gh); }
+    .badge.cf { background: var(--cf); }
+    .badge.teal { background: var(--teal); }
+
+    .banner {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+      font-weight: 600;
+    }
+
+    .banner.orange { background: var(--accent); }
+
+    code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      background: #efece6;
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    .box.dark code {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffab73;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+    }
+
+    th {
+      background: var(--ink);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:nth-child(even) td { background: #faf8f5; }
+
+    @media (max-width: 820px) {
+      .slide-frame {
+        aspect-ratio: auto;
+        min-height: 62dvh;
+        max-width: 100%;
+      }
+      .cols-3, .cols-2, .cols-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main id="deck">
+    <header>
+      <div class="brand-bar">
+        <strong>AI Vibecode: Antigravity → GitHub → Cloudflare</strong>
+      </div>
+      <div class="top-actions">
+        <a class="nav-btn" href="./index.html">← อ่านฉบับเต็ม (Index)</a>
+        <a class="nav-btn" href="./presentation.html">Presentation เดิม (Deploy Web ฟรี)</a>
+        <button id="full" type="button">เต็มจอ</button>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <section class="slide-frame" id="slide-stage" aria-live="polite"></section>
+    </div>
+
+    <footer aria-label="ควบคุมสไลด์">
+      <button id="prev" type="button" aria-label="สไลด์ก่อนหน้า">← ก่อนหน้า</button>
+      <select id="jump" aria-label="เลือกสไลด์"></select>
+      <span id="count"></span>
+      <button id="next" type="button" aria-label="สไลด์ถัดไป">ถัดไป →</button>
+    </footer>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        title: "AI Vibecode: Antigravity → GitHub → Cloudflare",
+        html: `
+          <span class="eyebrow">Playbook &amp; Architecture • 10 ธันวาคม 2569</span>
+          <h1>AI Vibecode:<br>Google Antigravity → GitHub → Cloudflare</h1>
+          <p class="lead">จากไอเดียและ Prompt สู่ซอร์สโค้ดที่มีมาตรฐาน เวอร์ชันคอนโทรลบน GitHub และเว็บความเร็วสูงบนเครือข่าย Edge ของ Cloudflare</p>
+          <div class="cols-3">
+            <div class="box">
+              <span class="badge agy">1</span>
+              <h3>Google Antigravity</h3>
+              <p>Agentic IDE, Desktop App &amp; CLI สำหรับ Vibecode, วางแผน, เขียนโค้ด และทดสอบจริง</p>
+            </div>
+            <div class="box">
+              <span class="badge gh">2</span>
+              <h3>GitHub</h3>
+              <p>Repository เก็บประวัติโค้ด, Pull Request, Code Review และ CI/CD อัตโนมัติ</p>
+            </div>
+            <div class="box">
+              <span class="badge cf">3</span>
+              <h3>Cloudflare</h3>
+              <p>Workers Static Assets, Workers Builds, Pages, D1/R2/KV และ Workers AI บน Edge</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "AI Vibecode คืออะไร",
+        html: `
+          <h2>AI Vibecode: เปลี่ยนจากพิมพ์โค้ดเอง เป็นกำกับระบบด้วย AI Agent</h2>
+          <p class="lead">หัวใจสำคัญไม่ใช่แค่สั่ง AI เขียนโค้ดเร็วขึ้น แต่คือการคุมสถาปัตยกรรม ความปลอดภัย และการตรวจสอบผลลัพธ์</p>
+          <div class="cols-4">
+            <div class="box">
+              <span class="badge">01</span>
+              <h3>Prompt &amp; Context</h3>
+              <p>อธิบายเป้าหมาย ขอบเขต ผู้ใช้ และไฟล์อ้างอิงให้ชัด</p>
+            </div>
+            <div class="box">
+              <span class="badge">02</span>
+              <h3>Plan &amp; Guardrails</h3>
+              <p>ใช้ Rules, Skills และ Planning Mode คุมคุณภาพก่อนลงมือ</p>
+            </div>
+            <div class="box">
+              <span class="badge">03</span>
+              <h3>Build &amp; Verify</h3>
+              <p>รันทดสอบใน Terminal/Browser จริง ไม่เชื่อโค้ดโดยไม่ตรวจ</p>
+            </div>
+            <div class="box">
+              <span class="badge">04</span>
+              <h3>Ship via Git</h3>
+              <p>Commit + Push ขึ้น GitHub เพื่อ Deploy อัตโนมัติสู่ผู้ใช้จริง</p>
+            </div>
+          </div>
+          <div class="banner">Vibecode ที่ยั่งยืน = AI เขียนโค้ดเร็ว + มนุษย์ตรวจความถูกต้อง + GitHub เก็บประวัติ + Cloudflare เสิร์ฟขึ้น Production</div>
+        `
+      },
+      {
+        title: "ภาพรวมสถาปัตยกรรม End-to-End",
+        html: `
+          <h2>End-to-End Pipeline: จากเครื่องสู่ Edge ทั่วโลก</h2>
+          <p class="lead">การไหลของโค้ดและคำสั่งอัตโนมัติทั้ง 4 ช่วงตั้งแต่เริ่มต้นจนถึงมือผู้ใช้งาน</p>
+          <div class="cols-4">
+            <div class="box">
+              <span class="badge agy">A</span>
+              <h3>Local Workspace</h3>
+              <ul>
+                <li>สร้าง/แก้ไฟล์ด้วย Antigravity</li>
+                <li>ทดสอบใน Sandbox / Local Dev</li>
+                <li>ตรวจ <code>.gitignore</code> ไม่มี Secret</li>
+              </ul>
+            </div>
+            <div class="box">
+              <span class="badge gh">B</span>
+              <h3>Git &amp; GitHub</h3>
+              <ul>
+                <li><code>git commit</code> &amp; <code>git push</code></li>
+                <li>ทำงานผ่าน PR หรือ branch <code>main</code></li>
+                <li>เก็บ Skills/Rules ใน <code>.agents/</code></li>
+              </ul>
+            </div>
+            <div class="box">
+              <span class="badge cf">C</span>
+              <h3>Cloudflare Build</h3>
+              <ul>
+                <li>Workers Builds ตรวจจับ Push</li>
+                <li>รัน <code>npm run build</code> อัตโนมัติ</li>
+                <li>สร้าง Preview URL ทุก PR</li>
+              </ul>
+            </div>
+            <div class="box dark">
+              <span class="badge teal">D</span>
+              <h3>Edge Production</h3>
+              <ul>
+                <li>เสิร์ฟผ่าน Workers Static Assets</li>
+                <li>HTTPS อัตโนมัติ + Custom Domain</li>
+                <li>ต่อ API / D1 / Workers AI ได้ทันที</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Google Antigravity: 3 Surfaces & Customization",
+        html: `
+          <h2>Google Antigravity: เครื่องมือและระบบปรับแต่ง Agent</h2>
+          <p class="lead">ใช้งานได้ทั้งแบบ Desktop App, AI-first IDE และ Terminal CLI พร้อมระบบ Customization</p>
+          <div class="cols-2">
+            <div class="box">
+              <h3>3 รูปแบบการใช้งาน (Surfaces)</h3>
+              <ul>
+                <li><strong>Antigravity 2.0 (Desktop):</strong> Chat Canvas, Subagents, Scheduled Tasks และ Auxiliary Pane</li>
+                <li><strong>Antigravity IDE:</strong> Tab Autocomplete, Inline Command (<code>Ctrl+I</code>), Agent &amp; Planning Mode</li>
+                <li><strong>Antigravity CLI (<code>agy</code>):</strong> สั่งงาน Agent จาก Terminal อย่างรวดเร็ว</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Customization System</h3>
+              <ul>
+                <li><strong>Rules:</strong> <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>.agents/rules/*.md</code></li>
+                <li><strong>Skills:</strong> <code>SKILL.md</code> สอนขั้นตอนเฉพาะทาง (Global หรือในโปรเจกต์)</li>
+                <li><strong>Plugins &amp; MCP:</strong> เชื่อมเอกสาร/เครื่องมือภายนอกผ่าน <code>mcp_config.json</code></li>
+                <li><strong>Terminal Sandbox:</strong> แยกคำสั่งเครื่องออกจากคำสั่งเครือข่ายเพื่อความปลอดภัย</li>
+              </ul>
+            </div>
+          </div>
+          <div class="banner orange">Tip: สร้าง Rule ในโปรเจกต์เพื่อกำชับให้ Agent ตรวจ <code>.env</code> และรัน Build Test ก่อน Commit ทุกครั้ง</div>
+        `
+      },
+      {
+        title: "สูตร Prompt Vibecode ให้ได้งานคุณภาพ",
+        html: `
+          <h2>เทคนิคเขียน Prompt ใน Antigravity เพื่อลดงานแก้ซ้ำ</h2>
+          <p class="lead">แบ่งงานจากภาพรวม → โครงสร้างไฟล์ → ทดสอบ → Deploy ทีละขั้น</p>
+          <div class="cols-2">
+            <div class="box dark">
+              <h3>1. Prompt เริ่มสร้างโปรเจกต์</h3>
+              <p><code>สร้างเว็บ [ประเภทเว็บ] ด้วย [HTML/React/Vite] โดยแยกส่วน Header, Content, Responsive บนมือถือ และห้ามใส่ API Key ในโค้ดฝั่ง Frontend</code></p>
+              <h3 style="margin-top:8px;">2. Prompt ตรวจสอบก่อนขึ้น Git</h3>
+              <p><code>ตรวจสอบไฟล์ทั้งหมดว่าไม่มี secret หรือ .env หลุด, สร้าง .gitignore ที่เหมาะสม และรัน build test ให้ผ่าน</code></p>
+            </div>
+            <div class="box">
+              <h3>3. Prompt เชื่อม GitHub &amp; Cloudflare</h3>
+              <ul>
+                <li>ระบุปลายทางชัด: <em>"push ขึ้น GitHub repo ... และเตรียม config สำหรับ Cloudflare Workers Static Assets"</em></li>
+                <li>ใช้ <strong>Planning Mode</strong> เมื่อแก้หลายไฟล์หรือเปลี่ยนโครงสร้างใหญ่</li>
+                <li>ตรวจ <strong>Diff</strong> และเปิดดูหน้าเว็บจริงใน Browser ก่อน Deploy</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "GitHub: โครงสร้าง Repo และความปลอดภัย",
+        html: `
+          <h2>เตรียม GitHub Repository ให้พร้อมสำหรับ AI Vibecode</h2>
+          <p class="lead">จัดระเบียบไฟล์ให้ทั้งคน, Antigravity Agent และ Cloudflare อ่านเข้าใจตรงกัน</p>
+          <div class="cols-2">
+            <div class="box">
+              <h3>โครงสร้างมาตรฐาน</h3>
+              <ul>
+                <li><code>index.html</code> หรือ <code>src/</code> + <code>package.json</code></li>
+                <li><code>wrangler.jsonc</code> หรือ <code>cloudflare.config.ts</code></li>
+                <li><code>.agents/rules/</code> &amp; <code>.agents/skills/</code> (แชร์คำสั่ง AI ให้ทีม)</li>
+                <li><code>.gitignore</code> กันไฟล์ขยะและไฟล์ลับ</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>สิ่งที่ห้ามขึ้น GitHub เด็ดขาด</h3>
+              <ul>
+                <li><code>.env</code>, <code>.dev.vars</code>, API Key, Token ส่วนตัว</li>
+                <li><code>node_modules/</code> และไฟล์แคชชั่วคราว <code>.wrangler/</code></li>
+                <li>ใช้ Environment Variables / Secrets บน Cloudflare แทน</li>
+                <li>ยืนยันตัวตนด้วย <code>gh auth status</code> ก่อน Push</li>
+              </ul>
+            </div>
+          </div>
+          <div class="banner">คำสั่งพื้นฐาน: <code>git init -b main</code> → <code>git add .</code> → <code>git commit -m "..."</code> → <code>gh repo create --public --source=. --push</code></div>
+        `
+      },
+      {
+        title: "Cloudflare: Workers Static Assets vs Pages",
+        html: `
+          <h2>Cloudflare สมัยใหม่: เลือกใช้ Workers หรือ Pages?</h2>
+          <p class="lead">Cloudflare แนะนำให้โปรเจกต์ใหม่เริ่มต้นบน <strong>Workers + Workers Static Assets</strong></p>
+          <div class="cols-2">
+            <div class="box">
+              <span class="badge cf">★</span>
+              <h3>Workers + Workers Static Assets (แนะนำสำหรับโปรเจกต์ใหม่)</h3>
+              <ul>
+                <li>เสิร์ฟไฟล์ Static, SPA และ Framework (React, Astro, Next.js via <code>vinext</code>)</li>
+                <li>เพิ่ม Backend API, D1, KV, R2, Durable Objects และ Workers AI ในโปรเจกต์เดียวได้ทันที</li>
+                <li>รองรับ <strong>Workers Builds</strong> เชื่อม GitHub Auto-Deploy</li>
+              </ul>
+            </div>
+            <div class="box">
+              <span class="badge">P</span>
+              <h3>Cloudflare Pages (ดูแลงานเดิม / Direct Upload)</h3>
+              <ul>
+                <li>เหมาะกับการลากโฟลเดอร์ Static ขึ้นทดสอบเร็วผ่าน Direct Upload</li>
+                <li>ดูแลโปรเจกต์ Pages เดิมที่ใช้อยู่แล้ว</li>
+                <li>สามารถย้ายจาก Pages ไป Workers Static Assets ได้เมื่อต้องการความสามารถเต็มรูปแบบ</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "เลือก CLI ของ Cloudflare: cf vs Wrangler",
+        html: `
+          <h2>ใช้ CLI ตัวไหนดี: <code>cf</code> CLI หรือ <code>wrangler</code></h2>
+          <p class="lead">เลือกใช้เพียง 1 เครื่องมือต่อโปรเจกต์ตามไฟล์ config ที่มีอยู่</p>
+          <div class="cols-2">
+            <div class="box">
+              <h3>Cloudflare CLI (<code>cf</code>) — สำหรับโปรเจกต์ใหม่</h3>
+              <ul>
+                <li>ใช้เมื่อเริ่มโปรเจกต์ใหม่ หรือมีไฟล์ <code>cloudflare.config.ts</code></li>
+                <li>ติดตั้ง: <code>npm install --global cf</code> (ต้องใช้ Node.js 22.18+)</li>
+                <li>คำสั่งหลัก: <code>cf init</code>, <code>cf dev</code>, <code>cf build</code>, <code>cf deploy</code></li>
+                <li>ค้นหาคำสั่งได้ด้วย <code>cf cli search "create a DNS record"</code></li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Wrangler — สำหรับโปรเจกต์ Framework / มี Config เดิม</h3>
+              <ul>
+                <li>ใช้เมื่อโปรเจกต์มี <code>wrangler.jsonc</code>, <code>wrangler.json</code> หรือ <code>wrangler.toml</code></li>
+                <li>โปรเจกต์ Framework (เช่น C3 / Vite plugin) มักสร้าง <code>wrangler.jsonc</code> ให้</li>
+                <li>คำสั่งหลัก: <code>npx wrangler dev</code>, <code>npx wrangler deploy</code></li>
+                <li>ตั้ง Secret: <code>npx wrangler secret put MY_KEY</code></li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "3 เส้นทาง Deploy จาก GitHub สู่ Cloudflare",
+        html: `
+          <h2>3 วิธี Deploy จาก Antigravity &amp; GitHub ขึ้น Cloudflare</h2>
+          <p class="lead">เลือกวิธีที่เหมาะกับขั้นตอนการทำงานของคุณ</p>
+          <div class="cols-3">
+            <div class="box">
+              <span class="badge cf">1</span>
+              <h3>Workers Builds (Git Integration)</h3>
+              <p>เชื่อม GitHub Repo ใน Cloudflare Dashboard → <strong>Push แล้ว Build &amp; Deploy อัตโนมัติ</strong> พร้อม Preview URL สำหรับทุก PR</p>
+            </div>
+            <div class="box">
+              <span class="badge agy">2</span>
+              <h3>GitHub Actions CI/CD</h3>
+              <p>สร้าง <code>.github/workflows/deploy.yml</code> ใช้ <code>cloudflare/wrangler-action</code> + <code>CLOUDFLARE_API_TOKEN</code> คุม Step เองทั้งหมด</p>
+            </div>
+            <div class="box">
+              <span class="badge teal">3</span>
+              <h3>Direct CLI / Upload</h3>
+              <p>สั่ง <code>cf deploy</code> หรือ <code>npx wrangler deploy</code> จาก Antigravity Terminal หรืออัปโหลดโฟลเดอร์ผ่าน Dashboard</p>
+            </div>
+          </div>
+          <div class="banner">ตัวอย่าง <code>wrangler.jsonc</code> สำหรับเว็บ Static / SPA: กำหนด <code>"assets": { "directory": "./dist", "not_found_handling": "single-page-application" }</code></div>
+        `
+      },
+      {
+        title: "ต่อยอด Full-Stack & AI บน Cloudflare",
+        html: `
+          <h2>เมื่อเว็บ Vibecode โตขึ้น: เพิ่ม DB, Storage และ AI บน Cloudflare</h2>
+          <p class="lead">เชื่อมต่อบริการทั้งหมดผ่าน Bindings ใน Worker โดยไม่ต้องเช่าเซิร์ฟเวอร์แยก</p>
+          <div class="cols-3">
+            <div class="box">
+              <h3>ข้อมูลและไฟล์</h3>
+              <ul>
+                <li><strong>D1:</strong> ฐานข้อมูล SQL (SQLite)</li>
+                <li><strong>KV:</strong> เก็บค่า Key-Value อ่านไว</li>
+                <li><strong>R2:</strong> เก็บไฟล์/รูป/วิดีโอขนาดใหญ่</li>
+                <li><strong>Durable Objects:</strong> Real-time / State</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>AI และ Automation</h3>
+              <ul>
+                <li><strong>Workers AI:</strong> รัน LLM/Embedding บน Edge</li>
+                <li><strong>AI Gateway:</strong> แคชและคุม Rate Limit AI</li>
+                <li><strong>Workflows &amp; Queues:</strong> งานเบื้องหลังหลายขั้น</li>
+                <li><strong>Cron Triggers:</strong> รันงานตามเวลา</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>โดเมนและความปลอดภัย</h3>
+              <ul>
+                <li><strong>Custom Domain &amp; DNS:</strong> ผูกโดเมนพร้อม SSL/TLS</li>
+                <li><strong>Turnstile:</strong> ป้องกันบอทในฟอร์ม</li>
+                <li><strong>Access:</strong> ล็อกอินก่อนเข้าเว็บภายใน</li>
+                <li><strong>WAF &amp; DDoS:</strong> ป้องกันการโจมตี</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "ตารางเปรียบเทียบแพลตฟอร์มปลายทาง",
+        html: `
+          <h2>เปรียบเทียบ: GitHub Pages vs Cloudflare Pages vs Workers Static Assets</h2>
+          <p class="lead">เลือกใช้ให้ตรงกับลักษณะโปรเจกต์ที่สร้างจาก Google Antigravity</p>
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อ</th>
+                <th>GitHub Pages</th>
+                <th>Cloudflare Pages</th>
+                <th>Workers Static Assets (แนะนำ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>เหมาะกับ</strong></td>
+                <td>เว็บ Static / Portfolio / เอกสาร</td>
+                <td>เว็บ Static / โปรเจกต์ Pages เดิม</td>
+                <td>Static, SPA, Full-Stack &amp; AI App</td>
+              </tr>
+              <tr>
+                <td><strong>Auto-Deploy จาก GitHub</strong></td>
+                <td>มี (Branch <code>main</code> / Actions)</td>
+                <td>มี (Git Integration)</td>
+                <td>มี (Workers Builds + PR Preview)</td>
+              </tr>
+              <tr>
+                <td><strong>Backend / API / DB</strong></td>
+                <td>ไม่มี (Static ล้วน)</td>
+                <td>Pages Functions</td>
+                <td>เต็มรูปแบบ (D1, R2, KV, Workers AI)</td>
+              </tr>
+              <tr>
+                <td><strong>CLI มาตรฐาน</strong></td>
+                <td><code>git</code> + <code>gh</code></td>
+                <td><code>wrangler pages</code> / Dashboard</td>
+                <td><code>cf</code> CLI หรือ <code>wrangler</code></td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        title: "เช็กลิสต์และแก้ปัญหาที่พบบ่อย",
+        html: `
+          <h2>แก้ปัญหาที่พบบ่อย &amp; เช็กลิสต์ก่อน Deploy จริง</h2>
+          <div class="cols-2">
+            <div class="box">
+              <h3>จุดตรวจแก้ปัญหา (Troubleshooting)</h3>
+              <ul>
+                <li><strong>SPA หน้าย่อย 404:</strong> ตั้ง <code>not_found_handling: "single-page-application"</code> (Workers) หรือ <code>_redirects</code></li>
+                <li><strong>Local ใช้ได้ Production พัง:</strong> Secret อยู่ใน <code>.dev.vars</code> แต่ลืมตั้งค่าใน Cloudflare Dashboard / <code>secret put</code></li>
+                <li><strong>Push workflow ไม่ผ่าน:</strong> โทเค็น <code>gh</code> ขาดสิทธิ์ <code>workflow</code> → รัน <code>gh auth refresh -s workflow</code></li>
+                <li><strong>Cloudflare 52x / 403 / 1xxx:</strong> ตรวจ SSL mode, DNS proxy และ WAF rules</li>
+              </ul>
+            </div>
+            <div class="box dark">
+              <h3>เช็กลิสต์ก่อนส่งมอบ</h3>
+              <ul>
+                <li>รัน <code>npm run build</code> และทดสอบด้วย <code>cf dev</code> / <code>wrangler dev</code> ผ่าน</li>
+                <li>ตรวจ <code>git status</code> และ <code>.gitignore</code> ไม่มีไฟล์ลับ</li>
+                <li>เปิด Production URL ด้วย HTTPS บนมือถือและคอมพิวเตอร์</li>
+                <li>ลองแก้ไข 1 จุด แล้ว Push ตรวจว่า Auto-Deploy ทำงานครบ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="banner orange">พร้อมต่อยอด? กลับไปดูคู่มือฉบับละเอียด, ตัวอย่าง Config และ Prompt สำเร็จรูปได้ที่หน้า Index หลัก!</div>
+        `
+      }
+    ];
+
+    const stage = document.getElementById('slide-stage');
+    const jump = document.getElementById('jump');
+    const count = document.getElementById('count');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const full = document.getElementById('full');
+    const deck = document.getElementById('deck');
+
+    slides.forEach((s, i) => jump.add(new Option(`${i + 1}. ${s.title}`, i)));
+
+    let current = 0;
+
+    function show(index, updateUrl = true) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      const s = slides[current];
+      stage.innerHTML = `
+        <div class="slide-content">${s.html}</div>
+        <div class="slide-footer">
+          <span>AI VIBECODE • ANTIGRAVITY → GITHUB → CLOUDFLARE</span>
+          <span class="slide-num">${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>
+        </div>
+      `;
+      jump.value = current;
+      count.textContent = `${current + 1} / ${slides.length}`;
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      if (updateUrl) location.replace(`#slide-${current + 1}`);
+    }
+
+    function fromHash() {
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      show(m ? Number(m[1]) - 1 : 0, false);
+    }
+
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    jump.onchange = () => show(Number(jump.value));
+
+    full.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await deck.requestFullscreen();
+      } catch {
+        full.hidden = true;
+      }
+    };
+    if (!deck.requestFullscreen) full.hidden = true;
+    document.addEventListener('fullscreenchange', () => {
+      full.textContent = document.fullscreenElement ? 'ออกจากเต็มจอ' : 'เต็มจอ';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target === jump) return;
+      const map = {
+        ArrowRight: current + 1,
+        PageDown: current + 1,
+        ArrowLeft: current - 1,
+        PageUp: current - 1,
+        Home: 0,
+        End: slides.length - 1
+      };
+      if (Object.hasOwn(map, e.key)) {
+        e.preventDefault();
+        show(map[e.key]);
+      }
+    });
+
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  </script>
+</body>
+</html>

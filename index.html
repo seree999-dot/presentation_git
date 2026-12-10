@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deploy Web ฟรี — ภาพรวมเนื้อหาทั้งหมด</title>
-  <meta name="description" content="สรุปภาพรวมการเผยแพร่เว็บไซต์ฟรีด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify พร้อมโค้ดตัวอย่าง คำสั่ง Git วิธีแก้ปัญหา และเช็กลิสต์ก่อนส่งงาน">
+  <title>AI Vibecode: Google Antigravity → GitHub → Cloudflare — คู่มือฉบับสมบูรณ์</title>
+  <meta name="description" content="คู่มือฉบับสมบูรณ์สำหรับ AI Vibecode ด้วย Google Antigravity เชื่อมต่อ GitHub และเผยแพร่สู่เครือข่าย Edge ของ Cloudflare พร้อมโค้ด Config, CLI, Prompts และโหมด Presentation">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Deploy Web ฟรี — ภาพรวมเนื้อหาทั้งหมด (16 สไลด์ + คู่มือปฏิบัติ)">
-  <meta property="og:description" content="จากไฟล์บนเครื่อง สู่ลิงก์ที่เปิดได้จริง ด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify">
+  <meta property="og:title" content="AI Vibecode: Google Antigravity → GitHub → Cloudflare">
+  <meta property="og:description" content="เปลี่ยนไอเดียและ Prompt เป็นซอร์สโค้ดบน GitHub และเว็บความเร็วสูงบน Cloudflare Workers Static Assets, Pages และ AI">
   <meta property="og:url" content="https://seree999-dot.github.io/presentation_git/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f36820'/%3E%3Cpath d='M32 14L18 30h9v18h10V30h9L32 14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23212329'/%3E%3Cpath d='M18 42L32 16l14 26H35l-3-6-3 6H18z' fill='%23f36820'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,15 +23,14 @@
       --border: #e2ddd5;
       --accent: #f36820;
       --accent-soft: #fff2eb;
-      --github: #6d28d9;
-      --github-soft: #f3efff;
-      --cloudflare: #ea580c;
-      --cloudflare-soft: #fff1e8;
-      --vercel: #212329;
-      --vercel-soft: #eeeeef;
-      --netlify: #008b8b;
-      --netlify-soft: #e6f6f6;
-      --wordpress: #1d4ed8;
+      --agy: #2563eb;
+      --agy-soft: #eff6ff;
+      --gh: #6d28d9;
+      --gh-soft: #f3efff;
+      --cf: #ea580c;
+      --cf-soft: #fff1e8;
+      --teal: #008b8b;
+      --teal-soft: #e6f6f6;
       --radius: 16px;
       --shadow: 0 6px 24px rgba(33, 35, 41, 0.06);
     }
@@ -40,7 +39,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 76px;
+      scroll-padding-top: 78px;
     }
 
     body {
@@ -56,31 +55,31 @@
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9em;
+      font-size: 0.88em;
       background: var(--surface-alt);
-      padding: 0.15em 0.45em;
+      padding: 0.14em 0.45em;
       border-radius: 6px;
       color: var(--ink);
     }
 
-    /* Top Navigation */
+    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(247, 245, 241, 0.92);
+      z-index: 60;
+      background: rgba(247, 245, 241, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -89,7 +88,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       text-decoration: none;
     }
 
@@ -97,27 +96,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.9rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffab73;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--muted);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       transition: background 0.15s, color 0.15s;
     }
@@ -128,13 +128,24 @@
       color: var(--ink);
     }
 
-    /* Layout */
+    .nav-links a.nav-pres {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-pres:hover {
+      background: #dc5714;
+      color: #fff;
+    }
+
+    /* Main Layout */
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 28px 20px 68px;
       display: grid;
-      gap: 44px;
+      gap: 48px;
     }
 
     /* Hero */
@@ -142,7 +153,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: clamp(24px, 4vw, 48px);
+      padding: clamp(24px, 4vw, 46px);
       box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: 1.25fr 0.95fr;
@@ -156,49 +167,54 @@
       content: "";
       position: absolute;
       inset: 0 auto 0 0;
-      width: 6px;
-      background: var(--accent);
+      width: 7px;
+      background: linear-gradient(180deg, var(--agy), var(--gh), var(--cf));
     }
 
     .eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .hero h1 {
       margin: 0 0 12px;
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
     .hero-lead {
       font-size: 1.12rem;
-      color: var(--ink);
+      font-weight: 600;
       margin: 0 0 8px;
-      font-weight: 500;
     }
 
     .hero-sub {
       color: var(--muted);
-      margin: 0 0 20px;
+      margin: 0 0 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
+      gap: 8px;
     }
 
     .pill {
@@ -207,24 +223,25 @@
       gap: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
+      color: var(--muted);
     }
 
-    .hero-summary-card {
+    .hero-toc {
       background: var(--ink);
       color: #fff;
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       display: grid;
       gap: 14px;
     }
 
-    .hero-summary-card h2 {
+    .hero-toc h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: #ffab73;
     }
 
@@ -232,7 +249,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .toc-grid a {
@@ -242,23 +259,115 @@
       text-decoration: none;
       padding: 7px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: #f3f4f6;
       transition: background 0.15s;
     }
 
-    .toc-grid a:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
+    .toc-grid a:hover { background: rgba(255, 255, 255, 0.16); }
 
     .toc-num {
       color: #ffab73;
       font-weight: 700;
       font-size: 0.78rem;
-      min-width: 20px;
+      min-width: 22px;
     }
 
-    /* Section Headers */
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #dc5714; border-color: #dc5714; }
+
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #34373f; }
+
+    .btn-outline-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-outline-accent:hover { background: #ffe4d4; }
+
+    /* Search Bar & QR */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      font: inherit;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .qr-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .qr-panel.open { display: flex; }
+
+    .qr-panel img {
+      width: 132px;
+      height: 132px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
     .section {
       display: grid;
       gap: 20px;
@@ -274,7 +383,7 @@
 
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
       line-height: 1.25;
     }
 
@@ -283,34 +392,25 @@
       color: var(--muted);
     }
 
-    .slide-ref {
+    .stage-tag {
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    /* Cards & Grids */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .stage-tag.agy { background: var(--agy-soft); color: var(--agy); }
+    .stage-tag.gh { background: var(--gh-soft); color: var(--gh); }
+    .stage-tag.cf { background: var(--cf-soft); color: var(--cf); }
+    .stage-tag.teal { background: var(--teal-soft); color: var(--teal); }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
+    /* Grids & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
     .card {
       background: var(--surface);
@@ -318,14 +418,27 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+      align-content: start;
     }
 
-    /* Flow steps (Slide 3) */
-    .flow-card {
-      position: relative;
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .card ul, .card ol {
+      margin: 4px 0 0;
+      padding-left: 18px;
       display: grid;
-      gap: 8px;
+      gap: 6px;
+      font-size: 0.93rem;
+      color: var(--muted);
     }
+    .card li strong { color: var(--ink); }
+
+    .accent-top-agy { border-top: 4px solid var(--agy); }
+    .accent-top-gh { border-top: 4px solid var(--gh); }
+    .accent-top-cf { border-top: 4px solid var(--cf); }
+    .accent-top-teal { border-top: 4px solid var(--teal); }
 
     .step-badge {
       display: inline-flex;
@@ -340,17 +453,12 @@
       font-size: 0.92rem;
     }
 
-    .flow-card h3 {
-      margin: 4px 0 0;
-      font-size: 1.08rem;
-    }
+    .step-badge.agy { background: var(--agy); }
+    .step-badge.gh { background: var(--gh); }
+    .step-badge.cf { background: var(--cf); }
+    .step-badge.teal { background: var(--teal); }
 
-    .flow-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
+    /* Callouts */
     .callout-dark {
       background: var(--ink);
       color: #fff;
@@ -363,7 +471,7 @@
       flex-wrap: wrap;
     }
 
-    .callout-dark strong { display: block; font-size: 1.04rem; }
+    .callout-dark strong { display: block; font-size: 1.03rem; color: #ffab73; }
     .callout-dark span { color: #d1d5db; font-size: 0.94rem; }
 
     .callout-orange {
@@ -374,592 +482,7 @@
       font-weight: 600;
     }
 
-    /* Prep / Folder Mockup (Slide 4) */
-    .window-mock {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .window-bar {
-      background: var(--ink);
-      color: #e5e7eb;
-      padding: 10px 16px;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dots {
-      display: inline-flex;
-      gap: 6px;
-      margin-right: 6px;
-    }
-
-    .dots i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dots i:nth-child(1) { background: #ef4444; }
-    .dots i:nth-child(2) { background: #f59e0b; }
-    .dots i:nth-child(3) { background: #22c55e; }
-
-    .folder-body {
-      padding: 20px 22px;
-      border-left: 4px solid var(--accent);
-    }
-
-    .folder-title {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
-
-    .file-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 10px;
-    }
-
-    .file-list li {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 10px;
-      align-items: baseline;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .file-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-    .file-list .fname { font-weight: 700; font-family: ui-monospace, monospace; }
-    .file-list .fdesc { color: var(--muted); font-size: 0.94rem; }
-
-    .check-points {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 14px;
-    }
-
-    .check-points li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 500;
-    }
-
-    .check-circle {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    /* 4 Platform Deep-Dive Cards (Slides 2, 5, 6, 7, 8) */
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .platform-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .platform-header {
-      padding: 18px 22px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .platform-header h3 {
-      margin: 0;
-      font-size: 1.25rem;
-    }
-
-    .platform-tag {
-      font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .p-github .platform-header { background: var(--github); }
-    .p-cloudflare .platform-header { background: var(--cloudflare); }
-    .p-vercel .platform-header { background: var(--vercel); }
-    .p-netlify .platform-header { background: var(--netlify); }
-
-    .platform-body {
-      padding: 20px 22px;
-      display: grid;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .platform-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .step-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-    }
-
-    .step-list li {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-
-    .p-github .step-num { background: var(--github); }
-    .p-cloudflare .step-num { background: var(--cloudflare); }
-    .p-vercel .step-num { background: var(--vercel); }
-    .p-netlify .step-num { background: var(--netlify); }
-
-    .step-list strong { display: block; font-size: 0.98rem; }
-    .step-list small { display: block; color: var(--muted); font-size: 0.88rem; }
-
-    .config-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.86rem;
-      display: grid;
-      gap: 4px;
-    }
-
-    .config-box span.cfg-label {
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .platform-footer {
-      padding: 12px 22px;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .p-github .platform-footer { background: var(--github-soft); color: var(--github); }
-    .p-cloudflare .platform-footer { background: var(--cloudflare-soft); color: var(--cloudflare); }
-    .p-vercel .platform-footer { background: var(--vercel-soft); color: var(--vercel); }
-    .p-netlify .platform-footer { background: var(--netlify-soft); color: var(--netlify); }
-
-    /* Update Strategies (Slide 9) */
-    .update-card {
-      display: grid;
-      gap: 12px;
-    }
-
-    .update-box {
-      border-radius: 12px;
-      padding: 16px 18px;
-      font-weight: 600;
-    }
-
-    .update-box.light {
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .update-box.dark {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .update-fit {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    /* Comparison Table (Slide 10) */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      text-align: left;
-    }
-
-    thead th {
-      background: var(--ink);
-      color: #fff;
-      padding: 14px 18px;
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
-
-    tbody td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
-    }
-
-    tbody tr:nth-child(even) { background: #faf8f5; }
-    tbody tr:last-child td { border-bottom: 0; }
-
-    /* Troubleshooting (Slide 11) */
-    .trouble-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .trouble-item {
-      display: grid;
-      grid-template-columns: 44px 1.1fr 1.6fr;
-      gap: 14px;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .trouble-item:last-child { border-bottom: 0; }
-
-    .trouble-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
-    }
-
-    .trouble-item:first-child .trouble-num { background: var(--accent); }
-    .trouble-symptom { font-weight: 700; }
-    .trouble-fix { color: var(--muted); }
-
-    /* Workshop Activity (Slide 12) */
-    .phase-card {
-      border-radius: var(--radius);
-      padding: 22px;
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 8px;
-    }
-
-    .phase-card.light { background: var(--surface); }
-    .phase-card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .phase-time {
-      font-size: 2.3rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .phase-card.light .phase-time { color: var(--accent); }
-    .phase-card.dark .phase-time { color: #fff; }
-
-    .phase-unit {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .phase-card.dark .phase-unit,
-    .phase-card.dark p { color: #d1d5db; }
-
-    .phase-card h3 { margin: 6px 0 0; font-size: 1.1rem; }
-    .phase-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-
-    /* Interactive Checklist (Slide 13) */
-    .checklist-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 16px;
-    }
-
-    .progress-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .progress-bar {
-      flex: 1;
-      min-width: 180px;
-      height: 10px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--netlify);
-      transition: width 0.25s ease;
-    }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .check-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--netlify);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .check-item.checked {
-      background: var(--netlify-soft);
-      border-color: var(--netlify);
-    }
-
-    /* Docs & Extended Platforms (Slides 14, 15, 16) */
-    .doc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      border-left: 5px solid var(--ink);
-      display: grid;
-      gap: 6px;
-      box-shadow: var(--shadow);
-    }
-
-    .doc-card.github { border-left-color: var(--github); }
-    .doc-card.cloudflare { border-left-color: var(--cloudflare); }
-    .doc-card.vercel { border-left-color: var(--vercel); }
-    .doc-card.netlify { border-left-color: var(--netlify); }
-    .doc-card.wordpress { border-left-color: var(--wordpress); }
-
-    .doc-card h3 { margin: 0; font-size: 1.08rem; }
-    .doc-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-
-    .doc-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--netlify);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      width: fit-content;
-    }
-
-    .stack-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .stack-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      border-left: 5px solid var(--ink);
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 16px;
-      align-items: center;
-      box-shadow: var(--shadow);
-    }
-
-    .stack-row.cloudflare { border-left-color: var(--cloudflare); }
-    .stack-row.netlify { border-left-color: var(--netlify); }
-    .stack-row.wordpress { border-left-color: var(--wordpress); }
-
-    .stack-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .stack-row.cloudflare .stack-name { color: var(--cloudflare); }
-    .stack-row.netlify .stack-name { color: var(--netlify); }
-    .stack-row.wordpress .stack-name { color: var(--wordpress); }
-
-    .stack-detail h3 { margin: 0 0 4px; font-size: 1.05rem; }
-    .stack-detail p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-    .stack-note { margin-top: 6px; font-size: 0.85rem; font-weight: 600; }
-
-    .note-muted {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin: 0;
-    }
-
-    /* Footer */
-    .page-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .btn-top {
-      background: var(--ink);
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-
-    /* Interactive Additions: Toolbar, Copy, Tabs, Finder, QR */
-    .search-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 210px;
-      font: inherit;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    .search-input:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn {
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
-    }
-
-    .btn:hover { background: var(--surface-alt); }
-    .btn:active { transform: translateY(1px); }
-
-    .btn-accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-accent:hover { background: #dc5714; border-color: #dc5714; }
-
-    .btn-dark {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fff;
-    }
-
-    .btn-dark:hover { background: #34373f; }
-
+    /* Code Blocks & Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -1029,6 +552,41 @@
 
     .copy-btn:hover { background: #4b5563; }
 
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #faf8f5; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Decision Finder */
     .finder-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1043,7 +601,7 @@
 
     .finder-q label {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     .finder-q select {
@@ -1059,7 +617,7 @@
       margin-top: 6px;
       border-radius: 14px;
       padding: 18px 20px;
-      background: var(--accent-soft);
+      background: var(--cf-soft);
       border: 1px solid #f7c5a8;
       display: flex;
       align-items: center;
@@ -1068,73 +626,159 @@
       flex-wrap: wrap;
     }
 
-    .url-tester {
+    /* Troubleshooting */
+    .trouble-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .trouble-item {
+      display: grid;
+      grid-template-columns: 44px 1.1fr 1.6fr;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trouble-item:last-child { border-bottom: 0; }
+
+    .trouble-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    .trouble-item:first-child .trouble-num { background: var(--accent); }
+    .trouble-symptom { font-weight: 700; }
+    .trouble-fix { color: var(--muted); font-size: 0.93rem; }
+
+    /* Interactive Checklist */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-row {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .url-tester input {
+    .progress-bar {
       flex: 1;
-      min-width: 240px;
-      font: inherit;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
+      min-width: 180px;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
     }
 
-    .qr-panel {
-      display: none;
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
       align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 0.94rem;
     }
 
-    .qr-panel.open { display: flex; }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
-    .qr-panel img {
-      width: 140px;
-      height: 140px;
-      border-radius: 10px;
-      background: #fff;
-      padding: 6px;
-      border: 1px solid var(--border);
+    .check-item.checked {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    .note-muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .is-hidden-by-filter { display: none !important; }
 
-    @media (max-width: 960px) {
-      .finder-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .platform-grid { grid-template-columns: 1fr; }
+      .grid-3, .finder-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
-      .grid-4, .grid-2, .grid-3, .checklist-grid, .toc-grid {
-        grid-template-columns: 1fr;
-      }
-      .file-list li, .stack-row, .trouble-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
+      .grid-4, .grid-2, .checklist-grid, .toc-grid { grid-template-columns: 1fr; }
+      .trouble-item { grid-template-columns: 1fr; gap: 6px; }
     }
 
     @media print {
-      .topbar, .btn-top { display: none; }
+      .topbar, .search-bar, .hero-actions, .btn { display: none; }
       body { background: #fff; }
-      .card, .platform-card, .hero, .window-mock, .table-wrap, .trouble-list, .checklist-card, .doc-card, .stack-row {
+      .card, .hero, .table-wrap, .trouble-list, .checklist-card {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -1145,721 +789,656 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
-        <span class="brand-badge">↑</span>
-        <span>Deploy Web ฟรี — สรุปภาพรวม</span>
+        <span class="brand-badge">⚡</span>
+        <span>AI Vibecode: Antigravity → GitHub → Cloudflare</span>
       </a>
-      <nav class="nav-links" aria-label="หมวดหมู่เนื้อหา">
-        <a href="#concept">แนวคิด</a>
-        <a href="#prep">เตรียมเว็บ</a>
-        <a href="#starter">โค้ดตัวอย่าง</a>
-        <a href="#platforms">4 แพลตฟอร์ม</a>
-        <a href="#finder">ช่วยเลือก</a>
+      <nav class="nav-links" aria-label="เมนูนำทางหลัก">
+        <a href="#pipeline">ภาพรวม</a>
+        <a href="#antigravity">1. Antigravity</a>
+        <a href="#github">2. GitHub</a>
+        <a href="#cloudflare">3. Cloudflare</a>
+        <a href="#ecosystem">DB &amp; AI</a>
+        <a href="#playbook">Config &amp; Prompt</a>
         <a href="#troubleshoot">แก้ปัญหา</a>
-        <a href="#activity">กิจกรรม & เช็กลิสต์</a>
-        <a href="#beyond">Backend & AI</a>
+        <a class="nav-pres" href="./vibecode-presentation.html">▶ โหมด Presentation</a>
+        <a href="./presentation.html">Presentation เดิม</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Slide 1: Hero & Overview TOC -->
+    <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <span class="eyebrow">Workshop • สไลด์ 01–16</span>
-        <h1 id="hero-title">Deploy Web ฟรี</h1>
-        <p class="hero-lead">เผยแพร่เว็บไซต์ด้วย GitHub Pages, Cloudflare Pages, Vercel และ Netlify</p>
-        <p class="hero-sub">จากไฟล์บนเครื่อง สู่ลิงก์ที่เปิดได้จริง — สรุปเนื้อหาทั้งหมดจากสไลด์นำเสนอ 16 หน้าไว้ในหน้าเดียว</p>
-        <div class="hero-meta">
-          <span class="pill">📅 9 ธันวาคม 2569</span>
-          <span class="pill">🌐 Static Web / React / Next.js</span>
-          <span class="pill">⚡ Deploy อัตโนมัติผ่าน GitHub Actions</span>
+        <span class="eyebrow">End-to-End AI Development Playbook • 2569</span>
+        <h1 id="hero-title">AI Vibecode:<br>Google Antigravity → GitHub → Cloudflare</h1>
+        <p class="hero-lead">สร้างซอฟต์แวร์ด้วย AI Agent อย่างเป็นระบบ เก็บเวอร์ชันบน GitHub และเผยแพร่ขึ้นเครือข่าย Edge ของ Cloudflare อัตโนมัติ</p>
+        <p class="hero-sub">รวมครบตั้งแต่แนวคิด Vibecode, การตั้งค่า Google Antigravity (Rules / Skills / Sandbox), การจัดการ GitHub Repository และ CI/CD ไปจนถึง Cloudflare Workers Static Assets, Pages, CLI (`cf` / `wrangler`), D1, R2 และ Workers AI</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="./vibecode-presentation.html">▶ เปิด Presentation (สไลด์ 16:9 AI Vibecode)</a>
+          <a class="btn btn-dark" href="./presentation.html">📑 เปิด Presentation เดิม (Deploy Web ฟรี 16 สไลด์)</a>
+          <button type="button" class="btn" id="copy-page-url">คัดลอกลิงก์หน้านี้</button>
+          <button type="button" class="btn" id="toggle-qr">QR มือถือ</button>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-          <button type="button" class="btn btn-accent" id="copy-page-url">คัดลอกลิงก์หน้าเว็บ</button>
-          <button type="button" class="btn" id="toggle-qr">แสดง QR Code เปิดบนมือถือ</button>
-        </div>
+
         <div class="qr-panel" id="qr-panel" aria-live="polite">
-          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fseree999-dot.github.io%2Fpresentation_git%2F" alt="QR Code สำหรับเปิดหน้าเว็บ Deploy Web ฟรี บนมือถือ" loading="lazy">
+          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fseree999-dot.github.io%2Fpresentation_git%2F" alt="QR Code สำหรับเปิดหน้าเว็บ AI Vibecode" loading="lazy">
           <div>
-            <strong>สแกนเพื่อเปิดหน้าเว็บบนมือถือ</strong>
-            <p class="note-muted" style="margin:4px 0 8px;">ลิงก์จริง: <code>https://seree999-dot.github.io/presentation_git/</code></p>
-            <span id="qr-fallback" class="note-muted" style="display:none;">ไม่สามารถโหลดภาพ QR ได้ขณะออฟไลน์ — ใช้ปุ่มคัดลอกลิงก์ด้านบนแทนได้ครับ</span>
+            <strong>สแกนเพื่อเปิดบนมือถือ</strong>
+            <p class="note-muted" style="margin:4px 0;">URL: <code>https://seree999-dot.github.io/presentation_git/</code></p>
+            <span id="qr-fallback" class="note-muted" style="display:none;">โหลด QR ไม่สำเร็จขณะออฟไลน์ — ใช้ปุ่มคัดลอกลิงก์แทนได้ครับ</span>
           </div>
+        </div>
+
+        <div class="hero-meta">
+          <span class="pill">🤖 Google Antigravity (App / IDE / CLI)</span>
+          <span class="pill">🐙 GitHub + Actions Auto-Deploy</span>
+          <span class="pill">☁️ Cloudflare Workers &amp; Pages</span>
         </div>
       </div>
 
-      <aside class="hero-summary-card" aria-label="สารบัญภาพรวม">
-        <h2>สารบัญเนื้อหาทั้งหมด (16 สไลด์ + คู่มือปฏิบัติ)</h2>
+      <aside class="hero-toc" aria-label="สารบัญเนื้อหาทั้งหมด">
+        <h2>สารบัญเนื้อหาฉบับสมบูรณ์</h2>
         <div class="toc-grid">
-          <a href="#concept"><span class="toc-num">03</span>Deploy คืออะไร</a>
-          <a href="#prep"><span class="toc-num">04</span>เตรียมเว็บก่อนอัปโหลด</a>
-          <a href="#starter"><span class="toc-num">+</span>โค้ดตัวอย่าง Starter</a>
-          <a href="#github-pages"><span class="toc-num">05</span>GitHub Pages</a>
-          <a href="#cloudflare-pages"><span class="toc-num">06</span>Cloudflare Pages</a>
-          <a href="#vercel"><span class="toc-num">07</span>Vercel</a>
-          <a href="#netlify"><span class="toc-num">08</span>Netlify</a>
-          <a href="#updating"><span class="toc-num">09</span>วิธีอัปเดต &amp; Git</a>
-          <a href="#finder"><span class="toc-num">10</span>ช่วยเลือก &amp; เปรียบเทียบ</a>
+          <a href="#pipeline"><span class="toc-num">01</span>AI Vibecode &amp; Pipeline</a>
+          <a href="#antigravity"><span class="toc-num">02</span>Google Antigravity</a>
+          <a href="#vibecode-workflow"><span class="toc-num">03</span>เทคนิค Prompt &amp; Guardrails</a>
+          <a href="#github"><span class="toc-num">04</span>GitHub &amp; ความปลอดภัย</a>
+          <a href="#cloudflare"><span class="toc-num">05</span>Cloudflare Workers &amp; Pages</a>
+          <a href="#cf-cli"><span class="toc-num">06</span>cf CLI vs Wrangler</a>
+          <a href="#deploy-paths"><span class="toc-num">07</span>3 เส้นทาง Auto-Deploy</a>
+          <a href="#ecosystem"><span class="toc-num">08</span>Cloudflare Full-Stack &amp; AI</a>
+          <a href="#compare"><span class="toc-num">09</span>ช่วยเลือก &amp; เปรียบเทียบ</a>
+          <a href="#playbook"><span class="toc-num">10</span>Config &amp; Prompt สำเร็จรูป</a>
           <a href="#troubleshoot"><span class="toc-num">11</span>แก้ปัญหาที่พบบ่อย</a>
-          <a href="#activity"><span class="toc-num">12</span>กิจกรรม 30 นาที</a>
-          <a href="#checklist"><span class="toc-num">13</span>เช็กลิสต์ก่อนส่งลิงก์</a>
-          <a href="#docs"><span class="toc-num">14</span>คู่มือ &amp; Custom Domain</a>
-          <a href="#beyond"><span class="toc-num">15</span>Backend &amp; CMS</a>
-          <a href="#ai-api"><span class="toc-num">16</span>API และ AI</a>
+          <a href="#checklist"><span class="toc-num">12</span>เช็กลิสต์ก่อน Deploy จริง</a>
         </div>
       </aside>
     </section>
 
-    <!-- Quick Search / Filter Bar -->
+    <!-- Presentation Links Banner -->
+    <section class="callout-dark" aria-label="ลิงก์โหมด Presentation">
+      <div>
+        <strong>ต้องการใช้สอนหรือนำเสนอหน้าชั้นเรียน?</strong>
+        <span>เลือกเปิดได้ทั้งสไลด์ 16:9 หัวข้อ <em>AI Vibecode: Antigravity → GitHub → Cloudflare</em> และชุดสรุป <em>Deploy Web ฟรี</em> เดิม</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-accent" href="./vibecode-presentation.html">▶ สไลด์ AI Vibecode (12 สไลด์)</a>
+        <a class="btn" href="./presentation.html" style="color:var(--ink);">📑 Deploy Web ฟรี (ฉบับเดิม)</a>
+      </div>
+    </section>
+
+    <!-- Quick Search -->
     <section class="search-bar" aria-label="ค้นหาเนื้อหาอย่างรวดเร็ว">
-      <label for="quick-search" style="font-weight:700; font-size:0.94rem;">🔎 ค้นหาในหน้านี้:</label>
-      <input id="quick-search" class="search-input" type="search" placeholder="พิมพ์คำค้น เช่น 404, dist, vite, git push, custom domain, workers...">
+      <label for="quick-search" style="font-weight:700; font-size:0.94rem;">🔎 ค้นหาในคู่มือ:</label>
+      <input id="quick-search" class="search-input" type="search" placeholder="พิมพ์คำค้น เช่น SKILL.md, wrangler, cf deploy, Workers Builds, D1, .dev.vars, 404, 52x...">
       <button type="button" class="btn" id="clear-search">ล้างคำค้น</button>
       <span id="search-status" class="note-muted">แสดงครบทุกหัวข้อ</span>
     </section>
 
-    <!-- Slide 3: Concept -->
-    <section id="concept" class="section">
+    <!-- Section 1: AI Vibecode & End-to-End Pipeline -->
+    <section id="pipeline" class="section">
       <div class="section-head">
         <div>
-          <h2>Deploy คือการเผยแพร่เว็บให้คนอื่นเปิดได้</h2>
-          <p>GitHub เก็บประวัติโค้ด และ GitHub Pages หรือบริการโฮสต์อื่น ๆ ทำหน้าที่เผยแพร่เว็บไซต์</p>
+          <h2>1. AI Vibecode และภาพรวม Pipeline จากเครื่องสู่ Edge</h2>
+          <p><strong>AI Vibecode</strong> คือการพัฒนาซอฟต์แวร์โดยให้มนุษย์กำหนดเป้าหมาย สถาปัตยกรรม และเกณฑ์ตรวจสอบ ส่วน AI Agent ลงมือเขียน แก้ไข รันทดสอบ และจัดเตรียมการ Deploy</p>
         </div>
-        <span class="slide-ref">สไลด์ 03</span>
+        <span class="stage-tag">End-to-End Architecture</span>
       </div>
 
       <div class="grid-4">
-        <article class="card flow-card">
-          <span class="step-badge">01</span>
-          <h3>ไฟล์เว็บไซต์</h3>
-          <p>HTML / CSS / JavaScript ที่สร้างและทดสอบบนเครื่อง</p>
+        <article class="card accent-top-agy">
+          <span class="step-badge agy">01</span>
+          <h3>ออกแบบ &amp; สั่ง Agent</h3>
+          <p>ใช้ <strong>Google Antigravity</strong> กำหนดสเปก สร้างโครงสร้างโปรเจกต์ เขียน UI/API และควบคุมด้วย Rules + Skills</p>
         </article>
-        <article class="card flow-card">
-          <span class="step-badge">02</span>
-          <h3>Repository</h3>
-          <p>เก็บโค้ดและประวัติการแก้ไขบน GitHub</p>
+        <article class="card accent-top-agy">
+          <span class="step-badge agy">02</span>
+          <h3>ทดสอบในเครื่อง</h3>
+          <p>รัน Dev server (<code>cf dev</code> / <code>wrangler dev</code>), ตรวจ build และตรวจไฟล์ลับก่อนออกจาก Sandbox</p>
         </article>
-        <article class="card flow-card">
-          <span class="step-badge">03</span>
-          <h3>Deploy</h3>
-          <p>บริการนำไฟล์เว็บขึ้นออนไลน์</p>
+        <article class="card accent-top-gh">
+          <span class="step-badge gh">03</span>
+          <h3>ส่งขึ้น GitHub</h3>
+          <p>เก็บประวัติโค้ดด้วย Git เปิด Pull Request ให้เพื่อนร่วมทีมหรือ AI ช่วย Review แล้ว Merge เข้า <code>main</code></p>
         </article>
-        <article class="card flow-card">
-          <span class="step-badge">04</span>
-          <h3>Live URL</h3>
-          <p>ลิงก์จริงที่ผู้ชมเปิดผ่านเบราว์เซอร์ได้ทันที</p>
+        <article class="card accent-top-cf">
+          <span class="step-badge cf">04</span>
+          <h3>Edge Deploy อัตโนมัติ</h3>
+          <p><strong>Cloudflare</strong> ดึงโค้ดจาก GitHub มา Build และเผยแพร่ขึ้นเครือข่าย Edge ทั่วโลกพร้อม HTTPS ทันที</p>
         </article>
-      </div>
-
-      <div class="callout-dark">
-        <div>
-          <strong>ตัวอย่างในชุดนี้: เว็บ Portfolio แบบ Static</strong>
-          <span>เผยแพร่ HTML ได้โดยไม่ต้องตั้งฐานข้อมูลหรือเช่าเครื่องเซิร์ฟเวอร์</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 4: Preparation -->
-    <section id="prep" class="section">
-      <div class="section-head">
-        <div>
-          <h2>เตรียมเว็บตัวอย่างก่อน Deploy</h2>
-          <p>เริ่มด้วยโฟลเดอร์ <code>portfolio</code> และเปิด <code>index.html</code> ทดสอบบนเครื่องให้เรียบร้อย</p>
-        </div>
-        <span class="slide-ref">สไลด์ 04</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="window-mock">
-          <div class="window-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>LOCAL FILES — โครงสร้างโฟลเดอร์</span>
-          </div>
-          <div class="folder-body">
-            <h3 class="folder-title">portfolio/</h3>
-            <ul class="file-list">
-              <li><span class="fname">index.html</span><span class="fdesc">หน้าแรกของเว็บไซต์</span></li>
-              <li><span class="fname">style.css</span><span class="fdesc">รูปแบบและสี</span></li>
-              <li><span class="fname">script.js</span><span class="fdesc">การโต้ตอบ (ถ้ามี)</span></li>
-              <li><span class="fname">images/</span><span class="fdesc">รูปภาพที่เว็บไซต์ใช้</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-top:0; margin-bottom:16px;">ตรวจ 4 จุดก่อนอัปโหลด</h3>
-          <ul class="check-points">
-            <li><span class="check-circle">✓</span><span>ชื่อไฟล์ <code>index.html</code> เป็นตัวพิมพ์เล็กทั้งหมด</span></li>
-            <li><span class="check-circle">✓</span><span>ใช้ path สัมพัทธ์ เช่น <code>./images/photo.jpg</code></span></li>
-            <li><span class="check-circle">✓</span><span>ลิงก์และปุ่มทำงานได้บนมือถือ</span></li>
-            <li><span class="check-circle">✓</span><span>ไม่มีรหัสผ่านหรือ API key อยู่ในไฟล์เว็บ</span></li>
-          </ul>
-        </div>
       </div>
 
       <div class="callout-orange">
-        เว็บจาก React / Vite ต้อง Build ก่อนอัปโหลดไฟล์ผลลัพธ์ เช่น โฟลเดอร์ <code>dist</code>
+        หัวใจของ Vibecode ที่ปลอดภัย: อย่าเชื่อโค้ดที่ AI สร้างโดยไม่ตรวจ Diff และไม่รันทดสอบจริง — ใช้ GitHub เป็นจุดพักและใช้ Sandbox แยกสิทธิ์เสมอ
       </div>
     </section>
 
-    <!-- Starter Template Section -->
-    <section id="starter" class="section">
+    <!-- Section 2: Google Antigravity Deep Dive -->
+    <section id="antigravity" class="section">
       <div class="section-head">
         <div>
-          <h2>โค้ดตัวอย่างเริ่มต้นสำหรับโฟลเดอร์ <code>portfolio/</code></h2>
-          <p>คัดลอกไปวางเป็นไฟล์เริ่มต้น หรือกดดาวน์โหลด <code>index.html</code> ตัวอย่างเพื่อลอง Deploy ทันที</p>
+          <h2>2. Google Antigravity — ระบบนิเวศ Agentic Coding</h2>
+          <p>แพลตฟอร์มพัฒนาซอฟต์แวร์ยุค AI ที่รวม IDE, Desktop Orchestrator, CLI และระบบ Customization ไว้ด้วยกัน</p>
         </div>
-        <span class="slide-ref">ส่วนเสริมลงมือทำ</span>
+        <span class="stage-tag agy">Stage 1 • Google Antigravity</span>
       </div>
 
-      <div class="card">
-        <div class="tabs" role="tablist" aria-label="เลือกไฟล์ตัวอย่าง">
-          <button type="button" class="tab-btn active" data-tab="tab-html" role="tab" aria-selected="true">index.html</button>
-          <button type="button" class="tab-btn" data-tab="tab-css" role="tab" aria-selected="false">style.css</button>
-          <button type="button" class="btn btn-accent" id="download-starter" style="margin-left:auto;">⬇ ดาวน์โหลด index.html ตัวอย่าง</button>
-        </div>
+      <div class="grid-3">
+        <article class="card accent-top-agy">
+          <h3>3 รูปแบบการใช้งาน (Surfaces)</h3>
+          <ul>
+            <li><strong>Antigravity 2.0 (Desktop):</strong> หน้าต่างแชตหลักพร้อม Left Sidebar, Scheduled Tasks, Subagents และ Auxiliary Pane (Artifacts, Files Changed, Terminals)</li>
+            <li><strong>Antigravity IDE:</strong> พื้นฐานแบบ VS Code พร้อม <em>Tab Autocomplete / Supercomplete</em>, Inline Command (<code>Ctrl+I</code> / <code>⌘+I</code>), Visual Diff และ Agent/Planning Mode</li>
+            <li><strong>Antigravity CLI (<code>agy</code>):</strong> สั่งงาน Agent บน Terminal ตั้งค่าผ่าน <code>~/.gemini/antigravity-cli/settings.json</code></li>
+          </ul>
+        </article>
 
-        <div id="tab-html" class="code-wrap">
-          <div class="code-head">
-            <span>portfolio/index.html</span>
-            <button type="button" class="copy-btn" data-copy-target="code-starter-html">คัดลอกโค้ด</button>
-          </div>
-          <pre id="code-starter-html">&lt;!doctype html&gt;
-&lt;html lang="th"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;My Portfolio&lt;/title&gt;
-  &lt;link rel="stylesheet" href="./style.css"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;main class="wrap"&gt;
-    &lt;h1&gt;สวัสดีครับ/ค่ะ — ชื่อของคุณ&lt;/h1&gt;
-    &lt;p&gt;นี่คือเว็บแนะนำตัวที่ Deploy ออนไลน์ได้จริง&lt;/p&gt;
-    &lt;img src="./images/profile.jpg" alt="รูปโปรไฟล์" width="240"&gt;
-    &lt;h2&gt;ผลงานเด่น&lt;/h2&gt;
-    &lt;ul&gt;
-      &lt;li&gt;โปรเจกต์ที่ 1 — เว็บแนะนำตัว&lt;/li&gt;
-      &lt;li&gt;โปรเจกต์ที่ 2 — สรุปบทเรียน&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</pre>
-        </div>
+        <article class="card accent-top-agy">
+          <h3>Customization System</h3>
+          <ul>
+            <li><strong>Rules:</strong> <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>.agents/rules/*.md</code> — กำหนดกฎตายตัวของโปรเจกต์ เช่น มาตรฐานโค้ด หรือข้อห้าม</li>
+            <li><strong>Skills:</strong> <code>SKILL.md</code> — คู่มือขั้นตอนแบบ Progressive Disclosure โหลดเฉพาะเมื่อต้องใช้ (Global: <code>~/.gemini/config/skills/</code> หรือ Workspace: <code>.agents/skills/</code>)</li>
+            <li><strong>Plugins &amp; MCP:</strong> เชื่อมเครื่องมือและเอกสารภายนอกผ่าน <code>mcp_config.json</code> เช่น Cloudflare, Firebase, Context7</li>
+            <li><strong>Hooks &amp; Workflows:</strong> ดักตรวจเหตุการณ์ก่อน/หลังรันเครื่องมือ และสั่งงานหลาย Agent แบบขนาน</li>
+          </ul>
+        </article>
 
-        <div id="tab-css" class="code-wrap" hidden>
-          <div class="code-head">
-            <span>portfolio/style.css</span>
-            <button type="button" class="copy-btn" data-copy-target="code-starter-css">คัดลอกโค้ด</button>
+        <article class="card accent-top-agy">
+          <h3>Sandbox &amp; ความปลอดภัย</h3>
+          <ul>
+            <li><strong>Terminal Sandbox:</strong> คำสั่งทั่วไปรันในสภาพแวดล้อมจำกัดสิทธิ์ (อ่าน/เขียนได้เฉพาะ Workspace) ป้องกันการแก้ไฟล์ระบบโดยไม่ตั้งใจ</li>
+            <li><strong>Network Separation:</strong> การเข้าถึงเครือข่ายจริง (เช่น <code>git push</code>, <code>cf deploy</code>) จะแยกขออนุญาตเป็นคำสั่งเฉพาะ (<code>BypassSandbox</code>)</li>
+            <li><strong>Subagents &amp; Browser:</strong> แยก Subagent ด้าน Research, Browser (ทดสอบเว็บจริงบน localhost) หรือ Specialist ออกมาช่วยงานขนานกัน</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Vibecode Workflow -->
+      <div id="vibecode-workflow" class="card">
+        <h3>ลำดับการทำ AI Vibecode ใน Google Antigravity ให้ได้งานพร้อมขึ้น Production</h3>
+        <div class="grid-4" style="margin-top:8px;">
+          <div>
+            <strong>ขั้นที่ 1: Context &amp; Plan</strong>
+            <p>ใช้ <code>/plan</code> หรือให้ Agent สำรวจไฟล์เดิมก่อน เพื่อไม่ให้สร้างโค้ดซ้ำซ้อนหรือพังโครงสร้างเดิม</p>
           </div>
-          <pre id="code-starter-css">* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f7f5f1;
-  color: #212329;
-  line-height: 1.6;
-}
-.wrap {
-  max-width: 720px;
-  margin: 40px auto;
-  padding: 24px;
-  background: #ffffff;
-  border-radius: 16px;
-}
-img { max-width: 100%; height: auto; border-radius: 12px; }</pre>
+          <div>
+            <strong>ขั้นที่ 2: Build ทีละโมดูล</strong>
+            <p>แบ่งงานใหญ่เป็นชิ้นเล็ก (เช่น UI → State → API) แล้วตรวจ Visual Diff ทุกครั้งหลังแก้</p>
+          </div>
+          <div>
+            <strong>ขั้นที่ 3: ทดสอบจริง</strong>
+            <p>รัน Build (`npm run build`), ตรวจ HTML/TypeScript และเปิดดูผลจริงด้วย Browser Subagent</p>
+          </div>
+          <div>
+            <strong>ขั้นที่ 4: Sanitize &amp; Ship</strong>
+            <p>เช็ก <code>.gitignore</code> และตรวจหา Secret ที่อาจหลุดก่อน <code>git commit</code> และ <code>git push</code></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Slides 2, 5, 6, 7, 8: 4 Platforms -->
-    <section id="platforms" class="section">
+    <!-- Section 3: GitHub -->
+    <section id="github" class="section">
       <div class="section-head">
         <div>
-          <h2>4 แพลตฟอร์มหลักสำหรับ Deploy Web ฟรี</h2>
-          <p>เลือกทางเผยแพร่เว็บไซต์ที่เหมาะกับไฟล์และขั้นตอนการทำงานของคุณ (ใช้ฟรีตามโควตาและเงื่อนไขของแต่ละบริการ)</p>
+          <h2>3. GitHub — จัดเก็บโค้ด ตรวจ Diff และทริกเกอร์ Auto-Deploy</h2>
+          <p>สะพานเชื่อมระหว่างโค้ดที่ AI สร้างบนเครื่อง กับระบบ Build &amp; Deploy อัตโนมัติบนคลาวด์</p>
         </div>
-        <span class="slide-ref">สไลด์ 02, 05–08</span>
-      </div>
-
-      <div class="platform-grid">
-        <!-- GitHub Pages -->
-        <article id="github-pages" class="platform-card p-github">
-          <div class="platform-header">
-            <h3>GitHub Pages</h3>
-            <span class="platform-tag">สไลด์ 05</span>
-          </div>
-          <div class="platform-body">
-            <p class="platform-desc">เหมาะกับ Portfolio เว็บเอกสาร และสื่อการสอนแบบ Static โดยเผยแพร่ตรงจาก Repository</p>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>สร้าง Public Repository</strong>
-                  <small>ตั้งชื่อ <code>portfolio</code> แล้วอัปโหลดไฟล์เว็บไว้ที่ราก (root)</small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>เปิด Settings แล้วเลือก Pages</strong>
-                  <small>ตั้งค่า Source เป็น <code>Deploy from a branch</code></small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>เลือก <code>main</code> และ <code>/(root)</code></strong>
-                  <small>กด <code>Save</code> แล้วรอให้ขั้นตอน Deploy สำเร็จ</small>
-                </div>
-              </li>
-            </ol>
-            <div class="config-box">
-              <span class="cfg-label">การตั้งค่าสำคัญ (github.com / Settings / Pages)</span>
-              <span>Build and deployment → Source: <code>Deploy from a branch</code> → Branch: <code>main</code> / <code>/(root)</code></span>
-            </div>
-          </div>
-          <div class="platform-footer">
-            <span>🔗 URL ตัวอย่าง: <code>https://username.github.io/portfolio/</code></span>
-          </div>
-        </article>
-
-        <!-- Cloudflare Pages -->
-        <article id="cloudflare-pages" class="platform-card p-cloudflare">
-          <div class="platform-header">
-            <h3>Cloudflare Pages</h3>
-            <span class="platform-tag">สไลด์ 06</span>
-          </div>
-          <div class="platform-body">
-            <p class="platform-desc">เผยแพร่ไฟล์ผ่านเครือข่าย Cloudflare ตัวอย่างใช้ Pages Direct Upload กับไฟล์ Static ที่พร้อมเผยแพร่</p>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>เปิด Workers &amp; Pages</strong>
-                  <small>เลือก <code>Create application</code> แล้วเลือก <code>Continue to Pages</code></small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>เลือกอัปโหลดไฟล์โดยตรง (Direct Upload)</strong>
-                  <small>กำหนดชื่อโปรเจกต์ แล้วลากโฟลเดอร์หรือไฟล์ ZIP เข้าไป</small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>กด Save and Deploy</strong>
-                  <small>รอสถานะสำเร็จ แล้วเปิดโดเมน <code>pages.dev</code></small>
-                </div>
-              </li>
-            </ol>
-            <div class="config-box">
-              <span class="cfg-label">หมายเหตุโปรเจกต์ใหม่</span>
-              <span>Cloudflare แนะนำ Workers Static Assets / Workers Builds; ชุดบทเรียนนี้สอนเส้นทาง Pages</span>
-            </div>
-          </div>
-          <div class="platform-footer">
-            <span>🔗 URL ตัวอย่าง: <code>https://student-portfolio.pages.dev</code></span>
-          </div>
-        </article>
-
-        <!-- Vercel -->
-        <article id="vercel" class="platform-card p-vercel">
-          <div class="platform-header">
-            <h3>Vercel</h3>
-            <span class="platform-tag">สไลด์ 07</span>
-          </div>
-          <div class="platform-body">
-            <p class="platform-desc">เชื่อม GitHub แล้ว Deploy อัตโนมัติ รองรับทั้งเว็บ Static และ Framework เช่น React หรือ Next.js</p>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>เข้าสู่ระบบและเชื่อม GitHub</strong>
-                  <small>กด <code>Add New Project</code> แล้วเลือก Repository ที่จะ Import</small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>ตรวจ Framework และค่าการ Build</strong>
-                  <small>HTML ธรรมดาใช้ <code>Other</code> และโฟลเดอร์ที่มี <code>index.html</code></small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>กด Deploy แล้วเปิดเว็บไซต์</strong>
-                  <small>โปรเจกต์ Vite มักใช้ <code>npm run build</code> และ Output เป็น <code>dist</code></small>
-                </div>
-              </li>
-            </ol>
-            <div class="config-box">
-              <span class="cfg-label">เงื่อนไขแพ็กเกจฟรี</span>
-              <span>แผน Hobby ฟรีสำหรับงานส่วนบุคคลที่ไม่ใช่เชิงพาณิชย์</span>
-            </div>
-          </div>
-          <div class="platform-footer">
-            <span>🔗 URL ตัวอย่าง: <code>https://project.vercel.app</code></span>
-          </div>
-        </article>
-
-        <!-- Netlify -->
-        <article id="netlify" class="platform-card p-netlify">
-          <div class="platform-header">
-            <h3>Netlify</h3>
-            <span class="platform-tag">สไลด์ 08</span>
-          </div>
-          <div class="platform-body">
-            <p class="platform-desc">ลากโฟลเดอร์เว็บแล้วรับลิงก์ทันที เหมาะกับการทดลองเผยแพร่เว็บ Static ครั้งแรกผ่าน Netlify Drop</p>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>เปิด <code>app.netlify.com/drop</code></strong>
-                  <small>เข้าสู่ระบบเพื่อเก็บโปรเจกต์ไว้จัดการภายหลัง</small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>ลากโฟลเดอร์เว็บลง Drop zone</strong>
-                  <small>ใช้โฟลเดอร์ที่มี <code>index.html</code> หรือไฟล์ที่ Build แล้ว</small>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>เปิดลิงก์และทดสอบหน้าเว็บ</strong>
-                  <small>ตรวจโควตาเครดิตการใช้งานในเมนู <code>Usage &amp; billing</code></small>
-                </div>
-              </li>
-            </ol>
-            <div class="config-box">
-              <span class="cfg-label">Drop Zone (app.netlify.com/drop)</span>
-              <span>Drop your site folder (<code>portfolio / index.html</code>) → เปิด URL หลังอัปโหลดสำเร็จ</span>
-            </div>
-          </div>
-          <div class="platform-footer">
-            <span>🔗 URL ตัวอย่าง: <code>https://student-portfolio.netlify.app</code></span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Slide 9: Updating Strategy -->
-    <section id="updating" class="section">
-      <div class="section-head">
-        <div>
-          <h2>เลือกวิธีอัปเดตเว็บให้ตรงกับงาน</h2>
-          <p>การเชื่อม Git ช่วยเผยแพร่เวอร์ชันใหม่ให้อัตโนมัติเมื่อมี Commit หรือ Push</p>
-        </div>
-        <span class="slide-ref">สไลด์ 09</span>
+        <span class="stage-tag gh">Stage 2 • GitHub</span>
       </div>
 
       <div class="grid-2">
-        <article class="card update-card">
-          <div>
-            <h3 style="margin:0 0 4px;">อัปโหลดไฟล์ด้วยตนเอง</h3>
-            <p style="margin:0; color:var(--muted);">แก้ไฟล์บนเครื่อง แล้วอัปโหลดชุดล่าสุด</p>
-          </div>
-          <div class="update-box light">
-            Cloudflare Pages Direct Upload<br>
-            Netlify Drop
-          </div>
-          <div class="update-fit">เหมาะกับเว็บเล็กและกิจกรรมครั้งแรก</div>
+        <article class="card accent-top-gh">
+          <h3>โครงสร้าง Repository ที่เหมาะกับ Vibecode + Cloudflare</h3>
+          <ul>
+            <li><code>index.html</code> หรือ <code>src/</code> — ซอร์สโค้ดหลักของเว็บ/แอป</li>
+            <li><code>package.json</code> — สคริปต์ <code>dev</code>, <code>build</code>, <code>deploy</code></li>
+            <li><code>wrangler.jsonc</code> หรือ <code>cloudflare.config.ts</code> — ค่าตั้งค่า Cloudflare</li>
+            <li><code>.agents/rules/</code> &amp; <code>.agents/skills/</code> — กฎและ Skill สำหรับทีมที่ใช้ Antigravity ร่วมกัน</li>
+            <li><code>.gitignore</code> — ป้องกันไฟล์ขยะและความลับหลุดขึ้น Git</li>
+          </ul>
         </article>
 
-        <article class="card update-card">
-          <div>
-            <h3 style="margin:0 0 4px;">เชื่อม Repository</h3>
-            <p style="margin:0; color:var(--muted);">แก้โค้ดและ Push แล้วระบบ Build / Deploy</p>
-          </div>
-          <div class="update-box dark">
-            GitHub Pages, Cloudflare Git integration<br>
-            Vercel และ Netlify Git deploy
-          </div>
-          <div class="update-fit">เหมาะกับงานที่ปรับปรุงต่อเนื่อง</div>
+        <article class="card accent-top-gh">
+          <h3>หลักปฏิบัติ Git &amp; Security ที่ห้ามมองข้าม</h3>
+          <ul>
+            <li><strong>ห้าม Commit ความลับ:</strong> <code>.env</code>, <code>.dev.vars</code>, API Key, Service Account JSON ต้องอยู่ใน <code>.gitignore</code> เสมอ</li>
+            <li><strong>แยก Branch สำหรับฟีเจอร์ใหม่:</strong> ให้ AI ทำงานบน branch ย่อย เช่น <code>feat/landing</code> แล้วเปิด PR เพื่อดู Diff รวมก่อน Merge เข้า <code>main</code></li>
+            <li><strong>เช็กสิทธิ์ GitHub CLI (<code>gh</code>):</strong> ตรวจด้วย <code>gh auth status</code> (ถ้าต้องการสร้าง/แก้ไฟล์ <code>.github/workflows/*.yml</code> ต้องมี <code>workflow</code> scope ด้วย)</li>
+            <li><strong>Public vs Private:</strong> GitHub Pages ฟรีต้องใช้ Public Repo ส่วน Cloudflare Workers Builds เชื่อมได้ทั้ง Public และ Private Repo</li>
+          </ul>
         </article>
       </div>
-
-      <!-- Git Cheat Sheet + Auto-Deploy Workflow -->
-      <div class="grid-2">
-        <div class="code-wrap">
-          <div class="code-head">
-            <span>คำสั่ง Git พื้นฐานสำหรับอัปเดตเว็บ (Terminal)</span>
-            <button type="button" class="copy-btn" data-copy-target="code-git-cmds">คัดลอกคำสั่ง</button>
-          </div>
-          <pre id="code-git-cmds"># 1) เริ่มต้น Git ครั้งแรก (ทำครั้งเดียวในโฟลเดอร์โปรเจกต์)
-git init -b main
-git remote add origin https://github.com/USERNAME/REPO.git
-
-# 2) ทุกครั้งที่แก้ไฟล์และต้องการอัปเดตเว็บ
-git add .
-git commit -m "Update website content"
-git push -u origin main</pre>
-        </div>
-
-        <div class="code-wrap">
-          <div class="code-head">
-            <span>.github/workflows/deploy.yml — Auto Deploy บน GitHub Pages</span>
-            <button type="button" class="copy-btn" data-copy-target="code-gh-workflow">คัดลอก YAML</button>
-          </div>
-          <pre id="code-gh-workflow">name: Deploy static content to Pages
-on:
-  push:
-    branches: ["main"]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - id: deployment
-        uses: actions/deploy-pages@v4</pre>
-        </div>
-      </div>
-      <p class="note-muted">หมายเหตุ: หากไม่ถนัดใช้ Terminal สามารถกดปุ่ม <strong>Add file &gt; Upload files</strong> บนหน้าเว็บ GitHub Repository แล้วกด <strong>Commit changes</strong> ได้เช่นกัน</p>
     </section>
 
-    <!-- Interactive Platform Finder -->
-    <section id="finder" class="section">
+    <!-- Section 4: Cloudflare -->
+    <section id="cloudflare" class="section">
       <div class="section-head">
         <div>
-          <h2>ตัวช่วยเลือกแพลตฟอร์มให้เหมาะกับงานของคุณ</h2>
-          <p>เลือกโจทย์ 3 ข้อด้านล่าง ระบบจะแนะนำบริการที่เหมาะที่สุดจากทั้ง 4 แพลตฟอร์ม</p>
+          <h2>4. Cloudflare — เผยแพร่เว็บขึ้น Edge Network ทั่วโลก</h2>
+          <p>ทำความเข้าใจแนวทางล่าสุดของ Cloudflare ระหว่าง <strong>Workers Static Assets</strong> กับ <strong>Pages</strong> และการเลือกใช้ CLI ที่ถูกต้อง</p>
         </div>
-        <span class="slide-ref">ส่วนเสริมช่วยตัดสินใจ</span>
+        <span class="stage-tag cf">Stage 3 • Cloudflare</span>
       </div>
 
-      <div class="card" style="display:grid; gap:16px;">
-        <div class="finder-grid">
-          <div class="finder-q">
-            <label for="q-type">1. ชนิดของเว็บไซต์</label>
-            <select id="q-type">
-              <option value="static">HTML / CSS / JS ล้วน</option>
-              <option value="vite">React / Vite (ต้อง Build เป็น dist)</option>
-              <option value="next">Next.js / Full-stack JS</option>
-              <option value="backend">มี API / ฐานข้อมูล / CMS</option>
-            </select>
-          </div>
-          <div class="finder-q">
-            <label for="q-method">2. วิธีส่งไฟล์ที่ถนัด</label>
-            <select id="q-method">
-              <option value="drag">ลากโฟลเดอร์ขึ้นเว็บทันที (ไม่อยากใช้ Git)</option>
-              <option value="git">เชื่อม GitHub แล้วอัปเดตอัตโนมัติเมื่อ Push</option>
-            </select>
-          </div>
-          <div class="finder-q">
-            <label for="q-goal">3. เป้าหมายหลัก</label>
-            <select id="q-goal">
-              <option value="class">ส่งงานในห้องเรียน / ทดลองครั้งแรก</option>
-              <option value="portfolio">Portfolio / เว็บเอกสารระยะยาว</option>
-              <option value="edge">เน้นความเร็วระดับ Edge / เรียก API</option>
-            </select>
-          </div>
-        </div>
+      <div class="grid-2">
+        <article class="card accent-top-cf">
+          <span class="stage-tag cf" style="width:fit-content;">แนะนำสำหรับโปรเจกต์ใหม่</span>
+          <h3>Workers + Workers Static Assets</h3>
+          <p>Cloudflare แนะนำให้โปรเจกต์ใหม่ทั้งหมด (ทั้ง Static Site, SPA, และ Full-Stack Framework) ใช้ <strong>Workers + Workers Static Assets</strong> แทนการเริ่มโปรเจกต์ Pages ใหม่</p>
+          <ul>
+            <li>เสิร์ฟไฟล์ Static ได้เร็วระดับ Edge เช่นเดียวกับ Pages แต่เพิ่ม API, Middleware และ SSR ได้ในโปรเจกต์เดียว</li>
+            <li>รองรับการตั้งค่า SPA Fallback ด้วย <code>not_found_handling: "single-page-application"</code></li>
+            <li>รองรับ <strong>Workers Builds</strong> เชื่อม GitHub Repo เพื่อ Auto-Deploy และสร้าง Preview URL</li>
+            <li>Framework ที่รองรับ: React + Vite, Astro, SvelteKit, Nuxt, Hono, TanStack Start, React Router และ Next.js (แนะนำ <code>vinext</code>)</li>
+          </ul>
+        </article>
 
-        <div class="finder-result" id="finder-result" aria-live="polite">
-          <div>
-            <strong id="finder-title" style="font-size:1.08rem;">แนะนำ: Netlify Drop หรือ Cloudflare Pages</strong>
-            <p id="finder-reason" style="margin:4px 0 0; color:var(--muted);">เหมาะกับการลากโฟลเดอร์ที่มี index.html ขึ้นออนไลน์ทันทีโดยไม่ต้องตั้งค่า Git</p>
+        <article class="card">
+          <span class="stage-tag" style="width:fit-content;">งานเดิม &amp; Direct Upload</span>
+          <h3>Cloudflare Pages</h3>
+          <p>ยังคงใช้งานได้สำหรับโปรเจกต์ Pages เดิม หรือการอัปโหลดโฟลเดอร์ Static ขึ้นทดสอบเร็วผ่าน <strong>Pages Direct Upload</strong> (ได้โดเมน <code>*.pages.dev</code>)</p>
+          <ul>
+            <li>เหมาะกับไฟล์ HTML/CSS/JS ที่พร้อมใช้งานแล้วและต้องการลากโฟลเดอร์ขึ้นทันที</li>
+            <li>หากมี API ย่อยใน Pages เดิมจะใช้ Pages Functions</li>
+            <li>เมื่อต้องการความสามารถระดับเต็ม (เช่น Cron, Workflows, Containers, AI Agents) สามารถย้ายจาก Pages ไปเป็น Workers Static Assets ได้ตามคู่มือ Migrate</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- cf vs wrangler -->
+      <div id="cf-cli" class="card">
+        <h3>เลือก CLI ของ Cloudflare ให้ถูกกับโปรเจกต์: <code>cf</code> vs <code>wrangler</code></h3>
+        <div class="grid-2" style="margin-top:8px;">
+          <div style="background:var(--bg); padding:16px; border-radius:12px; border:1px solid var(--border);">
+            <strong>1. Cloudflare CLI (<code>cf</code>) — ค่าเริ่มต้นสำหรับโปรเจกต์ใหม่</strong>
+            <ul>
+              <li>ใช้เมื่อเริ่มโปรเจกต์ใหม่ที่ยังไม่มี config หรือมี <code>cloudflare.config.ts</code></li>
+              <li>ติดตั้ง: <code>npm install --global cf</code> (ต้องใช้ Node.js 22.18+)</li>
+              <li>คำสั่งสำคัญ: <code>cf auth whoami</code>, <code>cf init</code>, <code>cf dev</code>, <code>cf build</code>, <code>cf deploy</code></li>
+              <li>ค้นหาคำสั่ง API กว่า 2,900 คำสั่งได้ด้วย <code>cf cli search "create a DNS record"</code> และตรวจด้วย <code>--dry-run</code></li>
+            </ul>
           </div>
-          <a id="finder-link" class="btn btn-dark" href="#netlify">ดูขั้นตอนแพลตฟอร์มนี้ ↓</a>
+          <div style="background:var(--bg); padding:16px; border-radius:12px; border:1px solid var(--border);">
+            <strong>2. Wrangler (<code>wrangler</code>) — สำหรับโปรเจกต์ที่มี Wrangler Config</strong>
+            <ul>
+              <li>ใช้เมื่อโปรเจกต์มี <code>wrangler.jsonc</code>, <code>wrangler.json</code> หรือ <code>wrangler.toml</code> (เช่น โปรเจกต์ที่สร้างจาก Framework guide / C3)</li>
+              <li>คำสั่งสำคัญ: <code>npx wrangler dev</code>, <code>npx wrangler deploy</code>, <code>npx wrangler secret put KEY</code></li>
+              <li><strong>ข้อควรจำ:</strong> เลือกใช้ CLI อย่างใดอย่างหนึ่งต่อโปรเจกต์ อย่ารัน <code>cf deploy</code> ทับโปรเจกต์ที่ใช้ <code>wrangler</code> อยู่ (ยกเว้นสั่ง <code>cf migrate</code>)</li>
+            </ul>
+          </div>
         </div>
+      </div>
+
+      <!-- 3 Deployment Paths -->
+      <div id="deploy-paths" class="grid-3">
+        <article class="card accent-top-cf">
+          <span class="step-badge cf">A</span>
+          <h3>Workers Builds (Git Integration)</h3>
+          <p>เชื่อม GitHub Repo ใน Cloudflare Dashboard → Workers &amp; Pages</p>
+          <ul>
+            <li>ตั้ง Build command (เช่น <code>npm run build</code>) และ Deploy command (<code>npx wrangler deploy</code> หรือ <code>cf deploy</code>)</li>
+            <li>ทุก <code>git push</code> เข้า <code>main</code> จะ Deploy Production อัตโนมัติ และสร้าง Preview URL ให้ทุก PR</li>
+          </ul>
+        </article>
+
+        <article class="card accent-top-gh">
+          <span class="step-badge gh">B</span>
+          <h3>GitHub Actions CI/CD</h3>
+          <p>ควบคุม Pipeline เองใน <code>.github/workflows/deploy.yml</code></p>
+          <ul>
+            <li>รัน Test / Lint / Typecheck บน GitHub ก่อนแล้วค่อย Deploy ด้วย <code>CLOUDFLARE_API_TOKEN</code></li>
+            <li>เหมาะกับโปรเจกต์ที่ต้องรัน Automated Tests ก่อนเผยแพร่จริง</li>
+          </ul>
+        </article>
+
+        <article class="card accent-top-teal">
+          <span class="step-badge teal">C</span>
+          <h3>Deploy จาก Antigravity CLI</h3>
+          <p>สั่ง Agent รัน <code>cf dev</code> ตรวจสอบ แล้ว <code>cf deploy</code> ตรงจากเครื่อง</p>
+          <ul>
+            <li>เหมาะกับการทดสอบต้นแบบเร็ว ๆ (Prototype)</li>
+            <li>สำหรับการรันอัตโนมัติใน CI แนะนำให้ตั้งค่า <code>CLOUDFLARE_API_TOKEN</code> แทนการล็อกอินผ่านเบราว์เซอร์</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <!-- Slide 10: Comparison Table -->
+    <!-- Section 5: Cloudflare Full-Stack & AI Ecosystem -->
+    <section id="ecosystem" class="section">
+      <div class="section-head">
+        <div>
+          <h2>5. ต่อยอดเว็บ Vibecode สู่ Full-Stack &amp; AI บน Cloudflare</h2>
+          <p>เมื่อเว็บต้องการฐานข้อมูล พื้นที่เก็บไฟล์ ระบบยืนยันตัวตน หรือความสามารถ AI สามารถเชื่อมต่อผ่าน <strong>Bindings</strong> ได้ทันที</p>
+        </div>
+        <span class="stage-tag teal">Storage • AI • Security</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>ฐานข้อมูลและจัดเก็บไฟล์</h3>
+          <ul>
+            <li><strong>D1:</strong> ฐานข้อมูล SQL (SQLite) แบบ Managed สำหรับข้อมูลโครงสร้างตาราง</li>
+            <li><strong>KV:</strong> Key-Value Store ที่เน้นการอ่านไว กระจายทั่วโลก</li>
+            <li><strong>R2:</strong> Object Storage สำหรับรูปภาพ วิดีโอ และไฟล์อัปโหลด</li>
+            <li><strong>Durable Objects:</strong> จัดการ State และ Real-time (แชต, เกม, เอกสารร่วมกัน)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>AI, Agents &amp; Automation</h3>
+          <ul>
+            <li><strong>Workers AI:</strong> รันโมเดลภาษา/Embedding/ภาพบน Edge ของ Cloudflare</li>
+            <li><strong>AI Gateway:</strong> รวมศูนย์ Log, Cache, Rate Limit และสลับผู้ให้บริการ AI</li>
+            <li><strong>Agents SDK &amp; Vectorize:</strong> สร้าง AI Agent ที่มี State, Tool และระบบค้นหา RAG</li>
+            <li><strong>Workflows &amp; Cron Triggers:</strong> รันงานหลายขั้นตอนที่ retry ได้ หรือรันตามเวลา</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>ความปลอดภัย โดเมน และ Secrets</h3>
+          <ul>
+            <li><strong>DNS &amp; SSL/TLS:</strong> ผูก Custom Domain พร้อม HTTPS อัตโนมัติ</li>
+            <li><strong>Turnstile:</strong> ป้องกันบอทในฟอร์มโดยไม่ต้องแก้ CAPTCHA น่ารำคาญ</li>
+            <li><strong>Access (Zero Trust):</strong> บังคับล็อกอินก่อนเข้าหน้าแอดมินหรือเว็บภายใน</li>
+            <li><strong>Secrets:</strong> แยก <code>.dev.vars</code> บนเครื่องออกจาก <code>wrangler secret put</code> บน Production</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Decision Finder + Comparison Table -->
     <section id="compare" class="section">
       <div class="section-head">
         <div>
-          <h2>เลือกแพลตฟอร์มจากชนิดเว็บและวิธีทำงาน</h2>
-          <p>ทุกบริการมีแพ็กเกจฟรีภายใต้โควตาและเงื่อนไขของตนเอง</p>
+          <h2>6. ช่วยเลือกแพลตฟอร์ม &amp; ตารางเปรียบเทียบ</h2>
+          <p>เลือกปลายทางให้เหมาะกับโปรเจกต์ที่สร้างจาก Google Antigravity</p>
         </div>
-        <span class="slide-ref">สไลด์ 10</span>
+        <span class="stage-tag">Decision Matrix</span>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:4px;">ตัวช่วยเลือกสถาปัตยกรรม (Interactive Picker)</h3>
+        <div class="finder-grid">
+          <div class="finder-q">
+            <label for="q-kind">1. ลักษณะโปรเจกต์ที่สร้าง</label>
+            <select id="q-kind">
+              <option value="static">เว็บ Static ล้วน (HTML / CSS / JS)</option>
+              <option value="spa">React / Vue / Astro / SvelteKit</option>
+              <option value="next">Next.js</option>
+              <option value="fullstack">เว็บ + API / Database / AI</option>
+            </select>
+          </div>
+          <div class="finder-q">
+            <label for="q-deploy">2. รูปแบบการ Deploy ที่ต้องการ</label>
+            <select id="q-deploy">
+              <option value="git-auto">Push เข้า GitHub แล้ว Deploy อัตโนมัติ</option>
+              <option value="cli">สั่ง Deploy ตรงจาก Antigravity CLI</option>
+              <option value="drop">อัปโหลดโฟลเดอร์เร็ว ๆ ไม่ซับซ้อน</option>
+            </select>
+          </div>
+          <div class="finder-q">
+            <label for="q-scale">3. แผนการต่อยอดในอนาคต</label>
+            <select id="q-scale">
+              <option value="simple">เรียบง่าย ไม่ต้องมี Backend</option>
+              <option value="edge">ต้องการ Edge, Custom Domain, AI หรือ DB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="finder-result" aria-live="polite">
+          <div>
+            <strong id="finder-title" style="font-size:1.06rem;">แนะนำ: GitHub Pages หรือ Cloudflare Workers Static Assets</strong>
+            <p id="finder-desc" style="margin:4px 0 0;">เว็บ Static สามารถเริ่มที่ GitHub Pages ได้ทันที หรือเลือก Cloudflare Workers Static Assets เพื่อรองรับการต่อยอด API/AI ในอนาคต</p>
+          </div>
+          <a id="finder-jump" class="btn btn-dark" href="#playbook">ดู Config ตัวอย่าง ↓</a>
+        </div>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>บริการ</th>
-              <th>เหมาะกับ</th>
-              <th>เริ่มอย่างไร</th>
-              <th>เงื่อนไขสำคัญ</th>
+              <th>เกณฑ์เปรียบเทียบ</th>
+              <th>GitHub Pages</th>
+              <th>Cloudflare Pages</th>
+              <th>Cloudflare Workers Static Assets (แนะนำ)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>GitHub Pages</strong></td>
-              <td>Portfolio / เอกสาร Static</td>
-              <td>Public repo + Pages</td>
-              <td>GitHub Free ใช้ Public repo</td>
+              <td><strong>งานที่เหมาะสม</strong></td>
+              <td>Portfolio, Docs, Static HTML ล้วน</td>
+              <td>เว็บ Static เดิม, Direct Upload ทดสอบเร็ว</td>
+              <td>Static, SPA, Framework, API และ Full-Stack AI</td>
             </tr>
             <tr>
-              <td><strong>Cloudflare Pages</strong></td>
-              <td>เว็บ Static บน Cloudflare</td>
-              <td>อัปโหลดไฟล์ / เชื่อม Git</td>
-              <td>เลือกชนิดโปรเจกต์ตั้งแต่เริ่ม</td>
+              <td><strong>Auto-Deploy จาก GitHub</strong></td>
+              <td>Branch <code>main</code> / GitHub Actions</td>
+              <td>Git Integration</td>
+              <td>Workers Builds + PR Preview + GitHub Actions</td>
             </tr>
             <tr>
-              <td><strong>Vercel</strong></td>
-              <td>React / Next.js / Static</td>
-              <td>Import จาก GitHub</td>
-              <td>Hobby: ส่วนบุคคล ไม่เชิงพาณิชย์</td>
+              <td><strong>รองรับ Private Repo</strong></td>
+              <td>Free ใช้ได้เฉพาะ Public Repo</td>
+              <td>รองรับทั้ง Public &amp; Private</td>
+              <td>รองรับทั้ง Public &amp; Private</td>
             </tr>
             <tr>
-              <td><strong>Netlify</strong></td>
-              <td>เว็บ Static / เว็บที่ใช้ Git</td>
-              <td>Drop / Import จาก Git</td>
-              <td>Free มีโควตาเครดิต</td>
+              <td><strong>Backend / Database / AI</strong></td>
+              <td>ไม่มี (ต้องแยก Backend)</td>
+              <td>Pages Functions</td>
+              <td>ครบชุด (Workers, D1, KV, R2, DO, Workers AI)</td>
+            </tr>
+            <tr>
+              <td><strong>เครื่องมือ CLI</strong></td>
+              <td><code>git</code> + <code>gh</code></td>
+              <td><code>wrangler pages</code> / Dashboard</td>
+              <td><code>cf</code> CLI (ใหม่) หรือ <code>wrangler</code></td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <div class="callout-orange">
-        งานแรกในห้องเรียน: เว็บ HTML ธรรมดาเลือกใช้ได้ทั้ง 4 บริการ
+    <!-- Section 7: Copy-Ready Configs & Prompts Playbook -->
+    <section id="playbook" class="section">
+      <div class="section-head">
+        <div>
+          <h2>7. Playbook ปฏิบัติจริง: Config &amp; Prompt สำเร็จรูป</h2>
+          <p>คัดลอกไฟล์ตั้งค่าและชุด Prompt ไปใช้ใน Google Antigravity, GitHub และ Cloudflare ได้ทันที</p>
+        </div>
+        <span class="stage-tag">Copy-Ready Templates</span>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="เลือกไฟล์ Config หรือ Prompt">
+          <button type="button" class="tab-btn active" data-tab="p-wrangler" role="tab" aria-selected="true">wrangler.jsonc (Static/SPA)</button>
+          <button type="button" class="tab-btn" data-tab="p-gitignore" role="tab" aria-selected="false">.gitignore</button>
+          <button type="button" class="tab-btn" data-tab="p-gh-action" role="tab" aria-selected="false">GitHub Action → Cloudflare</button>
+          <button type="button" class="tab-btn" data-tab="p-agents" role="tab" aria-selected="false">AGENTS.md (Rule)</button>
+          <button type="button" class="tab-btn" data-tab="p-prompts" role="tab" aria-selected="false">ชุด Prompt สั่ง Antigravity</button>
+        </div>
+
+        <div id="p-wrangler" class="code-wrap">
+          <div class="code-head">
+            <span>wrangler.jsonc — สำหรับ Cloudflare Workers Static Assets + SPA</span>
+            <button type="button" class="copy-btn" data-copy-target="code-wrangler">คัดลอก</button>
+          </div>
+          <pre id="code-wrangler">{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-vibecode-app",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}</pre>
+        </div>
+
+        <div id="p-gitignore" class="code-wrap" hidden>
+          <div class="code-head">
+            <span>.gitignore — ป้องกันไฟล์ลับและแคชหลุดขึ้น GitHub</span>
+            <button type="button" class="copy-btn" data-copy-target="code-gitignore">คัดลอก</button>
+          </div>
+          <pre id="code-gitignore">node_modules/
+dist/
+.env
+.env.*
+.dev.vars
+.wrangler/
+*.log
+.DS_Store
+Thumbs.db</pre>
+        </div>
+
+        <div id="p-gh-action" class="code-wrap" hidden>
+          <div class="code-head">
+            <span>.github/workflows/cloudflare-deploy.yml — Deploy อัตโนมัติด้วย GitHub Actions</span>
+            <button type="button" class="copy-btn" data-copy-target="code-gh-action">คัดลอก</button>
+          </div>
+          <pre id="code-gh-action">name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy with Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}</pre>
+        </div>
+
+        <div id="p-agents" class="code-wrap" hidden>
+          <div class="code-head">
+            <span>AGENTS.md — กฎประจำโปรเจกต์สำหรับ Google Antigravity</span>
+            <button type="button" class="copy-btn" data-copy-target="code-agents">คัดลอก</button>
+          </div>
+          <pre id="code-agents"># Project Rules for Antigravity
+
+- Use Workers + Workers Static Assets for Cloudflare deployments (avoid new Pages setups).
+- Use `cf` CLI unless `wrangler.jsonc`/`wrangler.toml` already exists in the repo.
+- Never commit `.env`, `.dev.vars`, API keys, or tokens. Ensure `.gitignore` covers them.
+- Run build/typecheck and verify locally before committing or deploying.</pre>
+        </div>
+
+        <div id="p-prompts" class="code-wrap" hidden>
+          <div class="code-head">
+            <span>Prompt สำเร็จรูปสำหรับสั่งงานใน Google Antigravity</span>
+            <button type="button" class="copy-btn" data-copy-target="code-prompts">คัดลอก</button>
+          </div>
+          <pre id="code-prompts">[ขั้นที่ 1 - สร้างแอปและทดสอบ]
+สร้างเว็บ [รายละเอียดแอป] ด้วย React + Vite (หรือ HTML/CSS/JS)
+ให้รองรับมือถือ ตรวจโค้ดให้ไม่มี secret แล้วรัน build และเปิดดูผลในเบราว์เซอร์
+
+[ขั้นที่ 2 - เตรียม GitHub และ Cloudflare]
+สร้าง .gitignore ให้ครบถ้วน เตรียมค่า config สำหรับ Cloudflare Workers Static Assets
+พร้อมรองรับ SPA fallback แล้วตรวจ git status ก่อน commit
+
+[ขั้นที่ 3 - Push และ Deploy]
+ช่วย commit และ push ขึ้น GitHub repository [URL หรือชื่อ repo]
+จากนั้น deploy ขึ้น Cloudflare และตรวจสอบให้แน่ใจว่า URL จริงเปิดได้ HTTP 200</pre>
+        </div>
+      </div>
+
+      <!-- Command Quick Reference -->
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>ชุดคำสั่ง GitHub (Git + GitHub CLI)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-git-flow">คัดลอก</button>
+          </div>
+          <pre id="code-git-flow">gh auth status
+git init -b main
+git add .
+git commit -m "Initial vibecode commit"
+gh repo create my-vibecode-app --public --source=. --remote=origin --push</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>ชุดคำสั่ง Cloudflare CLI (cf / wrangler)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-cf-flow">คัดลอก</button>
+          </div>
+          <pre id="code-cf-flow"># กรณีโปรเจกต์ใหม่ใช้ cf CLI:
+cf auth whoami
+cf dev
+cf build
+cf deploy
+
+# กรณีโปรเจกต์ที่มี wrangler.jsonc:
+npx wrangler dev
+npx wrangler secret put API_KEY
+npx wrangler deploy</pre>
+        </div>
       </div>
     </section>
 
-    <!-- Slide 11: Troubleshooting -->
+    <!-- Section 8: Troubleshooting & Checklist -->
     <section id="troubleshoot" class="section">
       <div class="section-head">
         <div>
-          <h2>เว็บไม่ขึ้น ให้ตรวจตามอาการ</h2>
-          <p>เริ่มตรวจจากสถานะ Deploy และไฟล์ที่ระบบเผยแพร่จริง</p>
+          <h2>8. แก้ปัญหาที่พบบ่อย (Antigravity / GitHub / Cloudflare)</h2>
+          <p>เช็กตามอาการตั้งแต่เครื่อง Local จนถึง Edge Production</p>
         </div>
-        <span class="slide-ref">สไลด์ 11</span>
+        <span class="stage-tag">Troubleshooting</span>
       </div>
 
       <div class="trouble-list">
         <div class="trouble-item">
           <span class="trouble-num">1</span>
-          <span class="trouble-symptom">404 / Page not found</span>
-          <span class="trouble-fix">ตรวจ <code>index.html</code>, Branch และ Output directory</span>
+          <span class="trouble-symptom">คำสั่ง Push / Deploy ติด Sandbox</span>
+          <span class="trouble-fix">งานเครือข่าย (<code>git push</code>, <code>gh</code>, <code>cf deploy</code>) ต้องอนุญาตรันนอก Sandbox (<code>BypassSandbox</code>)</span>
         </div>
         <div class="trouble-item">
           <span class="trouble-num">2</span>
-          <span class="trouble-symptom">รูปภาพหรือ CSS ไม่ขึ้น</span>
-          <span class="trouble-fix">ตรวจตัวพิมพ์เล็ก–ใหญ่ และ path ของไฟล์</span>
+          <span class="trouble-symptom">Push ไฟล์ Workflow ไม่ผ่าน (OAuth scope)</span>
+          <span class="trouble-fix">รัน <code>gh auth refresh -h github.com -s workflow</code> เพื่อให้ Token มีสิทธิ์สร้าง/แก้ <code>.github/workflows/</code></span>
         </div>
         <div class="trouble-item">
           <span class="trouble-num">3</span>
-          <span class="trouble-symptom">Build failed</span>
-          <span class="trouble-fix">อ่าน Log แรกที่ล้มเหลว และตรวจ Build command</span>
+          <span class="trouble-symptom">หน้าแรกขึ้น แต่รีเฟรช URL ย่อยแล้ว 404</span>
+          <span class="trouble-fix">ตั้งค่า <code>"not_found_handling": "single-page-application"</code> ใน <code>wrangler.jsonc</code> (หรือ <code>_redirects</code> บน Pages)</span>
         </div>
         <div class="trouble-item">
           <span class="trouble-num">4</span>
-          <span class="trouble-symptom">แก้แล้วแต่หน้าเว็บยังเก่า</span>
-          <span class="trouble-fix">ตรวจ Deployment ล่าสุด และรีเฟรชแคช (Hard Refresh)</span>
+          <span class="trouble-symptom">รันในเครื่องได้ แต่ขึ้น Cloudflare แล้ว Error</span>
+          <span class="trouble-fix">ตรวจสอบว่าค่าใน <code>.dev.vars</code> ถูกตั้งเป็น Production Secret แล้วด้วย <code>wrangler secret put</code> หรือใน Dashboard</span>
         </div>
         <div class="trouble-item">
           <span class="trouble-num">5</span>
-          <span class="trouble-symptom">หน้าแรกขึ้น แต่ URL ย่อย 404</span>
-          <span class="trouble-fix">ถ้าใช้ SPA ให้ตั้งค่า routing / fallback ตามแพลตฟอร์ม (ดูตัวอย่างไฟล์ตั้งค่าด้านล่าง)</span>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="code-wrap">
-          <div class="code-head">
-            <span>_redirects (สำหรับ Netlify / Cloudflare Pages)</span>
-            <button type="button" class="copy-btn" data-copy-target="code-redirects">คัดลอก</button>
-          </div>
-          <pre id="code-redirects">/*  /index.html  200</pre>
-        </div>
-
-        <div class="code-wrap">
-          <div class="code-head">
-            <span>vercel.json (สำหรับ Vercel SPA Fallback)</span>
-            <button type="button" class="copy-btn" data-copy-target="code-vercel-json">คัดลอก</button>
-          </div>
-          <pre id="code-vercel-json">{
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}</pre>
+          <span class="trouble-symptom">เจอ Cloudflare 52x / 1xxx / 403</span>
+          <span class="trouble-fix">เช็ก SSL/TLS mode (แนะนำ Full Strict), DNS Proxy และกฎ WAF / Access ก่อนโทษโค้ดต้นทาง</span>
         </div>
       </div>
     </section>
 
-    <!-- Slide 12: Activity -->
-    <section id="activity" class="section">
-      <div class="section-head">
-        <div>
-          <h2>กิจกรรม: เผยแพร่เว็บแนะนำตัวของตนเอง</h2>
-          <p>เวลาเสนอแนะ 30 นาที ทำงานเป็นคู่และช่วยกันทดสอบลิงก์</p>
-        </div>
-        <span class="slide-ref">สไลด์ 12</span>
-      </div>
-
-      <div class="grid-4">
-        <article class="phase-card light">
-          <div class="phase-time">05</div>
-          <div class="phase-unit">นาที</div>
-          <h3>เตรียมเว็บ</h3>
-          <p>ชื่อ / ผลงาน / รูปภาพที่มีสิทธิ์ใช้</p>
-        </article>
-        <article class="phase-card dark">
-          <div class="phase-time">10</div>
-          <div class="phase-unit">นาที</div>
-          <h3>Deploy เว็บ</h3>
-          <p>เลือก 1 บริการจาก 4 แพลตฟอร์ม</p>
-        </article>
-        <article class="phase-card light">
-          <div class="phase-time">10</div>
-          <div class="phase-unit">นาที</div>
-          <h3>ทดสอบและแก้ไข</h3>
-          <p>เปิดบนมือถือ แล้วแก้เนื้อหาอีก 1 ครั้ง</p>
-        </article>
-        <article class="phase-card dark">
-          <div class="phase-time">05</div>
-          <div class="phase-unit">นาที</div>
-          <h3>ส่งผลงาน</h3>
-          <p>URL + ภาพหน้าเว็บ + ชื่อแพลตฟอร์ม</p>
-        </article>
-      </div>
-
-      <div class="callout-orange">
-        เกณฑ์ผ่าน: ลิงก์เปิดได้ รูปครบ ใช้มือถือได้ และอัปเดตเนื้อหาสำเร็จ
-      </div>
-
-      <div class="card" style="display:grid; gap:10px;">
-        <h3 style="margin:0; font-size:1.05rem;">ทดสอบเปิด Production URL ของคุณ</h3>
-        <div class="url-tester">
-          <input id="student-url" type="url" placeholder="วางลิงก์เว็บของคุณ เช่น https://username.github.io/portfolio/">
-          <button type="button" class="btn btn-dark" id="test-url-btn">ตรวจสอบและเปิดลิงก์ ↗</button>
-        </div>
-        <span id="url-test-msg" class="note-muted">ตรวจสอบว่าขึ้นต้นด้วย <code>https://</code> และไม่ใช่ไฟล์ในเครื่อง (<code>file://</code>)</span>
-      </div>
-    </section>
-
-    <!-- Slide 13: Interactive Checklist -->
+    <!-- Checklist -->
     <section id="checklist" class="section">
       <div class="section-head">
         <div>
-          <h2>ตรวจให้ครบก่อนส่งลิงก์เว็บไซต์</h2>
-          <p>เปิด Production URL จากอุปกรณ์อีกเครื่องเพื่อยืนยันผล (คลิกติ๊กตรวจสอบรายการด้านล่างได้)</p>
+          <h2>เช็กลิสต์ความพร้อมก่อนเปิดใช้งานจริง</h2>
+          <p>ตรวจสอบให้ครบทั้ง 8 ข้อก่อนส่งลิงก์หรือประกาศใช้งาน (บันทึกสถานะอัตโนมัติในเบราว์เซอร์)</p>
         </div>
-        <span class="slide-ref">สไลด์ 13</span>
+        <span class="stage-tag teal">Pre-Flight Checklist</span>
       </div>
 
       <div class="checklist-card">
         <div class="progress-row">
-          <strong id="progress-label">ตรวจแล้ว 0 / 6 รายการ</strong>
+          <strong id="progress-label">ตรวจแล้ว 0 / 8 รายการ</strong>
           <div class="progress-bar" aria-hidden="true">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
@@ -1867,174 +1446,59 @@ jobs:
         </div>
 
         <div class="checklist-grid" id="checklist-grid">
-          <label class="check-item"><input type="checkbox" data-id="c1"><span>หน้าแรกเปิดได้ และใช้ HTTPS</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c2"><span>แก้เนื้อหาแล้วเห็นเวอร์ชันล่าสุด</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c3"><span>ภาพ ฟอนต์ ลิงก์ และปุ่มแสดงผลครบ</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c4"><span>ไม่มีรหัสผ่าน API key หรือข้อมูลอ่อนไหว</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c5"><span>จัดหน้าได้ทั้งมือถือและคอมพิวเตอร์</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c6"><span>ตรวจโควตาและสิทธิ์ใช้งานแพ็กเกจฟรี</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v1"><span>ตรวจ <code>.gitignore</code> ไม่มี <code>.env</code>, <code>.dev.vars</code> หรือ Key หลุด</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v2"><span>รัน Build (<code>npm run build</code>) และทดสอบ <code>dev</code> ผ่านแล้ว</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v3"><span>ตรวจ Diff ของโค้ดที่ AI สร้างและทดสอบบนมือถือ</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v4"><span>Push ขึ้น GitHub และตั้งค่า Auto-Deploy บน <code>main</code> แล้ว</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v5"><span>ตั้ง Production Secrets บน Cloudflare แยกจากไฟล์เครื่อง</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v6"><span>ตั้ง SPA Routing / Custom 404 ให้พร้อม</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v7"><span>เปิด Production URL ด้วย HTTPS แล้วได้ HTTP 200</span></label>
+          <label class="check-item"><input type="checkbox" data-id="v8"><span>ลองแก้ 1 จุดแล้ว Push เพื่อยืนยันว่า Auto-Deploy ทำงาน</span></label>
         </div>
       </div>
 
-      <div class="callout-orange">
-        ใช้โดเมนย่อยของบริการได้ฟรี ส่วนโดเมนที่จดเองอาจมีค่าใช้จ่าย
-      </div>
-    </section>
-
-    <!-- Slide 14: Reference Docs -->
-    <section id="docs" class="section">
-      <div class="section-head">
-        <div>
-          <h2>คู่มืออ้างอิงสำหรับทำตามและตรวจเงื่อนไข</h2>
-          <p>ตรวจเอกสารทางการเมื่อ 9 ธันวาคม 2569 ชื่อเมนูและแพ็กเกจอาจเปลี่ยนได้</p>
-        </div>
-        <span class="slide-ref">สไลด์ 14</span>
-      </div>
-
-      <div class="grid-2">
-        <article class="doc-card github">
-          <h3>GitHub Pages</h3>
-          <p>ตั้งค่า Branch และ Publishing source</p>
-          <a class="doc-link" href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Google Antigravity Docs</h3>
+          <p>เอกสารทางการสำหรับ App, IDE, CLI, Skills, Rules และ Sandbox</p>
+          <a class="doc-link" href="https://antigravity.google/docs/getting-started" target="_blank" rel="noopener noreferrer">antigravity.google/docs →</a>
         </article>
-        <article class="doc-card cloudflare">
-          <h3>Cloudflare Pages</h3>
-          <p>Direct Upload, Git integration และข้อจำกัด</p>
-          <a class="doc-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        <article class="card">
+          <h3>GitHub Docs</h3>
+          <p>คู่มือ Repository, GitHub CLI, GitHub Actions และ GitHub Pages</p>
+          <a class="doc-link" href="https://docs.github.com/" target="_blank" rel="noopener noreferrer">docs.github.com →</a>
         </article>
-        <article class="doc-card vercel">
-          <h3>Vercel</h3>
-          <p>Deploy จาก GitHub และเงื่อนไข Hobby</p>
-          <a class="doc-link" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
-        </article>
-        <article class="doc-card netlify">
-          <h3>Netlify</h3>
-          <p>Netlify Drop และแพ็กเกจ Free</p>
-          <a class="doc-link" href="https://docs.netlify.com/" target="_blank" rel="noopener noreferrer">เปิดคู่มือทางการ →</a>
+        <article class="card">
+          <h3>Cloudflare Developers</h3>
+          <p>Workers Static Assets, Workers Builds, cf CLI, Wrangler, D1 &amp; Workers AI</p>
+          <a class="doc-link" href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener noreferrer">developers.cloudflare.com →</a>
         </article>
       </div>
-
-      <p class="note-muted">หมายเหตุ: ภาพประกอบและแผงตั้งค่าในชุดสไลด์จัดทำเพื่อการสอน ไม่ใช่ภาพหน้าจอบัญชีผู้ใช้งาน</p>
-
-      <div class="card" style="display:grid; gap:10px;">
-        <h3 style="margin:0; font-size:1.08rem;">แนวทางผูกโดเมนส่วนตัว (Custom Domain) เบื้องต้น</h3>
-        <div class="grid-3">
-          <div>
-            <strong>1. เพิ่มโดเมนในหน้าตั้งค่า</strong>
-            <p class="note-muted">ใส่ชื่อโดเมน (เช่น <code>portfolio.example.com</code>) ในเมนู Custom domains ของแพลตฟอร์ม</p>
-          </div>
-          <div>
-            <strong>2. ตั้งค่า DNS Record</strong>
-            <p class="note-muted">ชี้ <code>CNAME</code> (สำหรับซับโดเมน) หรือ <code>A</code> record (สำหรับโดเมนหลัก) ที่ผู้ให้บริการโดเมน</p>
-          </div>
-          <div>
-            <strong>3. รอ DNS &amp; HTTPS ทำงาน</strong>
-            <p class="note-muted">รอระบบตรวจสอบ DNS และออกใบรับรอง SSL/HTTPS อัตโนมัติ (มักใช้เวลาไม่กี่นาทีถึงไม่กี่ชั่วโมง)</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 15: Beyond Static (Backend & CMS) -->
-    <section id="beyond" class="section">
-      <div class="section-head">
-        <div>
-          <h2>ทางเลือกเพิ่มสำหรับ Backend และเว็บจัดการเนื้อหา</h2>
-          <p>เลือกจากสิ่งที่เว็บต้องทำ หลังจากผู้ชมเปิดหน้าเว็บ</p>
-        </div>
-        <span class="slide-ref">สไลด์ 15</span>
-      </div>
-
-      <div class="stack-list">
-        <article class="stack-row">
-          <div class="stack-name">Railway</div>
-          <div class="stack-detail">
-            <h3>Deploy API และฐานข้อมูล</h3>
-            <p>เชื่อม GitHub แล้วเพิ่ม PostgreSQL ตามต้องการ ดู Logs และ Metrics เมื่อแอปมีปัญหา</p>
-            <div class="stack-note">Free มีโควตาทรัพยากร และบริการพักเมื่อไม่มีงาน</div>
-          </div>
-        </article>
-
-        <article class="stack-row wordpress">
-          <div class="stack-name">WordPress.com</div>
-          <div class="stack-detail">
-            <h3>เผยแพร่บทความและข่าว</h3>
-            <p>เลือกธีม สร้างหน้าและบทความด้วย Block Editor แล้วกด Publish</p>
-            <div class="stack-note" style="color:var(--wordpress);">Free ใช้โดเมนย่อย wordpress.com</div>
-          </div>
-        </article>
-
-        <article class="stack-row netlify">
-          <div class="stack-name">Wix</div>
-          <div class="stack-detail">
-            <h3>สร้างเว็บด้วย Visual Editor</h3>
-            <p>เลือกเทมเพลต แก้หน้าเว็บแล้ว Publish หรือใช้ Wix Headless เพื่อเชื่อมหน้าเว็บที่เขียนเองกับ Wix CMS</p>
-            <div class="stack-note" style="color:var(--netlify);">เว็บฟรีใช้ wixsite.com การเชื่อมโดเมนเองต้องอัปเกรด</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Slide 16: API & AI -->
-    <section id="ai-api" class="section">
-      <div class="section-head">
-        <div>
-          <h2>เพิ่ม API และงานประมวลผลให้เว็บไซต์</h2>
-          <p>ความสามารถสำหรับงานที่ต้องประมวลผลคำขอหรือเรียกใช้โมเดล AI</p>
-        </div>
-        <span class="slide-ref">สไลด์ 16</span>
-      </div>
-
-      <div class="stack-list">
-        <article class="stack-row">
-          <div class="stack-name">Vercel</div>
-          <div class="stack-detail">
-            <h3>AI SDK + Vercel Functions</h3>
-            <p>ทำแชตหรือ AI Agent โดยให้ Function เรียกโมเดลและส่งคำตอบกลับหน้าเว็บ</p>
-          </div>
-        </article>
-
-        <article class="stack-row cloudflare">
-          <div class="stack-name">Cloudflare</div>
-          <div class="stack-detail">
-            <h3>Cloudflare Workers</h3>
-            <p>สร้าง API หรือประมวลผลคำขอที่ Edge แล้วให้หน้าเว็บเรียกใช้งาน</p>
-          </div>
-        </article>
-
-        <article class="stack-row netlify">
-          <div class="stack-name">Netlify</div>
-          <div class="stack-detail">
-            <h3>Functions และ Edge Functions</h3>
-            <p>ใช้ Functions ทำ API และใช้ Edge Functions ปรับเส้นทางคำขอตามภาษาและภูมิภาค</p>
-          </div>
-        </article>
-      </div>
-
-      <p class="note-muted">ตรวจโควตา Functions และค่าเรียกใช้โมเดล AI แยกจากค่าโฮสต์เว็บไซต์</p>
     </section>
 
     <footer class="page-footer">
-      <span>สรุปภาพรวมจากชุดสไลด์ “Deploy Web ฟรี” (16 สไลด์ • 9 ธันวาคม 2569)</span>
-      <a class="btn-top" href="#top">กลับขึ้นด้านบน ↑</a>
+      <span>AI Vibecode Playbook: Google Antigravity → GitHub → Cloudflare</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="./vibecode-presentation.html">▶ โหมด Presentation (AI Vibecode)</a>
+        <a class="btn" href="./presentation.html">📑 Presentation เดิม (Deploy Web ฟรี)</a>
+        <a class="btn btn-dark" href="#top">กลับขึ้นด้านบน ↑</a>
+      </div>
     </footer>
   </main>
 
   <script>
     (function () {
-      const storageKey = 'deploy-web-free-checklist-v1';
+      // Checklist persistence
+      const storageKey = 'ai-vibecode-checklist-v1';
       const boxes = Array.from(document.querySelectorAll('#checklist-grid input[type="checkbox"]'));
       const label = document.getElementById('progress-label');
       const fill = document.getElementById('progress-fill');
+      const resetBtn = document.getElementById('reset-checklist');
 
       let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-      } catch (_) {
-        saved = {};
-      }
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { saved = {}; }
 
-      function render() {
+      function renderChecklist() {
         let done = 0;
         boxes.forEach((box) => {
           const item = box.closest('.check-item');
@@ -2049,42 +1513,33 @@ jobs:
         if (saved[box.dataset.id]) box.checked = true;
         box.addEventListener('change', () => {
           saved[box.dataset.id] = box.checked;
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(saved));
-          } catch (_) {}
-          render();
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+          renderChecklist();
         });
       });
 
-      render();
-
-      const resetBtn = document.getElementById('reset-checklist');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-          boxes.forEach((box) => {
-            box.checked = false;
-            saved[box.dataset.id] = false;
-          });
-          try {
-            localStorage.removeItem(storageKey);
-          } catch (_) {}
-          render();
+          boxes.forEach((box) => { box.checked = false; saved[box.dataset.id] = false; });
+          try { localStorage.removeItem(storageKey); } catch (_) {}
+          renderChecklist();
         });
       }
+      renderChecklist();
 
-      // Copy Page URL & QR Code Toggle
+      // Copy page URL & QR toggle
       const copyPageBtn = document.getElementById('copy-page-url');
       if (copyPageBtn) {
         copyPageBtn.addEventListener('click', async () => {
-          const targetUrl = location.href.startsWith('http')
+          const url = location.href.startsWith('http')
             ? location.href.split('#')[0]
             : 'https://seree999-dot.github.io/presentation_git/';
           try {
-            await navigator.clipboard.writeText(targetUrl);
+            await navigator.clipboard.writeText(url);
             copyPageBtn.textContent = 'คัดลอกลิงก์แล้ว ✓';
-            setTimeout(() => { copyPageBtn.textContent = 'คัดลอกลิงก์หน้าเว็บ'; }, 1800);
+            setTimeout(() => { copyPageBtn.textContent = 'คัดลอกลิงก์หน้านี้'; }, 1800);
           } catch (_) {
-            prompt('คัดลอกลิงก์ด้านล่าง:', targetUrl);
+            prompt('คัดลอกลิงก์ด้านล่าง:', url);
           }
         });
       }
@@ -2096,7 +1551,7 @@ jobs:
       if (toggleQrBtn && qrPanel) {
         toggleQrBtn.addEventListener('click', () => {
           const open = qrPanel.classList.toggle('open');
-          toggleQrBtn.textContent = open ? 'ซ่อน QR Code' : 'แสดง QR Code เปิดบนมือถือ';
+          toggleQrBtn.textContent = open ? 'ซ่อน QR' : 'QR มือถือ';
         });
       }
       if (qrImg && qrFallback) {
@@ -2106,7 +1561,7 @@ jobs:
         });
       }
 
-      // Quick Filter / Search
+      // Quick search filter
       const searchInput = document.getElementById('quick-search');
       const clearSearchBtn = document.getElementById('clear-search');
       const searchStatus = document.getElementById('search-status');
@@ -2139,7 +1594,7 @@ jobs:
         });
       }
 
-      // Starter Code Tabs & Download
+      // Playbook tabs
       const tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
       tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2153,20 +1608,7 @@ jobs:
         });
       });
 
-      const downloadStarterBtn = document.getElementById('download-starter');
-      if (downloadStarterBtn) {
-        downloadStarterBtn.addEventListener('click', () => {
-          const src = document.getElementById('code-starter-html').textContent;
-          const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'index.html';
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        });
-      }
-
-      // Copy Code Buttons
+      // Copy buttons
       document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const target = document.getElementById(btn.dataset.copyTarget);
@@ -2180,93 +1622,53 @@ jobs:
         });
       });
 
-      // Interactive Platform Finder
-      const qType = document.getElementById('q-type');
-      const qMethod = document.getElementById('q-method');
-      const qGoal = document.getElementById('q-goal');
+      // Interactive architecture picker
+      const qKind = document.getElementById('q-kind');
+      const qDeploy = document.getElementById('q-deploy');
+      const qScale = document.getElementById('q-scale');
       const fTitle = document.getElementById('finder-title');
-      const fReason = document.getElementById('finder-reason');
-      const fLink = document.getElementById('finder-link');
+      const fDesc = document.getElementById('finder-desc');
+      const fJump = document.getElementById('finder-jump');
 
       function updateFinder() {
-        const t = qType.value;
-        const m = qMethod.value;
-        const g = qGoal.value;
-        let title = 'แนะนำ: GitHub Pages';
-        let reason = 'เหมาะกับเว็บ Static และ Portfolio ที่เก็บโค้ดบน GitHub';
-        let href = '#github-pages';
+        const k = qKind.value;
+        const d = qDeploy.value;
+        const s = qScale.value;
 
-        if (t === 'backend') {
-          title = 'แนะนำ: Railway / WordPress.com / Wix';
-          reason = 'งานที่มี API ฐานข้อมูล หรือระบบจัดการบทความ เหมาะกับทางเลือกกลุ่ม Backend & CMS';
-          href = '#beyond';
-        } else if (t === 'next') {
-          title = 'แนะนำ: Vercel';
-          reason = 'รองรับ Next.js และงานส่วนบุคคล (Hobby) พร้อมเชื่อมต่อ GitHub Deploy อัตโนมัติ';
-          href = '#vercel';
-        } else if (m === 'drag') {
-          if (g === 'edge') {
-            title = 'แนะนำ: Cloudflare Pages (Direct Upload)';
-            reason = 'อัปโหลดโฟลเดอร์ได้โดยตรงและเผยแพร่ผ่านเครือข่าย Cloudflare';
-            href = '#cloudflare-pages';
-          } else {
-            title = 'แนะนำ: Netlify Drop';
-            reason = 'ลากโฟลเดอร์ที่มี index.html หรือ dist วางแล้วรับลิงก์ทดสอบได้ทันที';
-            href = '#netlify';
-          }
-        } else {
-          if (t === 'vite') {
-            title = g === 'edge' ? 'แนะนำ: Cloudflare Pages (Git)' : 'แนะนำ: Vercel หรือ Netlify';
-            reason = 'เชื่อม GitHub เพื่อรันคำสั่ง Build (เช่น npm run build -> dist) ให้อัตโนมัติเมื่อ Push';
-            href = g === 'edge' ? '#cloudflare-pages' : '#vercel';
-          } else if (g === 'edge') {
-            title = 'แนะนำ: Cloudflare Pages + Workers';
-            reason = 'เหมาะกับเว็บ Static ที่ต้องการความเร็วระดับ Edge และต่อยอด API ด้วย Workers';
-            href = '#cloudflare-pages';
-          } else {
-            title = 'แนะนำ: GitHub Pages (พร้อม GitHub Actions)';
-            reason = 'ฟรีสำหรับ Public Repository และอัปเดตเว็บอัตโนมัติทุกครั้งที่ Push โค้ดใหม่';
-            href = '#github-pages';
-          }
+        let title = 'แนะนำ: Cloudflare Workers Static Assets (เชื่อม GitHub ด้วย Workers Builds)';
+        let desc = 'เหมาะกับโปรเจกต์ใหม่ที่ต้องการทั้งความเร็วระดับ Edge, Auto-Deploy จาก GitHub และความยืดหยุ่นในการต่อยอด API/DB/AI';
+        let href = '#cloudflare';
+
+        if (k === 'static' && s === 'simple' && d === 'git-auto') {
+          title = 'แนะนำ: GitHub Pages หรือ Cloudflare Workers Static Assets';
+          desc = 'ถ้าเป็นเว็บ Static ล้วนและใช้ Public Repo เริ่มที่ GitHub Pages ได้เลย (หรือใช้ Cloudflare Workers Static Assets หากต้องการต่อยอดในอนาคต)';
+          href = '#playbook';
+        } else if (d === 'drop' && (k === 'static' || k === 'spa')) {
+          title = 'แนะนำ: Cloudflare Pages (Direct Upload) หรือ Netlify Drop';
+          desc = 'เหมาะกับการลากโฟลเดอร์ขึ้นทดสอบอย่างรวดเร็ว โดยไม่ต้องตั้งค่า Git หรือ CI/CD ตั้งแต่แรก';
+          href = '#cloudflare';
+        } else if (k === 'next') {
+          title = 'แนะนำ: Cloudflare Workers + vinext (ผ่าน Workers Builds)';
+          desc = 'สำหรับ Next.js บน Cloudflare แนะนำใช้ vinext บน Workers พร้อมเชื่อม GitHub Auto-Deploy';
+          href = '#cloudflare';
+        } else if (k === 'fullstack' || s === 'edge') {
+          title = 'แนะนำ: Cloudflare Workers + Static Assets + D1 / Workers AI';
+          desc = 'รวม Frontend, API, ฐานข้อมูล D1 และ Workers AI ไว้ในโปรเจกต์เดียว ใช้ cf CLI (หรือ wrangler สำหรับ config เดิม) พร้อม Git Auto-Deploy';
+          href = '#ecosystem';
+        } else if (d === 'cli') {
+          title = 'แนะนำ: Antigravity Terminal + cf deploy (หรือ npx wrangler deploy)';
+          desc = 'ทดสอบในเครื่องด้วย cf dev / wrangler dev แล้วสั่ง Deploy ตรงขึ้น Cloudflare Edge ได้ทันที';
+          href = '#cf-cli';
         }
 
         fTitle.textContent = title;
-        fReason.textContent = reason;
-        fLink.setAttribute('href', href);
+        fDesc.textContent = desc;
+        fJump.setAttribute('href', href);
       }
 
-      if (qType && qMethod && qGoal) {
-        [qType, qMethod, qGoal].forEach((el) => el.addEventListener('change', updateFinder));
+      if (qKind && qDeploy && qScale) {
+        [qKind, qDeploy, qScale].forEach((el) => el.addEventListener('change', updateFinder));
         updateFinder();
-      }
-
-      // Workshop URL Tester
-      const studentUrlInput = document.getElementById('student-url');
-      const testUrlBtn = document.getElementById('test-url-btn');
-      const urlTestMsg = document.getElementById('url-test-msg');
-      if (testUrlBtn && studentUrlInput && urlTestMsg) {
-        testUrlBtn.addEventListener('click', () => {
-          const raw = (studentUrlInput.value || '').trim();
-          if (!raw) {
-            urlTestMsg.textContent = 'กรุณาวาง URL เว็บไซต์ของคุณก่อนกดทดสอบ';
-            urlTestMsg.style.color = '#b91c1c';
-            return;
-          }
-          if (!/^https:\/\//i.test(raw)) {
-            urlTestMsg.textContent = 'URL ควรขึ้นต้นด้วย https:// (ไม่ใช่ http:// หรือ file://)';
-            urlTestMsg.style.color = '#b91c1c';
-            return;
-          }
-          try {
-            const parsed = new URL(raw);
-            urlTestMsg.textContent = `รูปแบบ URL ถูกต้อง (${parsed.hostname}) — กำลังเปิดในแท็บใหม่`;
-            urlTestMsg.style.color = '#008b8b';
-            window.open(parsed.href, '_blank', 'noopener,noreferrer');
-          } catch (_) {
-            urlTestMsg.textContent = 'รูปแบบ URL ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
-            urlTestMsg.style.color = '#b91c1c';
-          }
-        });
       }
     })();
   </script>
