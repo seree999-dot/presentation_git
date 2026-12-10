@@ -1533,6 +1533,29 @@ npx wrangler deploy</pre>
 - ออกแบบข้อความแจ้งเตือนและโค้ดให้ปลอดภัย ป้องกัน XSS โดยใช้ textContent แทน innerHTML สำหรับข้อมูลที่ผู้ใช้กรอก</pre>
         </div>
       </div>
+
+      <div class="card" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0;">Prompt ขั้นที่ 3: Pushing code to GitHub and enabling page</h3>
+            <p class="note-muted">วางลิงก์ GitHub Repository ด้านล่าง (ถ้ามี) แล้วกดคัดลอก เพื่อสั่ง Google Antigravity push โค้ดและเปิด GitHub Pages อัตโนมัติ</p>
+          </div>
+          <button type="button" class="btn btn-accent copy-btn" data-copy-target="code-case-study-prompt-3" style="padding:9px 16px; font-size:0.9rem; border-color:var(--accent); background:var(--accent);">📋 คัดลอก Prompt ขั้นที่ 3</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <label for="cs-github-link" style="font-weight:600; font-size:0.9rem;">🔗 ใส่ Link GitHub (ตัวเลือก):</label>
+          <input id="cs-github-link" class="search-input" type="url" placeholder="เช่น https://github.com/username/my-course-site.git (เว้นว่างไว้เพื่อใช้ [  add link ])" style="min-width:260px;">
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>case-study-deploy-prompt.txt — Push to GitHub &amp; Enable Pages</span>
+            <button type="button" class="copy-btn" data-copy-target="code-case-study-prompt-3">คัดลอก Prompt</button>
+          </div>
+          <pre id="code-case-study-prompt-3" style="white-space:pre-wrap;">pushing code to GitHub and enabling page   link github [  add link ]</pre>
+        </div>
+      </div>
     </section>
 
     <!-- Section 8: Troubleshooting & Checklist -->
@@ -1818,6 +1841,18 @@ npx wrangler deploy</pre>
       if (qKind && qDeploy && qScale) {
         [qKind, qDeploy, qScale].forEach((el) => el.addEventListener('change', updateFinder));
         updateFinder();
+      }
+
+      // Case Study Step 3 GitHub link live updater
+      const csGitHubInput = document.getElementById('cs-github-link');
+      const csPrompt3Pre = document.getElementById('code-case-study-prompt-3');
+      if (csGitHubInput && csPrompt3Pre) {
+        csGitHubInput.addEventListener('input', () => {
+          const val = (csGitHubInput.value || '').trim();
+          csPrompt3Pre.textContent = val
+            ? `pushing code to GitHub and enabling page   link github [ ${val} ]`
+            : 'pushing code to GitHub and enabling page   link github [  add link ]';
+        });
       }
     })();
   </script>
