@@ -220,7 +220,7 @@ export default {
         store: false,
         generation_config: {
           max_output_tokens: 900,
-          thinking_level: "minimal",
+          thinking_level: "low",
         },
       });
 
