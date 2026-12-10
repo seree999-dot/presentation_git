@@ -764,6 +764,78 @@
 
     .is-hidden-by-filter { display: none !important; }
 
+    /* Webdemo Icon Cards */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .demo-card:hover,
+    .demo-card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(33, 35, 41, 0.12);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .demo-icon-wrap {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .demo-icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .demo-body {
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 6px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .demo-body h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .demo-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .demo-url {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -800,6 +872,7 @@
         <a href="#ecosystem">DB &amp; AI</a>
         <a href="#playbook">Config &amp; Prompt</a>
         <a href="#case-study">Case Study</a>
+        <a href="#webdemo">Webdemo</a>
         <a href="#troubleshoot">แก้ปัญหา</a>
         <a class="nav-pres" href="./vibecode-presentation.html">▶ โหมด Presentation</a>
         <a href="./presentation.html">Presentation เดิม</a>
@@ -855,8 +928,9 @@
           <a href="#compare"><span class="toc-num">09</span>ช่วยเลือก &amp; เปรียบเทียบ</a>
           <a href="#playbook"><span class="toc-num">10</span>Config &amp; Prompt สำเร็จรูป</a>
           <a href="#case-study"><span class="toc-num">11</span>Case Study: เว็บรายวิชา</a>
-          <a href="#troubleshoot"><span class="toc-num">12</span>แก้ปัญหาที่พบบ่อย</a>
-          <a href="#checklist"><span class="toc-num">13</span>เช็กลิสต์ก่อน Deploy จริง</a>
+          <a href="#webdemo"><span class="toc-num">12</span>Webdemo: ตัวอย่างระบบจริง</a>
+          <a href="#troubleshoot"><span class="toc-num">13</span>แก้ปัญหาที่พบบ่อย</a>
+          <a href="#checklist"><span class="toc-num">14</span>เช็กลิสต์ก่อน Deploy จริง</a>
         </div>
       </aside>
     </section>
@@ -1555,6 +1629,208 @@ npx wrangler deploy</pre>
           </div>
           <pre id="code-case-study-prompt-3" style="white-space:pre-wrap;">pushing code to GitHub and enabling page   link github [  add link ]</pre>
         </div>
+      </div>
+    </section>
+
+    <!-- Section: Webdemo -->
+    <section id="webdemo" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Webdemo: รวมลิงก์ระบบและเว็บไซต์ตัวอย่างจริง</h2>
+          <p>คลิกที่การ์ดไอคอนแต่ละระบบเพื่อเปิดดูเว็บไซต์จริง (แต่ละภาพไอคอนออกแบบตามเนื้อหาของระบบนั้น ๆ)</p>
+        </div>
+        <span class="stage-tag teal">Live Web Demos</span>
+      </div>
+
+      <div class="demo-grid">
+        <!-- 1. aihub.skru.ac.th -->
+        <a class="demo-card" href="https://aihub.skru.ac.th/" target="_blank" rel="noopener noreferrer">
+          <div class="demo-icon-wrap">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไอคอน AI-HUB แหล่งรวม Applications">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#312e81"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#g1)"/>
+              <rect x="20" y="18" width="280" height="26" rx="8" fill="#4338ca" opacity="0.65"/>
+              <circle cx="36" cy="31" r="6" fill="#38bdf8"/>
+              <text x="50" y="35" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">AIHUB • แหล่งรวม Applications</text>
+              <rect x="20" y="56" width="86" height="58" rx="10" fill="#ffffff" opacity="0.96"/>
+              <circle cx="42" cy="76" r="10" fill="#6366f1"/>
+              <path d="M42 70l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>
+              <rect x="30" y="94" width="60" height="6" rx="3" fill="#1e293b"/>
+              <rect x="30" y="103" width="42" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="117" y="56" width="86" height="58" rx="10" fill="#ffffff" opacity="0.96"/>
+              <rect x="129" y="66" width="20" height="20" rx="6" fill="#0ea5e9"/>
+              <rect x="127" y="94" width="62" height="6" rx="3" fill="#1e293b"/>
+              <rect x="127" y="103" width="46" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="214" y="56" width="86" height="58" rx="10" fill="#ffffff" opacity="0.96"/>
+              <rect x="226" y="66" width="20" height="20" rx="6" fill="#ec4899"/>
+              <rect x="224" y="94" width="60" height="6" rx="3" fill="#1e293b"/>
+              <rect x="224" y="103" width="44" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="20" y="124" width="134" height="56" rx="10" fill="#ffffff" opacity="0.16" stroke="#818cf8"/>
+              <text x="32" y="148" fill="#e0e7ff" font-size="11" font-weight="700" font-family="sans-serif">AI Tools Portal</text>
+              <text x="32" y="165" fill="#c7d2fe" font-size="9.5" font-family="sans-serif">SKRU App Directory</text>
+              <rect x="166" y="124" width="134" height="56" rx="10" fill="#38bdf8" opacity="0.22" stroke="#38bdf8"/>
+              <circle cx="190" cy="152" r="13" fill="#38bdf8"/>
+              <text x="184" y="156" fill="#0f172a" font-size="11" font-weight="700" font-family="sans-serif">AI</text>
+              <rect x="212" y="142" width="72" height="7" rx="3" fill="#ffffff"/>
+              <rect x="212" y="155" width="52" height="5" rx="2" fill="#bae6fd"/>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <h3>AI-HUB — แหล่งรวม Applications</h3>
+            <p>ศูนย์รวมแอปพลิเคชันและเครื่องมือ AI ของมหาวิทยาลัยราชภัฏสงขลา</p>
+            <span class="demo-url">https://aihub.skru.ac.th/ ↗</span>
+          </div>
+        </a>
+
+        <!-- 2. aihub.day/training -->
+        <a class="demo-card" href="https://aihub.day/training" target="_blank" rel="noopener noreferrer">
+          <div class="demo-icon-wrap">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไอคอนระบบลงทะเบียนอบรม">
+              <rect width="320" height="200" fill="#f0fdf4"/>
+              <rect x="22" y="18" width="276" height="164" rx="14" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+              <rect x="22" y="18" width="276" height="34" rx="14" fill="#0f766e"/>
+              <rect x="22" y="38" width="276" height="14" fill="#0f766e"/>
+              <text x="38" y="40" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">ระบบลงทะเบียนอบรม • เลือกรุ่นที่ใช่</text>
+              <rect x="38" y="66" width="114" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="48" y="76" width="52" height="14" rx="7" fill="#ccfbf1"/>
+              <text x="56" y="86" fill="#0f766e" font-size="9" font-weight="700" font-family="sans-serif">รุ่นที่ 1</text>
+              <rect x="48" y="98" width="90" height="7" rx="3" fill="#334155"/>
+              <rect x="48" y="111" width="70" height="5" rx="2" fill="#94a3b8"/>
+              <rect x="48" y="128" width="94" height="22" rx="6" fill="#0d9488"/>
+              <text x="68" y="143" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">สมัครทันที</text>
+              <rect x="166" y="66" width="116" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="176" y="76" width="52" height="14" rx="7" fill="#fef3c7"/>
+              <text x="184" y="86" fill="#b45309" font-size="9" font-weight="700" font-family="sans-serif">รุ่นที่ 2</text>
+              <rect x="176" y="98" width="94" height="7" rx="3" fill="#334155"/>
+              <rect x="176" y="111" width="76" height="5" rx="2" fill="#94a3b8"/>
+              <circle cx="256" cy="140" r="14" fill="#22c55e"/>
+              <path d="M250 140l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="176" y="132" width="56" height="16" rx="5" fill="#e2e8f0"/>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <h3>ระบบลงทะเบียนอบรม</h3>
+            <p>เลือกรุ่นหลักสูตรอบรมและสัมมนา สมัครออนไลน์ได้ทันทีในไม่กี่นาที</p>
+            <span class="demo-url">https://aihub.day/training ↗</span>
+          </div>
+        </a>
+
+        <!-- 3. seree999-dot.github.io/aivibecode/Index.html -->
+        <a class="demo-card" href="https://seree999-dot.github.io/aivibecode/Index.html" target="_blank" rel="noopener noreferrer">
+          <div class="demo-icon-wrap">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไอคอนรายวิชา AI Vibecoding มหาวิทยาลัยราชภัฏสงขลา">
+              <rect width="320" height="200" fill="#eff6ff"/>
+              <rect x="18" y="16" width="284" height="168" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+              <rect x="18" y="16" width="284" height="52" rx="12" fill="#1d4ed8"/>
+              <rect x="18" y="54" width="284" height="14" fill="#1d4ed8"/>
+              <text x="34" y="39" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">รายวิชา AI Vibecoding</text>
+              <text x="34" y="56" fill="#dbeafe" font-size="9.5" font-family="sans-serif">มหาวิทยาลัยราชภัฏสงขลา</text>
+              <rect x="34" y="80" width="80" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="42" y="90" width="44" height="6" rx="3" fill="#1d4ed8"/>
+              <rect x="42" y="102" width="62" height="4" rx="2" fill="#64748b"/>
+              <rect x="42" y="111" width="52" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="120" y="80" width="80" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="128" y="90" width="44" height="6" rx="3" fill="#1d4ed8"/>
+              <rect x="128" y="102" width="62" height="4" rx="2" fill="#64748b"/>
+              <rect x="128" y="111" width="52" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="206" y="80" width="80" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="222" cy="96" r="5" fill="#1d4ed8"/>
+              <rect x="232" y="93" width="42" height="5" rx="2" fill="#334155"/>
+              <circle cx="222" cy="112" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="232" y="109" width="38" height="5" rx="2" fill="#64748b"/>
+              <rect x="34" y="146" width="96" height="24" rx="8" fill="#2563eb"/>
+              <text x="58" y="162" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">เริ่มเรียน →</text>
+              <rect x="142" y="152" width="144" height="10" rx="5" fill="#dbeafe"/>
+              <rect x="142" y="152" width="88" height="10" rx="5" fill="#22c55e"/>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <h3>AI Vibecoding — มรภ.สงขลา</h3>
+            <p>เว็บรายวิชาพร้อมหน่วยการเรียนรู้ บทเรียน แบบทดสอบ และตัวติดตามผล</p>
+            <span class="demo-url">https://seree999-dot.github.io/aivibecode/Index.html ↗</span>
+          </div>
+        </a>
+
+        <!-- 4. seree999-dot.github.io/presentation_git/ -->
+        <a class="demo-card" href="https://seree999-dot.github.io/presentation_git/" target="_blank" rel="noopener noreferrer">
+          <div class="demo-icon-wrap">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไอคอนคู่มือ AI Vibecode Antigravity GitHub Cloudflare">
+              <rect width="320" height="200" fill="#212329"/>
+              <rect x="16" y="16" width="288" height="168" rx="12" fill="#f7f5f1"/>
+              <rect x="16" y="16" width="8" height="168" rx="4" fill="#f36820"/>
+              <text x="36" y="42" fill="#212329" font-size="13" font-weight="700" font-family="sans-serif">AI Vibecode Playbook</text>
+              <text x="36" y="58" fill="#5c5f66" font-size="9.5" font-family="sans-serif">Google Antigravity → GitHub → Cloudflare</text>
+              <rect x="34" y="74" width="76" height="66" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+              <circle cx="52" cy="92" r="9" fill="#2563eb"/>
+              <text x="48" y="96" fill="#fff" font-size="10" font-weight="700" font-family="sans-serif">⚡</text>
+              <text x="42" y="116" fill="#212329" font-size="9.5" font-weight="700" font-family="sans-serif">Antigravity</text>
+              <text x="42" y="128" fill="#5c5f66" font-size="8" font-family="sans-serif">Build &amp; Test</text>
+              <path d="M113 107h10" stroke="#f36820" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="126" y="74" width="72" height="66" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+              <circle cx="144" cy="92" r="9" fill="#6d28d9"/>
+              <text x="140" y="96" fill="#fff" font-size="9" font-weight="700" font-family="sans-serif">G</text>
+              <text x="136" y="116" fill="#212329" font-size="9.5" font-weight="700" font-family="sans-serif">GitHub</text>
+              <text x="136" y="128" fill="#5c5f66" font-size="8" font-family="sans-serif">Push &amp; CI</text>
+              <path d="M201 107h10" stroke="#f36820" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="214" y="74" width="78" height="66" rx="10" fill="#ffffff" stroke="#fed7aa" stroke-width="2"/>
+              <circle cx="232" cy="92" r="9" fill="#ea580c"/>
+              <text x="227" y="96" fill="#fff" font-size="9" font-weight="700" font-family="sans-serif">☁</text>
+              <text x="222" y="116" fill="#212329" font-size="9.5" font-weight="700" font-family="sans-serif">Cloudflare</text>
+              <text x="222" y="128" fill="#5c5f66" font-size="8" font-family="sans-serif">Edge Live</text>
+              <rect x="34" y="150" width="258" height="22" rx="7" fill="#212329"/>
+              <text x="48" y="165" fill="#ffab73" font-size="9.5" font-weight="700" font-family="sans-serif">▶ Presentation Deck + Case Study + Prompts</text>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <h3>AI Vibecode &amp; Presentation Hub</h3>
+            <p>คู่มือ Google Antigravity → GitHub → Cloudflare พร้อมสไลด์และ Case Study</p>
+            <span class="demo-url">https://seree999-dot.github.io/presentation_git/ ↗</span>
+          </div>
+        </a>
+
+        <!-- 5. seree999-dot.github.io/allgames/ -->
+        <a class="demo-card" href="https://seree999-dot.github.io/allgames/" target="_blank" rel="noopener noreferrer">
+          <div class="demo-icon-wrap">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไอคอน English Island Adventure เกมภาษาอังกฤษ ป.1-ป.6">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#sky)"/>
+              <circle cx="268" cy="40" r="20" fill="#fde047"/>
+              <rect x="0" y="142" width="320" height="58" fill="#0284c7"/>
+              <path d="M55 152 Q160 105 265 152 Z" fill="#fde68a"/>
+              <path d="M85 148 Q160 118 235 148 Z" fill="#4ade80"/>
+              <rect x="28" y="24" width="194" height="38" rx="12" fill="#ffffff" opacity="0.95"/>
+              <text x="40" y="42" fill="#0f172a" font-size="11.5" font-weight="700" font-family="sans-serif">English Island Adventure</text>
+              <text x="40" y="55" fill="#0369a1" font-size="9" font-weight="600" font-family="sans-serif">เกมฝึกภาษาอังกฤษ ป.1–ป.6</text>
+              <rect x="44" y="84" width="66" height="36" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+              <text x="58" y="107" fill="#0284c7" font-size="16" font-weight="700" font-family="sans-serif">ABC</text>
+              <rect x="128" y="76" width="84" height="46" rx="14" fill="#1e293b"/>
+              <circle cx="150" cy="99" r="7" fill="#38bdf8"/>
+              <circle cx="190" cy="95" r="4" fill="#f43f5e"/>
+              <circle cx="198" cy="103" r="4" fill="#facc15"/>
+              <rect x="64" y="160" width="54" height="20" rx="10" fill="#ffffff"/>
+              <text x="75" y="174" fill="#0369a1" font-size="10" font-weight="700" font-family="sans-serif">ป.1–2</text>
+              <rect x="132" y="160" width="54" height="20" rx="10" fill="#ffffff"/>
+              <text x="143" y="174" fill="#0369a1" font-size="10" font-weight="700" font-family="sans-serif">ป.3–4</text>
+              <rect x="200" y="160" width="54" height="20" rx="10" fill="#ffffff"/>
+              <text x="211" y="174" fill="#0369a1" font-size="10" font-weight="700" font-family="sans-serif">ป.5–6</text>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <h3>English Island Adventure</h3>
+            <p>เกมเรียนรู้ภาษาอังกฤษ ป.1–ป.6 ฝึกคำศัพท์ สะกดคำ ไวยากรณ์ และบทสนทนา</p>
+            <span class="demo-url">https://seree999-dot.github.io/allgames/ ↗</span>
+          </div>
+        </a>
       </div>
     </section>
 
