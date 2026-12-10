@@ -213,16 +213,33 @@ export default {
 
     try {
       const client = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY.trim() });
-      const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
-        system_instruction: SYSTEM_KNOWLEDGE,
-        input: inputSteps,
-        store: false,
-        generation_config: {
-          max_output_tokens: 900,
-          thinking_level: "low",
-        },
-      });
+      const models = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+      let interaction = null;
+      let lastError = null;
+
+      for (const modelName of models) {
+        try {
+          const genConfig =
+            modelName === "gemini-4-hydrogen"
+              ? { max_output_tokens: 900, thinking_level: "low" }
+              : { max_output_tokens: 900 };
+          interaction = await client.interactions.create({
+            model: modelName,
+            system_instruction: SYSTEM_KNOWLEDGE,
+            input: inputSteps,
+            store: false,
+            generation_config: genConfig,
+          });
+          if (interaction?.output_text) break;
+        } catch (err) {
+          lastError = err;
+          const msg = err && typeof err.message === "string" ? err.message : "";
+          const retryable = /\b(503|429|500|502|504)\b|high demand|overloaded|unavailable/i.test(msg);
+          if (!retryable) throw err;
+        }
+      }
+
+      if (!interaction && lastError) throw lastError;
 
       const reply = (interaction?.output_text || "").trim();
       if (!reply) {
