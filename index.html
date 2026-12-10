@@ -1183,6 +1183,87 @@
           </ul>
         </article>
       </div>
+
+      <!-- Cloudflare Full-Stack Prompt + Live Link -->
+      <div id="cloudflare-student-prompt" class="card accent-top-cf" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0;">ตัวอย่าง Prompt Full-Stack บน Cloudflare: ระบบจัดเก็บข้อมูลนักศึกษาสำหรับครู</h3>
+            <p class="note-muted">สถาปัตยกรรม <strong>Cloudflare Pages → Pages Functions → Worker → D1</strong> พร้อมระบบยืนยันตัวตนด้วย Secrets และคุกกี้ <code>HttpOnly</code></p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-dark" href="https://teacher-student-records.pages.dev/" target="_blank" rel="noopener noreferrer">🌐 เปิดระบบจริง (teacher-student-records.pages.dev) ↗</a>
+            <button type="button" class="btn btn-accent copy-btn" data-copy-target="code-cf-student-prompt" style="padding:9px 16px; font-size:0.9rem; border-color:var(--accent); background:var(--accent);">📋 คัดลอก Prompt นี้</button>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>cloudflare-student-records-prompt.txt — Pages → Functions → Worker → D1</span>
+            <button type="button" class="copy-btn" data-copy-target="code-cf-student-prompt">คัดลอก Prompt</button>
+          </div>
+          <pre id="code-cf-student-prompt" style="white-space:pre-wrap;">คุณคือ Senior Full-Stack Developer ให้สร้างและ Deploy ต้นแบบ
+“ระบบจัดเก็บข้อมูลนักศึกษาสำหรับครู” บน Cloudflare ให้ใช้งานได้จาก URL จริง
+ระบบนี้ใช้ทดลองพัฒนาโปรแกรม ให้ใช้ข้อมูลนักศึกษาสมมติเท่านั้น
+
+1. สร้างเว็บไซต์ภาษาไทยไม่เกิน 2 หน้า
+
+- index.html — หน้ารายชื่อนักศึกษา
+  แสดงแบบฟอร์มเข้าสู่ระบบสำหรับครูในหน้านี้ เมื่อเข้าสู่ระบบแล้วจึงแสดง
+  จำนวนรายการ ตารางรายชื่อ ช่องค้นหาด้วยรหัสหรือชื่อ ตัวกรองตามกลุ่มเรียน
+  และปุ่มเพิ่ม แก้ไข และลบ โดยให้ยืนยันก่อนลบ
+
+- student.html — หน้าเพิ่มและแก้ไขข้อมูลนักศึกษา
+  ใช้แบบฟอร์มเดียวกันทั้งสองโหมด ถ้า URL มี ?id= ให้โหลดข้อมูลเดิมมาแก้ไข
+  เก็บรหัสนักศึกษา ชื่อ นามสกุล ชั้นปี และกลุ่มเรียน
+  เก็บรหัสนักศึกษาเป็นข้อความเพื่อรักษาเลขศูนย์นำหน้า
+  มีปุ่มบันทึกและกลับหน้ารายชื่อ พร้อมแสดงข้อผิดพลาดในหน้าปัจจุบัน
+
+ใช้ HTML5, CSS และ Vanilla JavaScript รองรับมือถือ
+ใช้ index.html ตัวพิมพ์เล็ก และลิงก์ระหว่างสองหน้าด้วย relative URL
+แสดงสถานะกำลังโหลด ไม่พบข้อมูล และบันทึกสำเร็จให้ชัดเจน
+
+2. เชื่อม Cloudflare Pages → Pages Functions → Worker → D1
+
+- Cloudflare Pages โฮสต์ HTML, CSS และ JavaScript
+- Pages Functions รับ /api/* บนโดเมนเดียวกับเว็บไซต์ และส่งคำขอไปยัง
+  Worker ผ่าน Service Binding ชื่อ STUDENT_API
+- Worker รับผิดชอบการเข้าสู่ระบบ การตรวจสิทธิ์ และ API สำหรับค้นหา
+  อ่าน เพิ่ม แก้ไข และลบนักศึกษา ใช้การเรียกผ่าน Service Binding
+- Cloudflare D1 เป็นฐานข้อมูล SQLite ใช้ binding ชื่อ DB ใน Worker
+  จัดทำ SQL migration สร้างตาราง students พร้อม id, created_at,
+  updated_at และกำหนดให้รหัสนักศึกษาไม่ซ้ำด้วย UNIQUE
+  ใช้ prepared statements และตรวจข้อมูลฝั่ง Worker ทุกครั้ง
+  แจ้งผู้ใช้เป็นภาษาไทยเมื่อข้อมูลไม่ครบหรือรหัสนักศึกษาซ้ำ
+
+3. กำหนดสิทธิ์สำหรับครู 1 บัญชี
+
+- เก็บรหัสผ่านและกุญแจลงนามเซสชันใน Worker Secrets
+  ห้ามใส่ค่า Secrets ไว้ใน HTML, JavaScript ฝั่งเบราว์เซอร์ หรือ Git
+- ใช้คุกกี้เซสชันแบบ HttpOnly, Secure และ SameSite พร้อมเวลาหมดอายุ
+  ตรวจสิทธิ์ทุก API ที่เข้าถึงข้อมูลนักศึกษา และมีปุ่มออกจากระบบ
+- จำกัดความถี่การลองเข้าสู่ระบบ ตรวจ Origin สำหรับคำขอที่เปลี่ยนข้อมูล
+  และแสดงข้อมูลจากฐานข้อมูลอย่างปลอดภัย เช่น ใช้ textContent
+
+4. ลงมือสร้าง ทดสอบ และ Deploy จริง
+
+- สร้างไฟล์ใน workspace ให้ครบ รวมถึง Worker, Pages Functions,
+  Wrangler config ของแต่ละโปรเจกต์ และ SQL migration
+- ตรวจบัญชีและสิทธิ์ Cloudflare ที่ใช้งานได้ เลือกชื่อทรัพยากรสำหรับเดโม
+  แล้วใช้ Wrangler สร้าง D1 และ apply migration ไปยังฐานข้อมูลระยะไกล
+- ตั้งค่า Worker Secrets ผ่านช่องทางที่ปลอดภัย และ Deploy Worker
+  จากนั้นผูก STUDENT_API แล้ว Deploy Cloudflare Pages ด้วย Wrangler
+  ให้ไฟล์ Pages Functions ถูกนำขึ้นพร้อมเว็บไซต์
+- ทดสอบจาก URL ที่ Deploy แล้วด้วยข้อมูลสมมติ
+  ตรวจว่าก่อนเข้าสู่ระบบ API ไม่ส่งข้อมูลนักศึกษา
+  จากนั้นทดสอบเพิ่ม ค้นหา แก้ไข โหลดหน้าใหม่แล้วยังเห็นข้อมูล และลบ
+- เมื่อผ่าน ให้ส่ง URL จริงของเว็บไซต์ *.pages.dev พร้อมผลทดสอบ
+  และชื่อโปรเจกต์ Pages, Worker และฐานข้อมูล D1
+- ถ้าติดสิทธิ์หรือการเข้าสู่ระบบ Cloudflare ให้สร้างและทดสอบส่วนที่ทำได้
+  แล้วระบุขั้นตอนที่ติดและสิ่งที่ต้องให้ผู้ใช้ทำต่อ ห้ามสร้าง URL สมมติ
+  หรือรายงานว่า Deploy สำเร็จก่อนตรวจสอบ</pre>
+        </div>
+      </div>
     </section>
 
     <!-- Section 5: Cloudflare Full-Stack & AI Ecosystem -->
